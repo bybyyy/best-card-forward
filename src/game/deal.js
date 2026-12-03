@@ -116,23 +116,31 @@ export function planYear(seed, home, cities, tripCount = 4) {
 // ---- Merchants ---------------------------------------------------------
 
 // Map an OpenStreetMap element's tags to a game category, using the
-// ordered `osm` rules in categories.json. Returns { category, usd } or null.
+// ordered `osm` rules in categories.json. Returns { category, usd, weight? }
+// or null.
 export function categoryForTags(tags, config) {
   for (const rule of config.osm) {
     if (tags?.[rule.key] === rule.value) {
-      return { category: rule.category, usd: rule.usd };
+      return { category: rule.category, usd: rule.usd, ...(rule.weight ? { weight: rule.weight } : {}) };
     }
   }
   return null;
 }
 
 // Turn one Overpass element into a merchant, or null if it's unusable.
+// `nameEn` is set when OSM has a different English name (e.g. in Tokyo).
 export function toMerchant(element, config) {
-  const name = element.tags?.name;
+  const name = element.tags?.name?.trim();
   if (!name) return null;
   const match = categoryForTags(element.tags, config);
   if (!match) return null;
-  return { id: `${element.type}/${element.id}`, name, ...match };
+  const nameEn = element.tags["name:en"]?.trim();
+  return {
+    id: `${element.type}/${element.id}`,
+    name,
+    ...(nameEn && nameEn !== name ? { nameEn } : {}),
+    ...match,
+  };
 }
 
 // ---- Purchases ---------------------------------------------------------
@@ -163,13 +171,24 @@ function flightPurchase(rng, { month, home, city, config }) {
   };
 }
 
+// r in [0, 1) -> an item, each as likely as its weight (default 1).
+function pickWeighted(list, r) {
+  const total = list.reduce((sum, m) => sum + (m.weight ?? 1), 0);
+  let x = r * total;
+  for (const m of list) {
+    x -= m.weight ?? 1;
+    if (x < 0) return m;
+  }
+  return list[list.length - 1];
+}
+
 function shopPurchase(rng, { month, city, category, merchants, config, rate }) {
   const pool = merchants.filter((m) => m.category === category);
   const fallback = config.fallbackNames[category] ?? [config.categories[category].label];
   // Always draw exactly once for the name, whichever list it comes from,
   // so live and snapshot merchant lists deal the same amounts.
   const r = rng.next();
-  const merchant = pool.length > 0 ? pool[Math.floor(r * pool.length)] : null;
+  const merchant = pool.length > 0 ? pickWeighted(pool, r) : null;
   const name = merchant?.name ?? fallback[Math.floor(r * fallback.length)];
 
   const [min, max] = merchant?.usd ?? config.categories[category].usd;

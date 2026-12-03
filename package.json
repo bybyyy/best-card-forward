@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "test": "node --test",
     "check:cards": "node scripts/check-cards.mjs",
-    "balance": "node scripts/balance.mjs"
+    "balance": "node scripts/balance.mjs",
+    "snapshot": "node scripts/snapshot.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",

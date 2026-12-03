@@ -22,7 +22,7 @@
     { "key": "amenity", "value": "pharmacy",         "category": "drugstore",     "usd": [6, 45] },
     { "key": "amenity", "value": "cinema",           "category": "entertainment", "usd": [12, 35] },
     { "key": "amenity", "value": "theatre",          "category": "entertainment", "usd": [35, 140] },
-    { "key": "shop",    "value": "supermarket",      "category": "groceries",     "usd": [60, 220] },
+    { "key": "shop",    "value": "supermarket",      "category": "groceries",     "usd": [60, 220], "weight": 4 },
     { "key": "shop",    "value": "convenience",      "category": "groceries",     "usd": [4, 25] },
     { "key": "shop",    "value": "bakery",           "category": "groceries",     "usd": [5, 20] },
     { "key": "shop",    "value": "chemist",          "category": "drugstore",     "usd": [6, 40] },
@@ -34,6 +34,7 @@
     { "key": "tourism", "value": "museum",           "category": "entertainment", "usd": [10, 35] },
     { "key": "railway", "value": "station",          "category": "transit",       "usd": [2, 15] }
   ],
+  "_osmNotes": "Rules are checked in order; the first match wins. weight (default 1) makes a kind of place come up more often when a purchase picks a merchant: a weekly shop happens at the supermarket even if corner stores outnumber it.",
 
   "mixes": {
     "home": { "groceries": 6, "dining": 5, "gas": 3, "drugstore": 1.5, "shopping": 1.5, "entertainment": 1, "electronics": 0.5, "transit": 0.5 },

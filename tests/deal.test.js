@@ -106,6 +106,28 @@ test("live and snapshot merchant lists deal the same categories and amounts", ()
   );
 });
 
+test("weighted merchants: the supermarket gets most of the grocery runs", () => {
+  const merchants = [
+    { name: "Big Store", category: "groceries", usd: [60, 220], weight: 4 },
+    { name: "Corner A", category: "groceries", usd: [4, 25] },
+    { name: "Corner B", category: "groceries", usd: [4, 25] },
+  ];
+  let big = 0;
+  let total = 0;
+  for (let month = 0; month < 12; month++) {
+    for (const seed of ["a", "b", "c", "d", "e", "f", "g", "h"]) {
+      const deal = dealMonth({ seed, month, role: "home", city: home, home, merchants, config });
+      for (const p of deal.filter((p) => p.category === "groceries")) {
+        total += 1;
+        if (p.merchant === "Big Store") big += 1;
+      }
+    }
+  }
+  // Expected share 4 / 6 = 67%.
+  assert.ok(big / total > 0.55 && big / total < 0.8, `${big}/${total}`);
+  assert.equal(categoryForTags({ shop: "supermarket" }, config).weight, 4);
+});
+
 test("OpenStreetMap tags map to categories", () => {
   assert.equal(categoryForTags({ amenity: "cafe" }, config).category, "dining");
   assert.equal(categoryForTags({ shop: "supermarket" }, config).category, "groceries");
