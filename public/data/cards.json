@@ -1,0 +1,421 @@
+[
+  {
+    "id": "wexley-even-two",
+    "type": "flat",
+    "name": "Wexley Even Two",
+    "issuer": "Wexley National",
+    "finish": "plastic-matte",
+    "annualFee": 0,
+    "currency": "cash back",
+    "pointValue": 1,
+    "baseRate": 2,
+    "multipliers": {},
+    "credits": [],
+    "foreignFee": true,
+    "blurb": "2% on everything. Never the best card for a purchase, rarely the worst."
+  },
+  {
+    "id": "tamarind-campus",
+    "type": "student",
+    "name": "Tamarind Campus",
+    "issuer": "Tamarind Credit Union",
+    "finish": "plastic-gloss",
+    "annualFee": 0,
+    "currency": "cash back",
+    "pointValue": 1,
+    "baseRate": 1,
+    "multipliers": {
+      "dining": 2,
+      "groceries": 2
+    },
+    "credits": [],
+    "welcome": {
+      "spend": 30000,
+      "months": 3,
+      "points": 5000
+    },
+    "foreignFee": false,
+    "blurb": "A first card. Earns little, but charges nothing abroad."
+  },
+  {
+    "id": "pellham-tableside",
+    "type": "dining",
+    "name": "Pellham Tableside",
+    "issuer": "Pellham Federal",
+    "finish": "metal-gold",
+    "annualFee": 25000,
+    "currency": "Pellham Points",
+    "pointValue": 1.25,
+    "baseRate": 1,
+    "multipliers": {
+      "dining": 4,
+      "groceries": 4,
+      "flights": 3
+    },
+    "caps": {
+      "groceries": 150000
+    },
+    "credits": [
+      {
+        "label": "$10 monthly dining credit",
+        "amount": 1000,
+        "period": "monthly",
+        "category": "dining"
+      },
+      {
+        "label": "$10 monthly grocery credit",
+        "amount": 1000,
+        "period": "monthly",
+        "category": "groceries"
+      }
+    ],
+    "welcome": {
+      "spend": 100000,
+      "months": 6,
+      "points": 12000
+    },
+    "foreignFee": false,
+    "blurb": "For people who would eat out anyway. The monthly credit only counts if you use it."
+  },
+  {
+    "id": "northvale-encore",
+    "type": "dining",
+    "name": "Northvale Encore",
+    "issuer": "Northvale Bank",
+    "finish": "plastic-matte",
+    "annualFee": 0,
+    "currency": "cash back",
+    "pointValue": 1,
+    "baseRate": 1,
+    "multipliers": {
+      "dining": 3,
+      "entertainment": 3,
+      "groceries": 3
+    },
+    "credits": [],
+    "welcome": {
+      "spend": 50000,
+      "months": 3,
+      "points": 10000
+    },
+    "foreignFee": false,
+    "blurb": "3% on dinner and a show, no fee. The quiet rival to the metal cards."
+  },
+  {
+    "id": "ashbury-meridian",
+    "type": "premium-travel",
+    "name": "Ashbury Meridian",
+    "issuer": "Ashbury Trust",
+    "finish": "metal-black",
+    "annualFee": 55000,
+    "currency": "Ashbury Points",
+    "pointValue": 1.5,
+    "baseRate": 1,
+    "multipliers": {
+      "flights": 5,
+      "hotels": 3,
+      "dining": 3
+    },
+    "credits": [
+      {
+        "label": "$200 annual airfare credit",
+        "amount": 20000,
+        "period": "annual",
+        "category": "flights"
+      },
+      {
+        "label": "$10 monthly dining credit",
+        "amount": 1000,
+        "period": "monthly",
+        "category": "dining"
+      },
+      {
+        "label": "$50 quarterly entertainment credit",
+        "amount": 5000,
+        "period": "quarterly",
+        "category": "entertainment"
+      }
+    ],
+    "welcome": {
+      "spend": 200000,
+      "months": 6,
+      "points": 12000
+    },
+    "foreignFee": false,
+    "blurb": "A $550 fee and a stack of credits. Use them all and it pays for itself. Forget them and it doesn't."
+  },
+  {
+    "id": "pellham-compass",
+    "type": "premium-travel",
+    "name": "Pellham Compass",
+    "issuer": "Pellham Federal",
+    "finish": "metal-silver",
+    "annualFee": 39500,
+    "currency": "Pellham Points",
+    "pointValue": 1.1,
+    "baseRate": 2,
+    "multipliers": {
+      "hotels": 5,
+      "flights": 3
+    },
+    "credits": [
+      {
+        "label": "$300 annual travel credit",
+        "amount": 30000,
+        "period": "annual",
+        "category": [
+          "flights",
+          "hotels"
+        ]
+      }
+    ],
+    "welcome": {
+      "spend": 150000,
+      "months": 6,
+      "points": 15000
+    },
+    "foreignFee": false,
+    "blurb": "One big credit instead of many small ones, and 2x on everything else."
+  },
+  {
+    "id": "halvorsen-waypoint",
+    "type": "travel",
+    "name": "Halvorsen Waypoint",
+    "issuer": "Halvorsen Bank",
+    "finish": "plastic-gloss",
+    "annualFee": 9500,
+    "currency": "Waypoint Miles",
+    "pointValue": 1.25,
+    "baseRate": 1,
+    "multipliers": {
+      "flights": 3,
+      "hotels": 3,
+      "transit": 2,
+      "dining": 2
+    },
+    "credits": [
+      {
+        "label": "$50 annual hotel credit",
+        "amount": 5000,
+        "period": "annual",
+        "category": "hotels"
+      }
+    ],
+    "welcome": {
+      "spend": 100000,
+      "months": 3,
+      "points": 12000
+    },
+    "foreignFee": false,
+    "blurb": "A travel card for people who take a few trips a year, not a few a month."
+  },
+  {
+    "id": "halvorsen-passport",
+    "type": "no-foreign-fee",
+    "name": "Halvorsen Passport",
+    "issuer": "Halvorsen Bank",
+    "finish": "acrylic-clear",
+    "annualFee": 0,
+    "currency": "cash back",
+    "pointValue": 1,
+    "baseRate": 1.5,
+    "multipliers": {
+      "transit": 3,
+      "hotels": 2
+    },
+    "credits": [],
+    "foreignFee": false,
+    "blurb": "Ordinary at home. Abroad, the card that doesn't charge you 3% to pay."
+  },
+  {
+    "id": "corvane-quarterly",
+    "type": "rotating",
+    "name": "Corvane Quarterly 5",
+    "issuer": "Corvane Financial",
+    "finish": "foil-holo",
+    "annualFee": 0,
+    "currency": "cash back",
+    "pointValue": 1,
+    "baseRate": 1,
+    "multipliers": {},
+    "rotating": {
+      "rate": 5,
+      "capPerQuarter": 50000,
+      "quarters": [
+        [
+          "groceries",
+          "drugstore"
+        ],
+        [
+          "gas",
+          "transit"
+        ],
+        [
+          "dining",
+          "entertainment"
+        ],
+        [
+          "shopping",
+          "electronics"
+        ]
+      ]
+    },
+    "credits": [],
+    "welcome": {
+      "spend": 50000,
+      "months": 3,
+      "points": 10000
+    },
+    "foreignFee": true,
+    "blurb": "5% on a different pair of categories every quarter, up to $500. Check the calendar."
+  },
+  {
+    "id": "larkspur-commuter",
+    "type": "gas-transit",
+    "name": "Larkspur Commuter",
+    "issuer": "Larkspur Bank",
+    "finish": "plastic-matte",
+    "annualFee": 0,
+    "currency": "cash back",
+    "pointValue": 1,
+    "baseRate": 1,
+    "multipliers": {
+      "gas": 4,
+      "transit": 4
+    },
+    "caps": {
+      "gas": 100000
+    },
+    "credits": [],
+    "foreignFee": false,
+    "blurb": "4% at the pump and the turnstile. 1% everywhere else."
+  },
+  {
+    "id": "aerolume-skyward",
+    "type": "airline",
+    "name": "Aerolume Skyward",
+    "issuer": "Larkspur Bank for Aerolume Airlines",
+    "finish": "plastic-gloss",
+    "annualFee": 9900,
+    "currency": "Aerolume Miles",
+    "pointValue": 1.1,
+    "baseRate": 1,
+    "multipliers": {
+      "flights": 3,
+      "dining": 2
+    },
+    "credits": [
+      {
+        "label": "Free checked bags ($30 a quarter)",
+        "amount": 3000,
+        "period": "quarterly",
+        "category": "flights"
+      }
+    ],
+    "welcome": {
+      "spend": 100000,
+      "months": 3,
+      "points": 15000
+    },
+    "foreignFee": false,
+    "blurb": "Your bags fly free, but only if you fly."
+  },
+  {
+    "id": "stayloft-rewards",
+    "type": "hotel",
+    "name": "Stayloft Rewards",
+    "issuer": "Wexley National for Stayloft Hotels",
+    "finish": "metal-silver",
+    "annualFee": 12500,
+    "currency": "Stayloft Points",
+    "pointValue": 0.6,
+    "baseRate": 2,
+    "multipliers": {
+      "hotels": 5,
+      "dining": 3,
+      "groceries": 3
+    },
+    "credits": [
+      {
+        "label": "Free night certificate (up to $100)",
+        "amount": 10000,
+        "period": "annual",
+        "category": "hotels"
+      }
+    ],
+    "welcome": {
+      "spend": 120000,
+      "months": 3,
+      "points": 30000
+    },
+    "foreignFee": false,
+    "blurb": "Big point numbers, small point value. The free night is the real reason to carry it."
+  },
+  {
+    "id": "hollis-rewards",
+    "type": "store",
+    "name": "Hollis Rewards Card",
+    "issuer": "Corvane Financial for Hollis",
+    "finish": "plastic-gloss",
+    "annualFee": 0,
+    "currency": "cash back",
+    "pointValue": 1,
+    "baseRate": 1,
+    "multipliers": {
+      "shopping": 5
+    },
+    "credits": [],
+    "foreignFee": true,
+    "blurb": "5% when you shop. 1% when you do anything else."
+  },
+  {
+    "id": "northvale-pantry",
+    "type": "groceries",
+    "name": "Northvale Pantry",
+    "issuer": "Northvale Bank",
+    "finish": "plastic-matte",
+    "annualFee": 0,
+    "currency": "cash back",
+    "pointValue": 1,
+    "baseRate": 1,
+    "multipliers": {
+      "groceries": 4,
+      "gas": 3,
+      "transit": 3
+    },
+    "caps": {
+      "groceries": 100000
+    },
+    "credits": [],
+    "welcome": {
+      "spend": 50000,
+      "months": 3,
+      "points": 10000
+    },
+    "foreignFee": true,
+    "blurb": "4% on groceries up to $1,000 a year, no fee. After the cap, it's a 1% card."
+  },
+  {
+    "id": "pellham-ledger",
+    "type": "everyday",
+    "name": "Pellham Ledger",
+    "issuer": "Pellham Federal",
+    "finish": "plastic-matte",
+    "annualFee": 0,
+    "currency": "cash back",
+    "pointValue": 1,
+    "baseRate": 1.5,
+    "multipliers": {
+      "dining": 3,
+      "drugstore": 3
+    },
+    "credits": [],
+    "welcome": {
+      "spend": 50000,
+      "months": 3,
+      "points": 10000
+    },
+    "foreignFee": true,
+    "blurb": "1.5% on everything, 3% on dinner and prescriptions."
+  }
+]

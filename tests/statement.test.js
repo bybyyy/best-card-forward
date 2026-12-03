@@ -1,0 +1,92 @@
+// The worked example: ten purchases across a year with three cards.
+// Every expected number below is worked out by hand in the comments, so it
+// can be checked against a spreadsheet.
+
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { applyPurchase, createLedger } from "../src/game/rules.js";
+import { buildStatement, verdictFor, baselineCents } from "../src/game/hindsight.js";
+import { cardValue } from "../src/game/rules.js";
+import { history, wallet } from "./fixtures.js";
+
+const statement = buildStatement(wallet, history);
+const byId = Object.fromEntries(statement.cards.map((c) => [c.card.id, c]));
+
+test("Diner: the welcome bonus wins this year, but it isn't worth its fee next year", () => {
+  // Purchases p1 p2 p3 p5 p6, spend $1,030.
+  // Points 160 + 1800 + 250 + 80 + 420 = 2,710 -> 3,388¢; welcome 37,500¢.
+  // Credit used in months 1 and 2 (2,000¢); unused in months 3-12 (10 x 1,000¢).
+  // Net = 3,388 + 37,500 + 2,000 - 25,000 = 17,888¢.
+  const { value, baseline, verdict } = byId.diner;
+  assert.equal(value.creditsUsed, 2000);
+  assert.equal(value.creditsWasted, 10000);
+  assert.equal(value.net, 17888);
+  assert.equal(baseline, 1545); // 1.5% of $1,030
+  // Without the one-time welcome bonus: 3,388 + 2,000 = 5,388¢ before the
+  // fee (beats 1,545¢) but -19,612¢ after it -> worth it only without the fee.
+  assert.equal(verdict, "DOWNGRADE");
+});
+
+test("Rotator: 5% when the quarter matches, 1x otherwise", () => {
+  // p4 400 + p7 150 + p9 1,200 (Q2, electronics not bonused) + p10 8,000 = 9,750¢.
+  const { value, baseline, verdict } = byId.rotator;
+  assert.equal(value.net, 9750);
+  assert.equal(baseline, 4965); // 1.5% of $3,310
+  assert.equal(verdict, "KEEP");
+});
+
+test("Flat 2%: one gas purchase", () => {
+  assert.equal(byId.flat2.value.net, 100);
+  assert.equal(byId.flat2.verdict, "KEEP");
+});
+
+test("totals", () => {
+  assert.equal(statement.totals.net, 17888 + 9750 + 100);
+  assert.equal(statement.totals.annualFees, 25000);
+  assert.equal(statement.totals.spend, 439000);
+  assert.equal(statement.baseline, 6585);
+});
+
+test("worst misses, judged at the moment of each purchase", () => {
+  // p9  $1,200 electronics on Rotator (1x = 1,200¢); Flat would give 2,400¢.  -1,200
+  // p7  $30 dining on Rotator (5x = 150¢); Diner gives 150¢ + the $10 credit. -1,000
+  // p6  $420 shopping on Diner (525¢); Flat gives 840¢.                          -315
+  // p3  $100 groceries on Diner (312.5¢); Rotator's 5% gives 500¢.             -187.5
+  assert.deepEqual(
+    statement.worstMisses.map((m) => [m.purchase.id, m.chosenId, m.bestId, m.lost]),
+    [
+      ["p9", "rotator", "flat2", 1200],
+      ["p7", "rotator", "diner", 1000],
+      ["p6", "diner", "flat2", 315],
+      ["p3", "diner", "rotator", 187.5],
+    ]
+  );
+  assert.deepEqual(statement.hindsight, { missed: 2703, net: 27738 + 2703 });
+});
+
+test("verdicts: DOWNGRADE and CANCEL", () => {
+  const card = {
+    id: "fee95", name: "Fee 95", annualFee: 9500, pointValue: 1, baseRate: 1,
+    multipliers: { dining: 3 }, credits: [], foreignFee: false,
+  };
+  const spendOn = (category, dollars) => {
+    const { ledger } = applyPurchase(card, createLedger(card), {
+      id: "x", month: 0, category, usdCents: dollars * 100, currency: "USD",
+    });
+    return verdictFor(cardValue(card, ledger), baselineCents(ledger.spend));
+  };
+  // $10,000 dining: 30,000 - 9,500 = 20,500 >= 15,000 baseline.
+  assert.equal(spendOn("dining", 10000), "KEEP");
+  // $2,000 dining: 6,000 before the fee beats 3,000, but not after it.
+  assert.equal(spendOn("dining", 2000), "DOWNGRADE");
+  // $1,000 on base 1x: 1,000 < 1,500 even before the fee.
+  assert.equal(spendOn("shopping", 1000), "CANCEL");
+});
+
+test("purchases out of month order are rejected", () => {
+  const [a, b] = history;
+  assert.throws(
+    () => buildStatement(wallet, [{ ...b, purchase: { ...b.purchase, month: 5 } }, a]),
+    /out of month order/
+  );
+});

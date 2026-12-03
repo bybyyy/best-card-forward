@@ -1,0 +1,13 @@
+[
+  { "id": "st-louis",      "name": "St. Louis",     "country": "United States",  "lat": 38.6270, "lon": -90.1994, "currency": "USD", "wiki": "St._Louis" },
+  { "id": "chicago",       "name": "Chicago",       "country": "United States",  "lat": 41.8826, "lon": -87.6278, "currency": "USD", "wiki": "Chicago" },
+  { "id": "new-york",      "name": "New York",      "country": "United States",  "lat": 40.7549, "lon": -73.9840, "currency": "USD", "wiki": "New_York_City" },
+  { "id": "san-francisco", "name": "San Francisco", "country": "United States",  "lat": 37.7880, "lon": -122.4075, "currency": "USD", "wiki": "San_Francisco" },
+  { "id": "new-orleans",   "name": "New Orleans",   "country": "United States",  "lat": 29.9584, "lon": -90.0644, "currency": "USD", "wiki": "New_Orleans" },
+  { "id": "toronto",       "name": "Toronto",       "country": "Canada",         "lat": 43.6532, "lon": -79.3832, "currency": "CAD", "wiki": "Toronto" },
+  { "id": "mexico-city",   "name": "Mexico City",   "country": "Mexico",         "lat": 19.4326, "lon": -99.1332, "currency": "MXN", "wiki": "Mexico_City" },
+  { "id": "london",        "name": "London",        "country": "United Kingdom", "lat": 51.5101, "lon": -0.1340, "currency": "GBP", "wiki": "London" },
+  { "id": "paris",         "name": "Paris",         "country": "France",         "lat": 48.8606, "lon": 2.3376, "currency": "EUR", "wiki": "Paris" },
+  { "id": "tokyo",         "name": "Tokyo",         "country": "Japan",          "lat": 35.6905, "lon": 139.7000, "currency": "JPY", "wiki": "Tokyo" },
+  { "id": "seoul",         "name": "Seoul",         "country": "South Korea",    "lat": 37.5636, "lon": 126.9834, "currency": "KRW", "wiki": "Seoul" }
+]

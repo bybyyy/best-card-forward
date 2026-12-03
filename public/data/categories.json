@@ -1,0 +1,57 @@
+{
+  "categories": {
+    "dining":        { "label": "Dining",        "usd": [10, 70] },
+    "groceries":     { "label": "Groceries",     "usd": [20, 150] },
+    "gas":           { "label": "Gas",           "usd": [28, 70] },
+    "transit":       { "label": "Transit",       "usd": [3, 35] },
+    "drugstore":     { "label": "Drugstore",     "usd": [6, 45] },
+    "entertainment": { "label": "Entertainment", "usd": [12, 45] },
+    "shopping":      { "label": "Shopping",      "usd": [20, 160] },
+    "electronics":   { "label": "Electronics",   "usd": [30, 400] },
+    "hotels":        { "label": "Hotels",        "usd": [200, 650] },
+    "flights":       { "label": "Flights",       "usd": [150, 1500] }
+  },
+
+  "osm": [
+    { "key": "amenity", "value": "restaurant",       "category": "dining",        "usd": [22, 90] },
+    { "key": "amenity", "value": "cafe",             "category": "dining",        "usd": [4, 14] },
+    { "key": "amenity", "value": "fast_food",        "category": "dining",        "usd": [7, 18] },
+    { "key": "amenity", "value": "bar",              "category": "dining",        "usd": [15, 60] },
+    { "key": "amenity", "value": "pub",              "category": "dining",        "usd": [14, 55] },
+    { "key": "amenity", "value": "fuel",             "category": "gas",           "usd": [28, 70] },
+    { "key": "amenity", "value": "pharmacy",         "category": "drugstore",     "usd": [6, 45] },
+    { "key": "amenity", "value": "cinema",           "category": "entertainment", "usd": [12, 35] },
+    { "key": "amenity", "value": "theatre",          "category": "entertainment", "usd": [35, 140] },
+    { "key": "shop",    "value": "supermarket",      "category": "groceries",     "usd": [60, 220] },
+    { "key": "shop",    "value": "convenience",      "category": "groceries",     "usd": [4, 25] },
+    { "key": "shop",    "value": "bakery",           "category": "groceries",     "usd": [5, 20] },
+    { "key": "shop",    "value": "chemist",          "category": "drugstore",     "usd": [6, 40] },
+    { "key": "shop",    "value": "clothes",          "category": "shopping",      "usd": [25, 140] },
+    { "key": "shop",    "value": "department_store", "category": "shopping",      "usd": [30, 200] },
+    { "key": "shop",    "value": "books",            "category": "shopping",      "usd": [12, 45] },
+    { "key": "shop",    "value": "electronics",      "category": "electronics",   "usd": [40, 450] },
+    { "key": "tourism", "value": "hotel",            "category": "hotels",        "usd": [200, 650] },
+    { "key": "tourism", "value": "museum",           "category": "entertainment", "usd": [10, 35] },
+    { "key": "railway", "value": "station",          "category": "transit",       "usd": [2, 15] }
+  ],
+
+  "mixes": {
+    "home": { "groceries": 6, "dining": 5, "gas": 3, "drugstore": 1.5, "shopping": 1.5, "entertainment": 1, "electronics": 0.5, "transit": 0.5 },
+    "trip": { "dining": 6, "transit": 3, "entertainment": 2.5, "shopping": 1.5, "groceries": 1, "drugstore": 0.5, "gas": 0.5 }
+  },
+
+  "fallbackNames": {
+    "dining":        ["Corner Bistro", "Noodle Counter", "Daily Grind Café", "Two Forks Diner"],
+    "groceries":     ["Neighborhood Market", "Fresh Basket Grocery", "Night Owl Mart"],
+    "gas":           ["Crossroads Fuel", "Mile Marker Gas"],
+    "transit":       ["Central Station", "City Metro"],
+    "drugstore":     ["Main Street Pharmacy", "Green Cross Chemist"],
+    "entertainment": ["Grand Cinema", "City Museum of Art", "Little Theater"],
+    "shopping":      ["Thread & Needle", "Page Turner Books", "Hollis Department Store"],
+    "electronics":   ["Circuit Shop", "Plug & Play Electronics"],
+    "hotels":        ["Harbor View Hotel", "The Station Inn"],
+    "flights":       ["Flight"]
+  },
+
+  "flight": { "baseUsd": 90, "perKmUsd": 0.075, "spread": 0.15 }
+}

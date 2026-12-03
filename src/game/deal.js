@@ -1,0 +1,209 @@
+// Dealing the year: seeded randomness, which city each month is in, and the
+// purchases dealt each month. Pure functions: the same seed and the same
+// inputs always deal the same year.
+//
+// `config` is public/data/categories.json. `merchants` is a list of
+// { name, category, usd? } for one city (from Overpass or the snapshot).
+
+import { dollarsToCents, localToUsdCents, roundLocal } from "./money.js";
+import { MONTHS } from "./rules.js";
+
+// ---- Seeds and random numbers ------------------------------------------
+
+// FNV-1a: turns any string into a 32-bit number.
+export function hashString(str) {
+  let h = 0x811c9dc5;
+  for (const ch of str) {
+    h ^= ch.codePointAt(0);
+    h = Math.imul(h, 0x01000193);
+  }
+  return h >>> 0;
+}
+
+export function mulberry32(seed) {
+  let a = seed >>> 0;
+  return function next() {
+    a = (a + 0x6d2b79f5) | 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+export function makeRng(numericSeed) {
+  const next = mulberry32(numericSeed);
+  const rng = {
+    next,
+    int: (n) => Math.floor(next() * n), // 0 .. n-1
+    between: (min, max) => min + next() * (max - min),
+    pick: (list) => list[rng.int(list.length)],
+    shuffle(list) {
+      const out = [...list];
+      for (let i = out.length - 1; i > 0; i--) {
+        const j = rng.int(i + 1);
+        [out[i], out[j]] = [out[j], out[i]];
+      }
+      return out;
+    },
+    // weights: { key: weight }; keys with weight 0 are never picked.
+    weighted(weights) {
+      const entries = Object.entries(weights).filter(([, w]) => w > 0);
+      const total = entries.reduce((sum, [, w]) => sum + w, 0);
+      let r = next() * total;
+      for (const [key, w] of entries) {
+        r -= w;
+        if (r < 0) return key;
+      }
+      return entries[entries.length - 1][0];
+    },
+  };
+  return rng;
+}
+
+// Seeds are short strings so they can live in a URL (?seed=k3x9q2).
+const SEED_PATTERN = /^[a-z0-9-]{1,32}$/;
+
+// Returns a clean seed, or null if the value can't be used.
+export function parseSeed(value) {
+  if (typeof value !== "string") return null;
+  const seed = value.trim().toLowerCase();
+  return SEED_PATTERN.test(seed) ? seed : null;
+}
+
+export function randomSeed() {
+  const n =
+    globalThis.crypto?.getRandomValues?.(new Uint32Array(1))[0] ??
+    Math.floor(Math.random() * 2 ** 32);
+  return n.toString(36).padStart(6, "0").slice(-6);
+}
+
+// Each part of the year gets its own stream, so dealing month 7 never
+// depends on how many random numbers month 6 used.
+export function streamFor(seed, label) {
+  return makeRng(hashString(`${seed}:${label}`));
+}
+
+// ---- The year's itinerary ----------------------------------------------
+
+// home: a city object (or the player's location shaped like one).
+// cities: cities.json. Returns 12 entries of { month, cityId, role }.
+// Trips land in months 2-12 (never month 1), and at least one is abroad.
+export function planYear(seed, home, cities, tripCount = 4) {
+  const rng = streamFor(seed, "year");
+  const pool = cities.filter((c) => c.id !== home.id);
+  const trips = rng.shuffle(pool).slice(0, tripCount);
+
+  const abroad = pool.filter((c) => c.currency !== "USD");
+  if (abroad.length > 0 && !trips.some((c) => c.currency !== "USD")) {
+    trips[trips.length - 1] = rng.pick(abroad);
+  }
+
+  const months = Array.from({ length: MONTHS - 1 }, (_, i) => i + 1);
+  const tripMonths = rng
+    .shuffle(months)
+    .slice(0, trips.length)
+    .sort((a, b) => a - b);
+
+  return Array.from({ length: MONTHS }, (_, month) => {
+    const i = tripMonths.indexOf(month);
+    return i === -1
+      ? { month, cityId: home.id, role: "home" }
+      : { month, cityId: trips[i].id, role: "trip" };
+  });
+}
+
+// ---- Merchants ---------------------------------------------------------
+
+// Map an OpenStreetMap element's tags to a game category, using the
+// ordered `osm` rules in categories.json. Returns { category, usd } or null.
+export function categoryForTags(tags, config) {
+  for (const rule of config.osm) {
+    if (tags?.[rule.key] === rule.value) {
+      return { category: rule.category, usd: rule.usd };
+    }
+  }
+  return null;
+}
+
+// Turn one Overpass element into a merchant, or null if it's unusable.
+export function toMerchant(element, config) {
+  const name = element.tags?.name;
+  if (!name) return null;
+  const match = categoryForTags(element.tags, config);
+  if (!match) return null;
+  return { id: `${element.type}/${element.id}`, name, ...match };
+}
+
+// ---- Purchases ---------------------------------------------------------
+
+function distanceKm(a, b) {
+  const rad = Math.PI / 180;
+  const dLat = (b.lat - a.lat) * rad;
+  const dLon = (b.lon - a.lon) * rad;
+  const h =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin(dLon / 2) ** 2;
+  return 2 * 6371 * Math.asin(Math.sqrt(h));
+}
+
+// A round-trip ticket, bought at home in USD, priced by distance.
+function flightPurchase(rng, { month, home, city, config }) {
+  const { baseUsd, perKmUsd, spread } = config.flight;
+  const km = distanceKm(home, city);
+  const usd = Math.round((baseUsd + perKmUsd * km) * (1 + spread * (2 * rng.next() - 1)));
+  return {
+    month,
+    cityId: city.id,
+    merchant: `Flight to ${city.name}`,
+    category: "flights",
+    currency: "USD",
+    local: usd,
+    usdCents: dollarsToCents(usd),
+  };
+}
+
+function shopPurchase(rng, { month, city, category, merchants, config, rate }) {
+  const pool = merchants.filter((m) => m.category === category);
+  const fallback = config.fallbackNames[category] ?? [config.categories[category].label];
+  // Always draw exactly once for the name, whichever list it comes from,
+  // so live and snapshot merchant lists deal the same amounts.
+  const r = rng.next();
+  const merchant = pool.length > 0 ? pool[Math.floor(r * pool.length)] : null;
+  const name = merchant?.name ?? fallback[Math.floor(r * fallback.length)];
+
+  const [min, max] = merchant?.usd ?? config.categories[category].usd;
+  const currency = city.currency;
+  const local = roundLocal(rng.between(min, max) * rate, currency);
+  return {
+    month,
+    cityId: city.id,
+    merchant: name,
+    category,
+    currency,
+    local,
+    usdCents: localToUsdCents(local, rate),
+  };
+}
+
+// Deal one month's purchases.
+//   seed, month, role ("home" | "trip"), city, home: as from planYear
+//   merchants: that city's merchant list
+//   rate: local currency per 1 USD (1 for USD cities)
+// A trip month opens with the flight, then the hotel stay.
+export function dealMonth({ seed, month, role, city, home, merchants, config, rate = 1, count = 6 }) {
+  const rng = streamFor(seed, `month-${month}`);
+  const ctx = { month, city, merchants, config, rate };
+  const purchases = [];
+
+  if (role === "trip") {
+    purchases.push(flightPurchase(rng, { month, home, city, config }));
+    purchases.push(shopPurchase(rng, { ...ctx, category: "hotels" }));
+  }
+  while (purchases.length < count) {
+    const category = rng.weighted(config.mixes[role]);
+    purchases.push(shopPurchase(rng, { ...ctx, category }));
+  }
+
+  return purchases.map((p, i) => ({ id: `m${month + 1}-${i + 1}`, ...p }));
+}
