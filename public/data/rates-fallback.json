@@ -1,0 +1,13 @@
+{
+  "base": "USD",
+  "date": "2026-12-16",
+  "source": "Frankfurter (European Central Bank reference rates)",
+  "rates": {
+    "CAD": 1.4444,
+    "EUR": 0.93423,
+    "GBP": 0.78368,
+    "JPY": 162.01,
+    "KRW": 1351.5,
+    "MXN": 19.8645
+  }
+}

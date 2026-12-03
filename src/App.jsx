@@ -1,14 +1,114 @@
-// Placeholder title screen. The real screens (Title, Draft, Table,
-// MonthEnd, Statement) arrive in week 2. See docs/PLAN.md.
+// Screen switcher. Owns the game reducer, loads the data files, deals each
+// month once its merchants and exchange rate are ready, prefetches the next
+// city, and saves the game to sessionStorage so a refresh resumes it.
+import { useEffect, useReducer, useState } from "react";
+import { loadGameData } from "./api/data.js";
+import { getMerchants } from "./api/merchants.js";
+import { getRates } from "./api/rates.js";
+import { session } from "./api/storage.js";
+import { getCitySummary } from "./api/wiki.js";
+import { parseSeed } from "./game/deal.js";
+import { gameReducer, initialState, SAVED_SCREENS } from "./state/gameReducer.js";
+import Title from "./screens/Title.jsx";
+import Draft from "./screens/Draft.jsx";
+import Table from "./screens/Table.jsx";
+import MonthEnd from "./screens/MonthEnd.jsx";
+import Statement from "./screens/Statement.jsx";
+
+const SAVE_KEY = "bcf:game:v1";
+const challengeSeed = parseSeed(new URLSearchParams(window.location.search).get("seed"));
+
+function restore() {
+  const saved = session.get(SAVE_KEY);
+  return saved && SAVED_SCREENS.has(saved.screen) ? saved : initialState;
+}
+
 export default function App() {
-  return (
-    <main className="placeholder">
-      <p className="eyebrow">Under construction</p>
-      <h1>Best Card Forward</h1>
-      <p className="tagline">
-        Draft a wallet. Spend a year at real businesses in real cities.
-        Find out whether your cards earned their annual fees.
-      </p>
-    </main>
-  );
+  const [data, setData] = useState(null);
+  const [loadError, setLoadError] = useState(null);
+  const [state, dispatch] = useReducer(gameReducer, undefined, restore);
+
+  useEffect(() => {
+    loadGameData().then(setData, (err) => setLoadError(err.message));
+  }, []);
+
+  // Start the slow requests early: rates, and the default home city.
+  useEffect(() => {
+    if (!data) return;
+    getRates(data.cities.map((c) => c.currency), data.ratesFallback);
+    const home = data.cities.find((c) => c.id === "st-louis");
+    getMerchants(home, data.config, { snapshotOnly: Boolean(challengeSeed) });
+  }, [data]);
+
+  // Save after every change mid-game; forget the game once it's left.
+  useEffect(() => {
+    if (SAVED_SCREENS.has(state.screen)) session.set(SAVE_KEY, state);
+    else session.remove(SAVE_KEY);
+  }, [state]);
+
+  // Deal the month as soon as its merchants and rate are in.
+  const needsDeal = state.screen === "table" && !state.deal;
+  useEffect(() => {
+    if (!data || !needsDeal) return;
+    let cancelled = false;
+    const { city } = state.itinerary[state.month];
+    Promise.all([
+      getRates(data.cities.map((c) => c.currency), data.ratesFallback),
+      getMerchants(city, data.config, { snapshotOnly: state.snapshotOnly }),
+    ]).then(([rates, { merchants, source }]) => {
+      if (cancelled) return;
+      dispatch({
+        type: "DEAL",
+        month: state.month,
+        merchants,
+        source,
+        config: data.config,
+        rate: rates.rates[city.currency] ?? 1,
+        ratesDate: rates.date,
+        ratesLive: rates.live,
+      });
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [data, needsDeal, state.month, state.itinerary, state.snapshotOnly]);
+
+  // While a month is played, fetch the next month's city in the background.
+  useEffect(() => {
+    if (!data || state.screen !== "table" || !state.deal) return;
+    const next = state.itinerary[state.month + 1];
+    if (!next) return;
+    getMerchants(next.city, data.config, { snapshotOnly: state.snapshotOnly });
+    getCitySummary(next.city.wiki);
+  }, [data, state.screen, state.deal, state.month, state.itinerary, state.snapshotOnly]);
+
+  if (loadError) {
+    return (
+      <main className="screen">
+        <h1>Best Card Forward</h1>
+        <p>The game's data didn't load ({loadError}). Check your connection and reload the page.</p>
+      </main>
+    );
+  }
+  if (!data) {
+    return (
+      <main className="screen">
+        <p>Shuffling the deck…</p>
+      </main>
+    );
+  }
+
+  const props = { state, dispatch, data };
+  switch (state.screen) {
+    case "draft":
+      return <Draft {...props} />;
+    case "table":
+      return <Table {...props} />;
+    case "monthEnd":
+      return <MonthEnd {...props} />;
+    case "statement":
+      return <Statement {...props} />;
+    default:
+      return <Title {...props} challengeSeed={challengeSeed} />;
+  }
 }

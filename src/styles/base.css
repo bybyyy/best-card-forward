@@ -1,9 +1,12 @@
-/* Temporary base styles for the placeholder page.
-   Real design tokens go in tokens.css during week 3. */
+/* Week 2 "playable but ugly" styles: just enough layout to play.
+   The real design (tokens.css, the counter, CSS cards) comes in week 3. */
 :root {
   --counter: #e9e4d8;
+  --paper: #faf8f3;
   --ink: #1d1b18;
   --muted: #6b655a;
+  --line: #cfc8b8;
+  --accent: #1f4e79;
   color-scheme: light;
 }
 
@@ -19,35 +22,254 @@ body {
   background: var(--counter);
   color: var(--ink);
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.45;
 }
 
-.placeholder {
-  max-width: 40rem;
-  min-height: 100vh;
+.screen {
+  max-width: 44rem;
   margin: 0 auto;
-  padding: 2rem 1rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+  padding: 2rem 1rem 4rem;
+}
+.screen.wide {
+  max-width: 72rem;
+}
+
+h1 {
+  margin: 0.2em 0 0.4em;
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  line-height: 1.1;
+}
+h2 {
+  font-size: 1.2rem;
+  margin: 1.5em 0 0.5em;
 }
 
 .eyebrow {
   margin: 0;
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--muted);
 }
-
-h1 {
-  margin: 0.25em 0;
-  font-size: clamp(2.5rem, 8vw, 4.5rem);
-  line-height: 1;
+.lede {
+  font-size: 1.1rem;
+}
+.muted {
+  color: var(--muted);
+}
+.small {
+  font-size: 0.85rem;
+}
+.notice {
+  padding: 0.6rem 0.8rem;
+  background: var(--paper);
+  border-left: 4px solid var(--accent);
+}
+.tag {
+  display: inline-block;
+  margin: 0;
+  padding: 0.1rem 0.4rem;
+  border: 1px solid var(--muted);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
-.tagline {
+button {
+  font: inherit;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+}
+button.primary {
+  background: var(--ink);
+  color: var(--paper);
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+button[aria-pressed="true"] {
+  outline: 3px solid var(--accent);
+  outline-offset: 1px;
+}
+button.link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  text-decoration: underline;
+}
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.presets li {
+  margin-bottom: 0.5rem;
+}
+
+/* Draft */
+.wallet-bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.5rem;
+  padding: 0.6rem 0.8rem;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+.wallet-bar p {
   margin: 0;
-  font-size: 1.15rem;
-  line-height: 1.5;
-  color: var(--muted);
+}
+.card-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+  gap: 1rem;
+}
+.card-list article {
+  height: 100%;
+  padding: 0.8rem 1rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+.card-list .picked article {
+  border: 2px solid var(--accent);
+}
+.card-list h2 {
+  margin: 0;
+}
+.terms ul {
+  margin: 0.4rem 0;
+  padding-left: 1.1rem;
+}
+.terms li.sub {
+  list-style: none;
+  margin-left: 0.6rem;
+}
+.terms p {
+  margin: 0.4rem 0;
+}
+
+/* Table */
+.table-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 1rem;
+}
+.postcard {
+  display: flex;
+  gap: 1rem;
+  padding: 0.8rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+.postcard.compact {
+  padding: 0.4rem 0.8rem;
+}
+.postcard h2 {
+  margin: 0.1em 0;
+}
+.postcard p {
+  margin: 0.2em 0;
+}
+.postcard img {
+  width: 9rem;
+  height: 9rem;
+  object-fit: cover;
+}
+.ticket {
+  margin: 1.5rem 0 1rem;
+  padding: 1rem;
+  background: var(--paper);
+  border: 1px dashed var(--muted);
+}
+.ticket h2 {
+  margin: 0.2em 0;
+  font-size: 1.5rem;
+}
+.ticket .amount {
+  margin: 0;
+  font-size: 1.4rem;
+  font-variant-numeric: tabular-nums;
+}
+.terminal {
+  padding: 0.8rem 1rem;
+  background: #24231f;
+  color: #e8f0d8;
+  font-family: ui-monospace, Menlo, monospace;
+}
+.terminal .muted {
+  color: #a8b09a;
+}
+.terminal ul {
+  margin: 0.4rem 0 0;
+  padding-left: 1.1rem;
+}
+.hand {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  gap: 0.8rem;
+}
+.hand li {
+  padding: 0.6rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+.hand li.selected {
+  border: 2px solid var(--accent);
+}
+.hand li > button {
+  width: 100%;
+  text-align: left;
+  font-weight: 600;
+}
+.hand p {
+  margin: 0.4rem 0 0;
+}
+kbd {
+  display: inline-block;
+  min-width: 1.4em;
+  padding: 0 0.3em;
+  border: 1px solid currentColor;
+  font: 0.8em ui-monospace, Menlo, monospace;
+  text-align: center;
+}
+
+/* Month end and statement */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--paper);
+  font-variant-numeric: tabular-nums;
+}
+th,
+td {
+  padding: 0.4rem 0.6rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.statement {
+  display: block;
+  overflow-x: auto;
 }

@@ -47,19 +47,26 @@ export function foreignFeeCents(usdCents) {
 
 const formatters = new Map();
 
-function formatter(currency) {
-  if (!formatters.has(currency)) {
+function formatter(currency, whole = false) {
+  const key = `${currency}|${whole}`;
+  if (!formatters.has(key)) {
     formatters.set(
-      currency,
-      new Intl.NumberFormat("en-US", { style: "currency", currency })
+      key,
+      new Intl.NumberFormat("en-US", {
+        style: "currency",
+        currency,
+        ...(whole ? { minimumFractionDigits: 0, maximumFractionDigits: 0 } : {}),
+      })
     );
   }
-  return formatters.get(currency);
+  return formatters.get(key);
 }
 
-// 123456 -> "$1,234.56"; fractional cents are rounded for display only.
+// 123456 -> "$1,234.56", 25000 -> "$250" (whole dollars drop the cents).
+// Fractional cents are rounded for display only.
 export function formatUSD(cents) {
-  return formatter("USD").format(Math.round(cents) / 100);
+  const rounded = Math.round(cents);
+  return formatter("USD", rounded % 100 === 0).format(rounded / 100);
 }
 
 // formatLocal(1230, "JPY") -> "¥1,230"
