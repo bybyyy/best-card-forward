@@ -1,0 +1,167 @@
+/* Compact tag above the counter */
+.pc-tag {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-4) var(--space-2) var(--space-2);
+  rotate: -0.8deg;
+}
+.pc-stamp-mini {
+  display: grid;
+  place-items: center;
+  min-width: 2.6rem;
+  height: 2.6rem;
+  padding-inline: 0.3rem;
+  border: 2px dotted var(--ink-faint);
+  outline: 2px solid var(--paper-shade);
+  outline-offset: -5px;
+  font-weight: 700;
+  font-size: var(--step--1);
+}
+.pc-eyebrow {
+  color: var(--ink-soft);
+}
+.pc-tag-city {
+  margin: 0;
+  font-weight: 700;
+  font-size: var(--step-1);
+  line-height: 1.15;
+}
+.pc-rate {
+  margin: 0.15rem 0 0;
+  font-size: var(--step--2);
+  color: var(--ink-soft);
+}
+.pc-offline {
+  align-self: start;
+  padding: 0.1rem 0.4rem;
+  border: 1.5px solid var(--ink-soft);
+  color: var(--ink-soft);
+  font-size: var(--step--2);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  rotate: 3deg;
+}
+
+/* Full postcard: picture on the left, message side on the right. */
+.postcard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  max-width: 40rem;
+  padding: var(--space-3);
+  gap: var(--space-4);
+  rotate: 0.8deg;
+}
+.pc-picture {
+  min-height: 12rem;
+  overflow: hidden;
+  background: var(--paper-shade);
+}
+.pc-picture img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.85) contrast(1.03);
+}
+.pc-bigname {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  padding: var(--space-3);
+  font-size: var(--step-3);
+  font-weight: 800;
+  font-stretch: 75%;
+  line-height: 0.95;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.pc-message {
+  position: relative;
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  border-left: 1.5px solid var(--rule);
+}
+.pc-stamp {
+  float: right;
+  display: grid;
+  place-items: center;
+  width: 4.2rem;
+  height: 5rem;
+  margin: 0 0 var(--space-2) var(--space-3);
+  /* Perforated stamp edge */
+  background:
+    radial-gradient(circle, transparent 2.5px, var(--paper-shade) 3px) -4px -4px / 8px 8px;
+  border: 4px solid transparent;
+  outline: 1.5px solid var(--ink-faint);
+  outline-offset: -8px;
+  rotate: 4deg;
+  text-align: center;
+}
+.pc-stamp .mono {
+  font-weight: 700;
+  font-size: var(--step-1);
+}
+.pc-stamp-city {
+  font-size: 0.62rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 1;
+  padding-inline: 4px;
+}
+.pc-postmark {
+  position: absolute;
+  top: 2.6rem;
+  right: 3.4rem;
+  display: grid;
+  place-items: center;
+  width: 3.6rem;
+  height: 3.6rem;
+  border: 2px solid oklch(from var(--ink) l c h / 0.45);
+  border-radius: 50%;
+  color: oklch(from var(--ink) l c h / 0.5);
+  font-size: var(--step--2);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  rotate: -14deg;
+  pointer-events: none;
+}
+.pc-city {
+  margin: 0.2em 0 0.4em;
+  font-size: var(--step-2);
+}
+.pc-text {
+  margin: 0 0 var(--space-2);
+  font-size: var(--step--1);
+  color: var(--ink-soft);
+}
+.pc-credit {
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .postcard {
+    animation: postcard-in var(--dur-slow) var(--ease-snap);
+  }
+}
+@keyframes postcard-in {
+  from {
+    translate: 0 1.5rem;
+    rotate: -4deg;
+    opacity: 0;
+  }
+}
+
+@media (width < 40rem) {
+  .postcard {
+    grid-template-columns: 1fr;
+  }
+  .pc-picture {
+    min-height: 9rem;
+    max-height: 12rem;
+  }
+  .pc-message {
+    border-left: 0;
+    padding-left: var(--space-2);
+  }
+}

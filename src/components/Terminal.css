@@ -1,0 +1,218 @@
+.terminal-area {
+  display: grid;
+  justify-items: center;
+}
+
+.terminal {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: var(--space-3);
+  width: min(100%, 19rem);
+  padding: var(--space-4) var(--space-4) var(--space-5);
+  border-radius: 1.1rem 1.1rem 0.7rem 0.7rem;
+  background:
+    linear-gradient(170deg, oklch(1 0 0 / 0.08), transparent 30%),
+    var(--terminal-body);
+  box-shadow:
+    inset 0 0 0 1.5px var(--terminal-edge),
+    inset 0 -6px 0 oklch(0 0 0 / 0.25),
+    0 18px 30px -16px var(--shadow);
+  outline: 3px dashed transparent;
+  outline-offset: 6px;
+  transition: outline-color var(--dur-fast), scale var(--dur) var(--ease-snap);
+  scale: 1;
+}
+/* A card is being dragged: invite the drop. Over it: light up. */
+.terminal[data-holding] {
+  outline-color: var(--ink-faint);
+}
+.terminal[data-over] {
+  outline-color: var(--ink);
+  scale: 1.03;
+}
+
+.terminal-screen {
+  position: relative;
+  display: grid;
+  gap: 0.2rem;
+  min-height: 4.6rem;
+  padding: var(--space-3);
+  border-radius: 4px;
+  background:
+    repeating-linear-gradient(0deg, oklch(0 0 0 / 0.04) 0 1px, transparent 1px 3px),
+    var(--screen);
+  color: var(--screen-ink);
+  box-shadow: inset 0 2px 6px oklch(0 0 0 / 0.35);
+  overflow: hidden;
+}
+.terminal[data-over] .terminal-screen {
+  background-color: var(--screen-glow);
+}
+.screen-top {
+  font-size: var(--step-0);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.screen-bottom {
+  font-size: var(--step--1);
+}
+.approved {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--screen-glow);
+  font-weight: 800;
+  font-size: var(--step-1);
+  letter-spacing: 0.14em;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.terminal-keys {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.35rem;
+  padding-inline: var(--space-3);
+}
+.terminal-keys span {
+  display: grid;
+  place-items: center;
+  height: 1.25rem;
+  border-radius: 4px;
+  background: var(--terminal-key);
+  box-shadow: inset 0 -2px 0 oklch(0 0 0 / 0.35);
+  color: oklch(0.85 0.005 250);
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+}
+
+button.pay-key {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+  border-color: oklch(0.45 0.12 150);
+  background: oklch(0.55 0.13 150);
+  color: oklch(0.98 0.01 150);
+  box-shadow: 0 3px 0 oklch(0.38 0.1 150);
+  text-align: left;
+}
+button.pay-key:hover:not(:disabled) {
+  background: oklch(0.6 0.13 150);
+}
+button.pay-key:disabled {
+  background: var(--terminal-key);
+  border-color: var(--terminal-edge);
+  color: oklch(0.7 0.005 250);
+  opacity: 1;
+}
+.pay-hint {
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  font-weight: 400;
+  opacity: 0.8;
+}
+.terminal-slot {
+  position: absolute;
+  bottom: 0.55rem;
+  left: 18%;
+  right: 18%;
+  height: 4px;
+  border-radius: 2px;
+  background: oklch(0 0 0 / 0.6);
+}
+
+/* The receipt curls out of the slot at the bottom of the terminal. */
+.receipt-strip {
+  width: min(100% - 3rem, 15.5rem);
+  margin-top: -0.4rem;
+  padding: var(--space-4) var(--space-3) var(--space-3);
+  font-size: var(--step--2);
+  line-height: 1.35;
+  rotate: 1deg;
+  /* Torn zigzag bottom edge: solid paper, then a row of teeth. */
+  mask:
+    linear-gradient(black, black) top / 100% calc(100% - 6px) no-repeat,
+    conic-gradient(from 135deg at 50% 0, black 90deg, transparent 0) bottom / 12px 6px repeat-x;
+}
+.receipt-strip ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.3rem;
+}
+.receipt-strip li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+}
+.r-merchant {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.r-card {
+  grid-column: 1 / -1;
+  color: var(--ink-soft);
+}
+.r-earlier {
+  display: block !important;
+  text-align: center;
+  color: var(--ink-soft);
+}
+.receipt-empty {
+  margin: 0;
+  text-align: center;
+  color: var(--ink-soft);
+}
+.receipt-last {
+  margin-top: var(--space-2);
+  padding-top: var(--space-2);
+  border-top: 1.5px dashed var(--ink-faint);
+  font-weight: 600;
+}
+.receipt-last p {
+  margin: 0;
+}
+
+/* Phones: the keypad is decoration, so it goes. */
+@media (width < 48rem) {
+  .terminal-keys {
+    display: none;
+  }
+  .terminal {
+    padding-bottom: var(--space-4);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* One soft flash per payment (well under the three-per-second limit). */
+  .approved {
+    animation: approved 1.3s var(--ease-out);
+  }
+  .receipt-strip li:last-child,
+  .receipt-last {
+    animation: feed var(--dur) steps(4, end);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .approved {
+    display: none;
+  }
+}
+@keyframes approved {
+  0%,
+  55% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes feed {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+}

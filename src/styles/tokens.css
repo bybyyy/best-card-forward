@@ -1,0 +1,87 @@
+/* Design tokens for "The Counter": a checkout counter seen from above.
+   The counter and the UI stay muted (laminate, ink, paper) so the cards are
+   the only strong color on screen. Every UI color lives here; the cards'
+   physical materials (metals, chip gold) are in CreditCard.css. */
+
+:root {
+  color-scheme: light;
+
+  /* Surfaces */
+  --counter: oklch(0.9 0.017 82);
+  --counter-deep: oklch(0.84 0.02 78);
+  --counter-speck: oklch(0.62 0.025 70 / 0.18);
+  --paper: oklch(0.985 0.005 95);
+  --paper-shade: oklch(0.94 0.009 88);
+  --paper-edge: oklch(0.86 0.012 85);
+  --ink: oklch(0.23 0.012 60);
+  --ink-soft: oklch(0.46 0.015 65);
+  --ink-faint: oklch(0.62 0.014 70);
+  --rule: oklch(0.8 0.016 76);
+  /* Text set directly on the counter (paper surfaces use --ink) */
+  --on-counter: var(--ink);
+  --on-counter-soft: var(--ink-soft);
+
+  /* The payment terminal */
+  --terminal-body: oklch(0.27 0.008 250);
+  --terminal-edge: oklch(0.36 0.01 250);
+  --terminal-key: oklch(0.33 0.008 250);
+  --screen: oklch(0.83 0.075 128);
+  --screen-ink: oklch(0.27 0.05 140);
+  --screen-glow: oklch(0.9 0.11 128);
+
+  /* Stamps and signals */
+  --keep: oklch(0.47 0.12 150);
+  --downgrade: oklch(0.56 0.12 70);
+  --cancel: oklch(0.5 0.18 28);
+  --focus: oklch(0.52 0.15 255);
+  --shadow: oklch(0.25 0.03 60 / 0.28);
+
+  /* Type */
+  --font-ui: "Instrument Sans Variable", "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Martian Mono Variable", "Martian Mono", ui-monospace, Menlo, Consolas, monospace;
+  --step--2: clamp(0.69rem, 0.66rem + 0.12vw, 0.76rem);
+  --step--1: clamp(0.8rem, 0.77rem + 0.16vw, 0.9rem);
+  --step-0: clamp(0.95rem, 0.91rem + 0.2vw, 1.06rem);
+  --step-1: clamp(1.14rem, 1.07rem + 0.35vw, 1.33rem);
+  --step-2: clamp(1.37rem, 1.24rem + 0.6vw, 1.7rem);
+  --step-3: clamp(1.64rem, 1.42rem + 1.1vw, 2.3rem);
+  --step-4: clamp(2.1rem, 1.6rem + 2.6vw, 3.9rem);
+
+  /* Space */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2.5rem;
+  --space-7: 4rem;
+
+  /* Motion: physical, not floaty. Snaps overshoot a little. */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-snap: cubic-bezier(0.25, 1.35, 0.4, 1);
+  --dur-fast: 140ms;
+  --dur: 260ms;
+  --dur-slow: 620ms;
+
+  /* Cards: ISO/IEC 7810 ID-1 proportions (85.60 x 53.98 mm) */
+  --card-ratio: 85.6 / 53.98;
+  --card-radius: 3.6%;
+}
+
+/* "Night shift": the counter after closing. Turned on with
+   <html data-theme="night"> (the settings drawer comes in week 4). */
+:root[data-theme="night"] {
+  color-scheme: dark;
+  --counter: oklch(0.24 0.012 70);
+  --counter-deep: oklch(0.2 0.012 70);
+  --counter-speck: oklch(0.6 0.02 70 / 0.1);
+  --paper: oklch(0.93 0.008 90);
+  --paper-shade: oklch(0.86 0.01 88);
+  --paper-edge: oklch(0.7 0.012 85);
+  --ink: oklch(0.2 0.012 60);
+  --ink-soft: oklch(0.42 0.015 65);
+  --rule: oklch(0.42 0.014 72);
+  --on-counter: oklch(0.92 0.01 85);
+  --on-counter-soft: oklch(0.74 0.015 80);
+  --shadow: oklch(0.05 0.01 60 / 0.55);
+}

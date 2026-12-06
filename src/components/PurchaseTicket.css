@@ -1,0 +1,84 @@
+.ticket {
+  --perf: 7px;
+  position: relative;
+  padding: var(--space-5) var(--space-5) var(--space-4);
+  /* Perforated top and bottom edges, cut with a mask. */
+  mask:
+    radial-gradient(circle at 50% 0, transparent calc(var(--perf) / 2), black calc(var(--perf) / 2 + 0.5px)) top / var(--perf) 51% repeat-x,
+    radial-gradient(circle at 50% 100%, transparent calc(var(--perf) / 2), black calc(var(--perf) / 2 + 0.5px)) bottom / var(--perf) 51% repeat-x;
+  rotate: -0.6deg;
+}
+.ticket-top {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.ticket-meta,
+.ticket-cat {
+  margin: 0;
+  font-size: var(--step--2);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.ticket-cat {
+  margin-left: auto;
+  padding: 0.15em 0.5em;
+  border: 1.5px solid currentColor;
+  rotate: 2deg;
+}
+.ticket-dots {
+  display: flex;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ticket-dots li {
+  width: 7px;
+  height: 7px;
+  border: 1.5px solid var(--ink-faint);
+  border-radius: 50%;
+}
+.ticket-dots li[data-state="done"] {
+  background: var(--ink-faint);
+}
+.ticket-dots li[data-state="now"] {
+  border-color: var(--ink);
+  background: var(--ink);
+}
+.ticket-merchant {
+  margin: var(--space-3) 0 var(--space-1);
+  font-size: var(--step-3);
+  font-stretch: 85%;
+  overflow-wrap: anywhere;
+}
+.ticket-amount {
+  margin: 0;
+  font-size: var(--step-2);
+  font-weight: 600;
+}
+.ticket-amount .usd {
+  font-size: var(--step--1);
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+.ticket-skeleton {
+  height: 4.5rem;
+  margin-top: var(--space-3);
+  background: repeating-linear-gradient(var(--paper-shade) 0 1.1rem, transparent 1.1rem 1.6rem);
+}
+
+/* Each new purchase is dealt onto the counter. */
+@media (prefers-reduced-motion: no-preference) {
+  .ticket {
+    animation: deal var(--dur-slow) var(--ease-snap);
+  }
+}
+@keyframes deal {
+  from {
+    translate: -2rem -1.2rem;
+    rotate: -5deg;
+    opacity: 0;
+  }
+}

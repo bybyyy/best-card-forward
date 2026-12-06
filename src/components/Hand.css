@@ -1,0 +1,184 @@
+.hand-area {
+  margin-top: var(--space-3);
+}
+.hand {
+  list-style: none;
+  margin: 0;
+  padding: var(--space-5) 0 0;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 13rem);
+  justify-content: center;
+  gap: var(--space-4);
+  align-items: start;
+}
+
+/* Fanned like a hand of cards: tilted out from the middle, lower at the ends. */
+.hand-card {
+  --offset: calc(var(--i) - (var(--n) - 1) / 2);
+  display: grid;
+  gap: var(--space-2);
+  rotate: calc(var(--offset) * 2.5deg);
+  translate: 0 calc(var(--offset) * var(--offset) * 0.35rem);
+  transform-origin: 50% 120%;
+}
+button.hand-pick {
+  display: grid;
+  gap: var(--space-2);
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--on-counter);
+  text-align: left;
+  cursor: grab;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+  translate: 0 0;
+  transition: translate var(--dur) var(--ease-snap);
+}
+button.hand-pick:hover {
+  background: none;
+}
+button.hand-pick:active:not(:disabled) {
+  box-shadow: none;
+  cursor: grabbing;
+}
+.hand-card[data-selected] button.hand-pick {
+  translate: 0 -1.1rem;
+}
+.hand-card[data-selected] .cc {
+  outline: 3px solid var(--ink);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+/* While its copy is being dragged, the card leaves a ghost behind. */
+.hand-card[data-dragging] .cc {
+  opacity: 0.25;
+}
+.hand-name {
+  font-size: var(--step--1);
+  font-weight: 650;
+}
+kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.5em;
+  height: 1.5em;
+  border: 1.5px solid currentColor;
+  border-radius: 3px;
+  font: 600 0.75em var(--font-mono);
+}
+
+/* Credit stubs: little perforated coupons. Used ones are punched out. */
+.stubs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+.stub {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  gap: var(--space-2);
+  padding: 0.25rem 0.5rem 0.25rem 0.65rem;
+  background:
+    radial-gradient(circle at 0 50%, transparent 4px, var(--paper) 4.5px);
+  color: var(--ink);
+  font-size: var(--step--2);
+  border-left: 1.5px dashed var(--ink-faint);
+}
+.stub-amount {
+  font-weight: 700;
+}
+.stub-period {
+  color: var(--ink-soft);
+}
+.stub[data-used] {
+  background: radial-gradient(circle at 0 50%, transparent 4px, var(--paper-shade) 4.5px);
+  color: var(--ink-faint);
+  text-decoration: line-through;
+}
+
+/* Welcome bonus quest meter */
+.quest {
+  display: grid;
+  gap: 3px;
+}
+.quest-label {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin: 0;
+  font-size: var(--step--2);
+}
+.quest-label span {
+  color: var(--on-counter-soft);
+}
+.quest-bar {
+  height: 6px;
+  background: var(--paper-shade);
+  box-shadow: inset 0 0 0 1px var(--rule);
+}
+.quest-bar span {
+  display: block;
+  height: 100%;
+  background: var(--ink);
+  transition: inline-size var(--dur-slow) var(--ease-out);
+}
+.quest.earned {
+  justify-self: start;
+  margin: 0;
+  padding: 0.1rem 0.45rem;
+  border: 2px solid var(--keep);
+  color: var(--keep);
+  font: 700 var(--step--2) var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  rotate: -3deg;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .quest.earned {
+    animation: stamp 420ms var(--ease-snap);
+  }
+}
+@keyframes stamp {
+  from {
+    scale: 2.2;
+    opacity: 0;
+  }
+}
+
+.hand-help {
+  margin-top: var(--space-4);
+  color: var(--on-counter-soft);
+  text-align: center;
+}
+
+/* Phones: the hand becomes a strip you swipe through. */
+@media (width < 48rem) {
+  .hand {
+    display: flex;
+    gap: var(--space-3);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    padding: var(--space-5) var(--space-4) var(--space-3);
+    margin-inline: calc(var(--space-4) * -1);
+    scroll-padding-inline: var(--space-4);
+  }
+  .hand-card {
+    flex: 0 0 min(70vw, 15rem);
+    scroll-snap-align: start;
+    rotate: 0deg;
+    translate: 0 0;
+  }
+}
+@media (width < 48rem) and (prefers-reduced-motion: no-preference) {
+  .hand {
+    scroll-behavior: smooth;
+  }
+}

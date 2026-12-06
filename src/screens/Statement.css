@@ -1,0 +1,190 @@
+.statement-screen {
+  max-width: 36rem;
+}
+.statement-headline {
+  font-size: var(--step-3);
+  font-stretch: 88%;
+  text-align: center;
+}
+
+/* Thermal receipt paper: narrow, faintly warm, torn top and bottom. */
+.receipt {
+  --print-step: 55ms;
+  padding: var(--space-6) var(--space-5);
+  font-size: var(--step--1);
+  line-height: 1.45;
+  background:
+    linear-gradient(90deg, oklch(0 0 0 / 0.025), transparent 8%, transparent 92%, oklch(0 0 0 / 0.025)),
+    var(--paper);
+  mask:
+    conic-gradient(from -45deg at 50% 100%, black 90deg, transparent 0) top / 12px 6px repeat-x,
+    linear-gradient(black, black) center / 100% calc(100% - 12px) no-repeat,
+    conic-gradient(from 135deg at 50% 0, black 90deg, transparent 0) bottom / 12px 6px repeat-x;
+}
+.receipt p {
+  margin: 0;
+}
+.r-head {
+  margin-bottom: var(--space-5);
+  text-align: center;
+  letter-spacing: 0.08em;
+}
+.r-title {
+  font-size: var(--step-1);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.r-line,
+.receipt summary {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+.r-leader {
+  flex: 1;
+  min-width: 1rem;
+  border-bottom: 1.5px dotted var(--ink-faint);
+  translate: 0 -0.25em;
+}
+.r-line.dim {
+  color: var(--ink-soft);
+}
+.r-line.strong {
+  font-size: var(--step-1);
+  font-weight: 800;
+  padding-block: 0.3rem;
+  border-block: 2px solid var(--ink);
+  margin-block: 0.3rem;
+}
+
+.r-card {
+  position: relative;
+  padding-block: var(--space-3) var(--space-4);
+  border-top: 1.5px dashed var(--ink-faint);
+}
+.receipt summary {
+  cursor: pointer;
+  list-style: none;
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+}
+.receipt summary::-webkit-details-marker {
+  display: none;
+}
+.receipt summary::before {
+  content: "+";
+  display: inline-block;
+  width: 1ch;
+}
+.receipt details[open] > summary::before {
+  content: "–";
+}
+.r-card-name {
+  font-family: var(--font-ui);
+  font-size: var(--step-0);
+}
+.r-verdict {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+.r-why {
+  color: var(--ink-soft);
+  font-family: var(--font-ui);
+  font-size: var(--step--1);
+}
+
+/* Rubber stamps: inked, crooked, a little uneven. */
+.stamp {
+  flex: none;
+  padding: 0.15rem 0.6rem;
+  border: 3px double currentColor;
+  border-radius: 4px;
+  font: 800 var(--step-1) var(--font-mono);
+  letter-spacing: 0.12em;
+  rotate: -8deg;
+  opacity: 0.85;
+  mix-blend-mode: multiply;
+  mask-image: radial-gradient(circle at 30% 40%, black 60%, oklch(0 0 0 / 0.6) 100%);
+}
+.stamp[data-verdict="KEEP"] {
+  color: var(--keep);
+}
+.stamp[data-verdict="DOWNGRADE"] {
+  color: var(--downgrade);
+  rotate: 5deg;
+  font-size: var(--step-0);
+}
+.stamp[data-verdict="CANCEL"] {
+  color: var(--cancel);
+  rotate: -4deg;
+}
+
+.r-totals {
+  padding-top: var(--space-3);
+  border-top: 2px solid var(--ink);
+}
+.r-section {
+  margin-top: var(--space-5) !important;
+  margin-bottom: var(--space-2) !important;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+.r-misses ol {
+  margin: 0;
+  padding-left: 1.4rem;
+  display: grid;
+  gap: var(--space-2);
+}
+.r-miss {
+  display: grid;
+}
+.r-miss-what {
+  font-weight: 600;
+}
+.r-miss .usd {
+  color: var(--ink-soft);
+}
+.r-foot {
+  margin-top: var(--space-5) !important;
+  text-align: center;
+  color: var(--ink-soft);
+  letter-spacing: 0.04em;
+}
+
+.statement-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+.share-note {
+  text-align: center;
+}
+
+/* Printing: each line feeds out in turn; stamps land once their card is printed. */
+@media (prefers-reduced-motion: no-preference) {
+  .receipt [style*="--i"] {
+    animation: print 180ms steps(3, end) backwards;
+    animation-delay: calc(var(--i) * var(--print-step));
+  }
+  .receipt .stamp {
+    animation: stamp-land 380ms var(--ease-snap) backwards;
+    animation-delay: calc(var(--i) * var(--print-step) + 150ms);
+  }
+}
+@keyframes print {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+}
+@keyframes stamp-land {
+  from {
+    scale: 2.4;
+    opacity: 0;
+  }
+}

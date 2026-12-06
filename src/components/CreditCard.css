@@ -1,0 +1,314 @@
+/* The card. Sizes come from the parent (set width on .cc); everything
+   inside is measured in cqw, so a card scales like a real object.
+   Card materials (metals, chip gold) are physical colors, so they live here
+   rather than in tokens.css. */
+
+.cc {
+  --px: 0.5;
+  --py: 0.3;
+  --card-color: oklch(0.35 0.02 250);
+  --card-ink: oklch(0.97 0.01 90);
+  --emboss-light: oklch(1 0 0 / 0.35);
+  --emboss-dark: oklch(0 0 0 / 0.5);
+  position: relative;
+  width: 100%;
+  aspect-ratio: var(--card-ratio);
+  container-type: inline-size;
+  perspective: 900px;
+  /* identity transforms so hover/drag states never change stacking */
+  translate: 0 0;
+  rotate: 0deg;
+  scale: 1;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.cc-inner {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  rotate: y 0deg;
+}
+.cc[data-flipped] .cc-inner {
+  rotate: y 180deg;
+}
+
+.cc-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: var(--card-radius) / calc(var(--card-radius) * 1.586);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  color: var(--card-ink);
+  background-color: var(--card-color);
+  box-shadow:
+    inset 0 0 0 1px oklch(1 0 0 / 0.12),
+    0 1px 1px oklch(0 0 0 / 0.25),
+    0 10px 22px -12px var(--shadow);
+}
+.cc-back {
+  rotate: y 180deg;
+}
+
+/* Moving light: a soft highlight that follows the pointer. */
+.cc-face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at calc(var(--px) * 100%) calc(var(--py) * 100%),
+    oklch(1 0 0 / 0.22),
+    transparent 55%
+  );
+  mix-blend-mode: soft-light;
+}
+
+/* ---- Front layout ---- */
+.cc-front > span {
+  position: absolute;
+}
+.cc-issuer {
+  top: 7%;
+  left: 7%;
+  font-family: var(--font-ui);
+  font-size: 4.6cqw;
+  font-weight: 650;
+  font-stretch: 80%;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.cc-name {
+  right: 7%;
+  bottom: 8%;
+  max-width: 50%;
+  font-family: var(--font-ui);
+  font-size: 5.4cqw;
+  font-weight: 700;
+  line-height: 1;
+  text-align: right;
+}
+
+.cc-chip {
+  top: 34%;
+  left: 9%;
+  width: 14.5cqw;
+  aspect-ratio: 1.3;
+  border-radius: 18% / 24%;
+  background:
+    linear-gradient(90deg, transparent 31%, oklch(0.45 0.06 80 / 0.55) 31% 34%, transparent 34% 66%, oklch(0.45 0.06 80 / 0.55) 66% 69%, transparent 69%),
+    linear-gradient(transparent 30%, oklch(0.45 0.06 80 / 0.55) 30% 34%, transparent 34% 66%, oklch(0.45 0.06 80 / 0.55) 66% 70%, transparent 70%),
+    linear-gradient(135deg, oklch(0.88 0.09 88), oklch(0.7 0.1 78) 45%, oklch(0.92 0.08 90) 55%, oklch(0.66 0.1 75));
+  box-shadow: inset 0 0 0 1px oklch(0.4 0.06 75 / 0.6);
+}
+/* Contactless mark: three arcs, drawn with borders. */
+.cc-wave {
+  top: 36%;
+  left: 27%;
+  width: 6cqw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 0.6cqw solid transparent;
+  border-right-color: currentColor;
+  opacity: 0.55;
+  box-shadow: 1.6cqw 0 0 -0.6cqw transparent;
+}
+.cc-wave::before,
+.cc-wave::after {
+  content: "";
+  position: absolute;
+  inset: -1.8cqw;
+  border-radius: 50%;
+  border: 0.6cqw solid transparent;
+  border-right-color: currentColor;
+}
+.cc-wave::after {
+  inset: -3.6cqw;
+}
+
+.cc-number {
+  top: 58%;
+  left: 8%;
+  font-family: var(--font-mono);
+  font-size: 5.6cqw;
+  font-weight: 500;
+  font-stretch: 80%;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  /* Embossed: lit from the top left, shadowed bottom right. */
+  text-shadow:
+    -0.25cqw -0.25cqw 0 var(--emboss-light),
+    0.3cqw 0.35cqw 0.3cqw var(--emboss-dark);
+}
+.cc-holder {
+  bottom: 8%;
+  left: 8%;
+  display: grid;
+  font-family: var(--font-mono);
+  font-size: 3.2cqw;
+  font-stretch: 80%;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-shadow: 0.2cqw 0.25cqw 0.2cqw var(--emboss-dark);
+}
+.cc-thru {
+  font-size: 2.4cqw;
+  opacity: 0.8;
+}
+
+/* ---- Back ---- */
+.cc-stripe {
+  position: absolute;
+  top: 9%;
+  left: 0;
+  right: 0;
+  height: 18%;
+  background: linear-gradient(oklch(0.16 0 0), oklch(0.24 0 0));
+}
+.cc-terms {
+  position: absolute;
+  top: 33%;
+  left: 7%;
+  right: 7%;
+  display: grid;
+  gap: 0.8cqw;
+  font-family: var(--font-mono);
+  font-size: 3.3cqw;
+  font-stretch: 85%;
+  line-height: 1.2;
+}
+.cc-terms span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.cc-fee {
+  margin-top: 0.8cqw;
+  font-weight: 700;
+}
+.cc-sign {
+  position: absolute;
+  right: 7%;
+  bottom: 6%;
+  padding: 0.6cqw 2cqw;
+  background: repeating-linear-gradient(-45deg, oklch(0.97 0.01 90), oklch(0.97 0.01 90) 1cqw, oklch(0.9 0.02 90) 1cqw 2cqw);
+  color: oklch(0.3 0.02 250);
+  font-family: var(--font-ui);
+  font-style: italic;
+  font-size: 3.4cqw;
+}
+
+/* ---- Finishes ---- */
+
+/* Matte plastic: flat color with a little grain. */
+.cc[data-finish="plastic-matte"] .cc-face {
+  background-image:
+    radial-gradient(circle at 30% 40%, oklch(1 0 0 / 0.05) 0.4px, transparent 1px),
+    linear-gradient(160deg, oklch(1 0 0 / 0.08), transparent 40%, oklch(0 0 0 / 0.18));
+  background-size: 4px 4px, 100% 100%;
+}
+
+/* Gloss plastic: a bright band of reflected light. */
+.cc[data-finish="plastic-gloss"] .cc-face {
+  background-image:
+    linear-gradient(115deg, transparent 28%, oklch(1 0 0 / 0.2) 40%, oklch(1 0 0 / 0.05) 48%, transparent 56%),
+    linear-gradient(160deg, oklch(1 0 0 / 0.1), transparent 45%, oklch(0 0 0 / 0.22));
+}
+.cc[data-finish="plastic-gloss"] .cc-face::after {
+  background: radial-gradient(circle at calc(var(--px) * 100%) calc(var(--py) * 100%), oklch(1 0 0 / 0.38), transparent 40%);
+  mix-blend-mode: overlay;
+}
+
+/* Brushed metal: fine horizontal grain over a metallic sweep. */
+.cc[data-finish^="metal-"] .cc-face {
+  --grain: repeating-linear-gradient(0deg, oklch(1 0 0 / 0.07) 0 1px, oklch(0 0 0 / 0.06) 1px 2px, transparent 2px 3px);
+  --emboss-light: oklch(1 0 0 / 0.55);
+  --emboss-dark: oklch(0 0 0 / 0.35);
+}
+.cc[data-finish^="metal-"] .cc-face::after {
+  background: linear-gradient(
+    calc(100deg + var(--px) * 40deg),
+    transparent 20%,
+    oklch(1 0 0 / 0.35) calc(var(--px) * 60% + 20%),
+    transparent 80%
+  );
+  mix-blend-mode: soft-light;
+}
+.cc[data-finish="metal-silver"] .cc-face {
+  --card-ink: oklch(0.28 0.01 250);
+  background-image: var(--grain),
+    linear-gradient(135deg, oklch(0.88 0.005 250), oklch(0.72 0.008 250) 40%, oklch(0.95 0.004 250) 52%, oklch(0.68 0.008 250) 72%, oklch(0.84 0.006 250));
+}
+.cc[data-finish="metal-gold"] .cc-face {
+  --card-ink: oklch(0.3 0.05 70);
+  background-image: var(--grain),
+    linear-gradient(135deg, oklch(0.84 0.1 85), oklch(0.68 0.11 75) 42%, oklch(0.91 0.08 90) 53%, oklch(0.62 0.1 72) 74%, oklch(0.8 0.1 82));
+}
+.cc[data-finish="metal-rose"] .cc-face {
+  --card-ink: oklch(0.32 0.05 30);
+  background-image: var(--grain),
+    linear-gradient(135deg, oklch(0.85 0.05 40), oklch(0.7 0.07 35) 42%, oklch(0.91 0.04 45) 53%, oklch(0.64 0.07 32) 74%, oklch(0.8 0.05 38));
+}
+.cc[data-finish="metal-black"] .cc-face {
+  --card-ink: oklch(0.86 0.06 85);
+  --emboss-light: oklch(1 0 0 / 0.18);
+  --emboss-dark: oklch(0 0 0 / 0.7);
+  background-image: var(--grain),
+    linear-gradient(135deg, oklch(0.27 0.003 250), oklch(0.17 0.003 250) 45%, oklch(0.33 0.004 250) 55%, oklch(0.15 0.003 250));
+}
+
+/* Holographic foil: a rainbow that turns as the light moves. */
+.cc[data-finish="foil-holo"] .cc-face {
+  background-image: linear-gradient(160deg, oklch(1 0 0 / 0.08), transparent 50%, oklch(0 0 0 / 0.25));
+}
+.cc[data-finish="foil-holo"] .cc-front::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: conic-gradient(
+    from calc(var(--px) * 180deg + var(--py) * 90deg) at calc(var(--px) * 100%) calc(var(--py) * 100%),
+    oklch(0.8 0.14 20),
+    oklch(0.85 0.14 90),
+    oklch(0.82 0.13 160),
+    oklch(0.8 0.12 230),
+    oklch(0.78 0.14 300),
+    oklch(0.8 0.14 20)
+  );
+  mix-blend-mode: color-dodge;
+  opacity: 0.45;
+  mask-image: repeating-linear-gradient(115deg, black 0 3px, oklch(0 0 0 / 0.55) 3px 6px);
+}
+
+/* Clear acrylic: tinted, see-through, with a lit edge. */
+.cc[data-finish="acrylic-clear"] .cc-face {
+  --card-ink: oklch(0.25 0.03 230);
+  --emboss-light: oklch(1 0 0 / 0.7);
+  --emboss-dark: oklch(0.2 0.04 230 / 0.35);
+  background-color: color-mix(in oklch, var(--card-color) 38%, transparent);
+  background-image: linear-gradient(135deg, oklch(1 0 0 / 0.45), transparent 30%, transparent 70%, oklch(1 0 0 / 0.25));
+  box-shadow:
+    inset 0 0 0 1.5px oklch(1 0 0 / 0.7),
+    inset 0 0 12px oklch(1 0 0 / 0.35),
+    0 10px 22px -14px var(--shadow);
+  -webkit-backdrop-filter: blur(3px) saturate(1.2);
+  backdrop-filter: blur(3px) saturate(1.2);
+}
+
+/* ---- Motion ---- */
+@media (prefers-reduced-motion: no-preference) {
+  .cc-inner {
+    transition: rotate var(--dur-slow) var(--ease-out);
+  }
+}
+/* Tilt toward the pointer, on devices that hover. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .cc {
+    transition: transform var(--dur) var(--ease-out);
+  }
+  .cc[data-pointer] {
+    transform: perspective(900px) rotateX(calc((0.5 - var(--py)) * 12deg)) rotateY(calc((var(--px) - 0.5) * 16deg));
+    transition-duration: 60ms;
+  }
+}

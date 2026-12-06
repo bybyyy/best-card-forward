@@ -1,0 +1,71 @@
+.counter {
+  padding-top: var(--space-5);
+}
+.counter-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3) var(--space-5);
+}
+
+/* Year to date, like the running total on a register display. */
+.ytd {
+  display: flex;
+  gap: var(--space-4);
+  margin: 0;
+  font-size: var(--step--1);
+}
+.ytd div {
+  display: grid;
+}
+.ytd dt {
+  font-size: var(--step--2);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--on-counter-soft);
+}
+.ytd dd {
+  margin: 0;
+  font-weight: 600;
+}
+.ytd-net dd {
+  font-size: var(--step-1);
+}
+.ytd-net[data-sign="minus"] dd {
+  color: var(--cancel);
+}
+.ytd-net[data-sign="plus"] dd {
+  color: var(--keep);
+}
+
+/* Ticket on the left, terminal on the right. */
+.counter-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(16rem, 1fr);
+  align-items: start;
+  gap: var(--space-4) var(--space-6);
+  margin-top: var(--space-4);
+}
+
+/* The card that follows the pointer while dragging. */
+.cc-lifted {
+  rotate: -4deg;
+  scale: 1.04;
+  filter: drop-shadow(0 18px 18px var(--shadow));
+  cursor: grabbing;
+}
+
+.counter-quit {
+  margin-top: var(--space-6);
+  text-align: center;
+}
+
+@media (width < 48rem) {
+  .counter-top {
+    grid-template-columns: 1fr;
+  }
+  .ytd {
+    gap: var(--space-3);
+  }
+}

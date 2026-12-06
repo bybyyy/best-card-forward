@@ -1,7 +1,8 @@
 // Screen switcher. Owns the game reducer, loads the data files, deals each
 // month once its merchants and exchange rate are ready, prefetches the next
 // city, and saves the game to sessionStorage so a refresh resumes it.
-import { useEffect, useReducer, useState } from "react";
+import { useCallback, useEffect, useReducer, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { loadGameData } from "./api/data.js";
 import { getMerchants } from "./api/merchants.js";
 import { getRates } from "./api/rates.js";
@@ -26,7 +27,36 @@ function restore() {
 export default function App() {
   const [data, setData] = useState(null);
   const [loadError, setLoadError] = useState(null);
-  const [state, dispatch] = useReducer(gameReducer, undefined, restore);
+  const [state, rawDispatch] = useReducer(gameReducer, undefined, restore);
+  const stateRef = useRef(state);
+  stateRef.current = state;
+
+  // Actions that change the screen cross-fade with the View Transitions
+  // API where it exists (and motion is welcome); everything else is instant.
+  const dispatch = useCallback((action) => {
+    const s = stateRef.current;
+    const changesScreen =
+      ["SETUP", "START", "NEXT_MONTH", "QUIT"].includes(action.type) ||
+      (action.type === "PAY" && s.deal && s.index === s.deal.purchases.length - 1);
+    const motionOk = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (changesScreen && motionOk && document.startViewTransition) {
+      document.startViewTransition(() => flushSync(() => rawDispatch(action)));
+    } else {
+      rawDispatch(action);
+    }
+  }, []);
+
+  // After a screen change, move focus to the new screen's heading so
+  // keyboard and screen reader users land at the top of what's new.
+  const firstScreen = useRef(true);
+  useEffect(() => {
+    if (firstScreen.current) {
+      firstScreen.current = false;
+      return;
+    }
+    document.querySelector("main h1")?.focus({ preventScroll: true });
+    window.scrollTo({ top: 0 });
+  }, [state.screen, state.month]);
 
   useEffect(() => {
     loadGameData().then(setData, (err) => setLoadError(err.message));

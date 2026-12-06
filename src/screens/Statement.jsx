@@ -1,10 +1,12 @@
-// The year-end statement: what each card was worth, the verdicts, and the
+// The year-end statement: a thermal receipt that prints line by line, one
+// section per card ending in a KEEP / DOWNGRADE / CANCEL stamp, then the
 // purchases where another card in your wallet would have done better.
 import { useEffect, useMemo, useState } from "react";
 import { local } from "../api/storage.js";
+import { merchantName, PurchaseAmount } from "../components/purchaseText.jsx";
 import { buildStatement } from "../game/hindsight.js";
 import { formatUSD } from "../game/money.js";
-import { PurchaseAmount, merchantName } from "./Table.jsx";
+import "./Statement.css";
 
 function verdictText(verdict, card) {
   if (verdict === "KEEP") {
@@ -12,6 +14,17 @@ function verdictText(verdict, card) {
   }
   if (verdict === "DOWNGRADE") return "Worth it, but not with its annual fee.";
   return "A plain no-fee 1.5% card would have done better.";
+}
+
+// A receipt line: label on the left, amount on the right, dotted leader.
+function Line({ i, label, value, strong, className = "" }) {
+  return (
+    <p className={`r-line ${strong ? "strong" : ""} ${className}`} style={{ "--i": i }}>
+      <span>{label}</span>
+      <span className="r-leader" aria-hidden="true" />
+      <span>{value}</span>
+    </p>
+  );
 }
 
 export default function Statement({ state, dispatch }) {
@@ -48,95 +61,111 @@ export default function Statement({ state, dispatch }) {
     }
   }
 
+  const back = totals.rewards + totals.welcome + totals.creditsUsed;
+  const fees = totals.annualFees + totals.fxFees;
+  let n = 0; // line counter for the print-out delay
+
   return (
-    <main className="screen wide">
-      <p className="eyebrow">Year-end statement · year {seed}</p>
-      <h1>
-        You paid {formatUSD(totals.annualFees + totals.fxFees)} in fees and got{" "}
-        {formatUSD(totals.rewards + totals.welcome + totals.creditsUsed)} back.
+    <main className="screen statement-screen">
+      <h1 className="statement-headline" tabIndex={-1}>
+        You paid {formatUSD(fees)} in fees and got {formatUSD(back)} back.
       </h1>
-      <p className="lede">
-        Net: <strong>{formatUSD(totals.net)}</strong>. A plain no-fee 1.5% card would have earned{" "}
-        {formatUSD(statement.baseline)} on the same {formatUSD(totals.spend)} of spending. With the best
-        card from your wallet at every register, you'd have netted {formatUSD(statement.hindsight.net)}.
-      </p>
 
-      <section>
-        <h2>Card by card</h2>
-        <table className="statement">
-          <thead>
-            <tr>
-              <th scope="col">Card</th>
-              <th scope="col">Spent on it</th>
-              <th scope="col">Rewards</th>
-              <th scope="col">Welcome</th>
-              <th scope="col">Credits used</th>
-              <th scope="col">Credits wasted</th>
-              <th scope="col">Fees</th>
-              <th scope="col">Net</th>
-              <th scope="col">Verdict</th>
-            </tr>
-          </thead>
-          <tbody>
-            {statement.cards.map(({ card, ledger, value, baseline, verdict }) => (
-              <tr key={card.id}>
-                <th scope="row">{card.name}</th>
-                <td>{formatUSD(ledger.spend)}</td>
-                <td>{formatUSD(value.rewards)}</td>
-                <td>{formatUSD(value.welcome)}</td>
-                <td>{formatUSD(value.creditsUsed)}</td>
-                <td>{formatUSD(value.creditsWasted)}</td>
-                <td>{formatUSD(value.annualFee + value.fxFees)}</td>
-                <td>
-                  <strong>{formatUSD(value.net)}</strong>
-                </td>
-                <td>
-                  <strong>{verdict}</strong>
-                  <br />
-                  <span className="small muted">
-                    {verdictText(verdict, card)} (1.5% would be {formatUSD(baseline)})
+      <article className="receipt paper mono" aria-label="Year-end statement">
+        <header className="r-head" style={{ "--i": n++ }}>
+          <p className="r-title">BEST CARD FORWARD</p>
+          <p>YEAR-END STATEMENT</p>
+          <p>
+            year {seed} · {history.length} purchases
+          </p>
+        </header>
+
+        {statement.cards.map(({ card, ledger, value, baseline, verdict }) => (
+          <section key={card.id} className="r-card">
+            <details open>
+              <summary style={{ "--i": n++ }}>
+                <span className="r-card-name">{card.name}</span>
+                <span className="r-leader" aria-hidden="true" />
+                <span>{formatUSD(value.net)}</span>
+              </summary>
+              <Line i={n++} label="Spent on it" value={formatUSD(ledger.spend)} />
+              <Line i={n++} label="Rewards" value={formatUSD(value.rewards)} />
+              {value.welcome > 0 && <Line i={n++} label="Welcome bonus" value={formatUSD(value.welcome)} />}
+              {(card.credits ?? []).length > 0 && (
+                <>
+                  <Line i={n++} label="Credits used" value={formatUSD(value.creditsUsed)} />
+                  <Line i={n++} label="Credits wasted" value={formatUSD(value.creditsWasted)} className="dim" />
+                </>
+              )}
+              {value.fxFees > 0 && <Line i={n++} label="Foreign fees" value={`−${formatUSD(value.fxFees)}`} />}
+              {value.annualFee > 0 && <Line i={n++} label="Annual fee" value={`−${formatUSD(value.annualFee)}`} />}
+              <Line i={n++} label="A 1.5% card would give" value={formatUSD(baseline)} className="dim" />
+            </details>
+            <div className="r-verdict">
+              <p className="r-why">{verdictText(verdict, card)}</p>
+              <p className="stamp" data-verdict={verdict} style={{ "--i": n++ }}>
+                {verdict}
+              </p>
+            </div>
+          </section>
+        ))}
+
+        <section className="r-totals">
+          <Line i={n++} label="Back to you" value={formatUSD(back)} />
+          <Line i={n++} label="Fees" value={`−${formatUSD(fees)}`} />
+          <Line i={n++} label="NET" value={formatUSD(totals.net)} strong />
+          <Line i={n++} label="No-fee 1.5% card" value={formatUSD(statement.baseline)} className="dim" />
+          <Line i={n++} label="Best card every time" value={formatUSD(statement.hindsight.net)} className="dim" />
+        </section>
+
+        <section className="r-misses">
+          <p className="r-section" style={{ "--i": n++ }}>
+            YOUR MOST EXPENSIVE PICKS
+          </p>
+          {statement.worstMisses.length === 0 ? (
+            <p className="r-line" style={{ "--i": n++ }}>
+              None. Best card in the wallet, every time.
+            </p>
+          ) : (
+            <ol>
+              {statement.worstMisses.map((m) => (
+                <li key={m.purchase.id} className="r-miss" style={{ "--i": n++ }}>
+                  <span className="r-miss-what">
+                    {merchantName(m.purchase)} · <PurchaseAmount purchase={m.purchase} />
                   </span>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        <p className="small muted">
-          Verdicts leave out the welcome bonus: it only pays once, so it can't justify next year's fee.
+                  <span>
+                    used {cardName(m.chosenId)}; {cardName(m.bestId)} was worth{" "}
+                    <strong>{formatUSD(m.lost)}</strong> more
+                  </span>
+                </li>
+              ))}
+            </ol>
+          )}
+        </section>
+
+        <p className="r-foot small" style={{ "--i": n++ }}>
+          Verdicts leave out welcome bonuses: they pay once, so they can't justify next year's fee.
+          <br />
+          THANK YOU FOR SHOPPING
         </p>
-      </section>
+      </article>
 
-      <section>
-        <h2>Your most expensive picks</h2>
-        {statement.worstMisses.length === 0 ? (
-          <p>None. You used the best card in your wallet every time.</p>
-        ) : (
-          <ol>
-            {statement.worstMisses.map((m) => (
-              <li key={m.purchase.id}>
-                {merchantName(m.purchase)}, <PurchaseAmount purchase={m.purchase} />: you used{" "}
-                {cardName(m.chosenId)}, but {cardName(m.bestId)} was worth {formatUSD(m.lost)} more.
-              </li>
-            ))}
-          </ol>
-        )}
-      </section>
-
-      <p>
-        <button type="button" className="primary" onClick={() => dispatch({ type: "QUIT" })}>
+      <div className="statement-actions">
+        <button type="button" className="primary big" onClick={() => dispatch({ type: "QUIT" })}>
           Play again
-        </button>{" "}
-        <button
-          type="button"
-          onClick={() => dispatch({ type: "SETUP", game: { seed, home, mode, snapshotOnly } })}
-        >
+        </button>
+        <button type="button" onClick={() => dispatch({ type: "SETUP", game: { seed, home, mode, snapshotOnly } })}>
           Same year, different wallet
-        </button>{" "}
+        </button>
         <button type="button" onClick={share}>
           Share this year
         </button>
-      </p>
-      {shareNote && <p role="status">{shareNote}</p>}
+      </div>
+      {shareNote && (
+        <p role="status" className="share-note">
+          {shareNote}
+        </p>
+      )}
     </main>
   );
 }

@@ -12,7 +12,8 @@
     "multipliers": {},
     "credits": [],
     "foreignFee": true,
-    "blurb": "2% on everything. Never the best card for a purchase, rarely the worst."
+    "blurb": "2% on everything. Never the best card for a purchase, rarely the worst.",
+    "color": "#1f5f6b"
   },
   {
     "id": "tamarind-campus",
@@ -35,7 +36,8 @@
       "points": 5000
     },
     "foreignFee": false,
-    "blurb": "A first card. Earns little, but charges nothing abroad."
+    "blurb": "A first card. Earns little, but charges nothing abroad.",
+    "color": "#c0602a"
   },
   {
     "id": "pellham-tableside",
@@ -99,7 +101,8 @@
       "points": 10000
     },
     "foreignFee": false,
-    "blurb": "3% on dinner and a show, no fee. The quiet rival to the metal cards."
+    "blurb": "3% on dinner and a show, no fee. The quiet rival to the metal cards.",
+    "color": "#7a2335"
   },
   {
     "id": "ashbury-meridian",
@@ -207,7 +210,8 @@
       "points": 12000
     },
     "foreignFee": false,
-    "blurb": "A travel card for people who take a few trips a year, not a few a month."
+    "blurb": "A travel card for people who take a few trips a year, not a few a month.",
+    "color": "#1d3557"
   },
   {
     "id": "halvorsen-passport",
@@ -225,7 +229,8 @@
     },
     "credits": [],
     "foreignFee": false,
-    "blurb": "Ordinary at home. Abroad, the card that doesn't charge you 3% to pay."
+    "blurb": "Ordinary at home. Abroad, the card that doesn't charge you 3% to pay.",
+    "color": "#7fb2c4"
   },
   {
     "id": "corvane-quarterly",
@@ -267,7 +272,8 @@
       "points": 10000
     },
     "foreignFee": true,
-    "blurb": "5% on a different pair of categories every quarter, up to $500. Check the calendar."
+    "blurb": "5% on a different pair of categories every quarter, up to $500. Check the calendar.",
+    "color": "#2b2d42"
   },
   {
     "id": "larkspur-commuter",
@@ -288,7 +294,8 @@
     },
     "credits": [],
     "foreignFee": false,
-    "blurb": "4% at the pump and the turnstile. 1% everywhere else."
+    "blurb": "4% at the pump and the turnstile. 1% everywhere else.",
+    "color": "#2f5d3a"
   },
   {
     "id": "aerolume-skyward",
@@ -318,14 +325,15 @@
       "points": 15000
     },
     "foreignFee": false,
-    "blurb": "Your bags fly free, but only if you fly."
+    "blurb": "Your bags fly free, but only if you fly.",
+    "color": "#2f6fa3"
   },
   {
     "id": "stayloft-rewards",
     "type": "hotel",
     "name": "Stayloft Rewards",
     "issuer": "Wexley National for Stayloft Hotels",
-    "finish": "metal-silver",
+    "finish": "metal-rose",
     "annualFee": 12500,
     "currency": "Stayloft Points",
     "pointValue": 0.6,
@@ -366,7 +374,8 @@
     },
     "credits": [],
     "foreignFee": true,
-    "blurb": "5% when you shop. 1% when you do anything else."
+    "blurb": "5% when you shop. 1% when you do anything else.",
+    "color": "#a8261d"
   },
   {
     "id": "northvale-pantry",
@@ -393,7 +402,8 @@
       "points": 10000
     },
     "foreignFee": true,
-    "blurb": "4% on groceries up to $1,000 a year, no fee. After the cap, it's a 1% card."
+    "blurb": "4% on groceries up to $1,000 a year, no fee. After the cap, it's a 1% card.",
+    "color": "#7d6414"
   },
   {
     "id": "pellham-ledger",
@@ -416,6 +426,7 @@
       "points": 10000
     },
     "foreignFee": true,
-    "blurb": "1.5% on everything, 3% on dinner and prescriptions."
+    "blurb": "1.5% on everything, 3% on dinner and prescriptions.",
+    "color": "#3d4451"
   }
 ]

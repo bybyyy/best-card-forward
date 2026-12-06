@@ -1,90 +1,53 @@
-// The counter: this month's purchase, your hand, and the terminal's last
-// answer. Pick a card (click, or keys 1-5) and Pay (button or Enter).
+// The counter: this month's city, the purchase ticket, the terminal with
+// its receipt, and your hand. Pay by dragging a card onto the terminal, by
+// tapping a card and pressing Pay, or with keys 1-5 and Enter.
 import { useEffect, useState } from "react";
-import CardTerms from "../components/CardTerms.jsx";
+import {
+  DndContext,
+  DragOverlay,
+  MouseSensor,
+  TouchSensor,
+  useSensor,
+  useSensors,
+} from "@dnd-kit/core";
+import CreditCard from "../components/CreditCard.jsx";
+import Hand from "../components/Hand.jsx";
 import Postcard from "../components/Postcard.jsx";
-import { formatLocal, formatUSD } from "../game/money.js";
-import { cardValue, welcomeProgress } from "../game/rules.js";
-
-export function PurchaseAmount({ purchase }) {
-  if (purchase.currency === "USD") return formatUSD(purchase.usdCents);
-  return (
-    <>
-      {formatLocal(purchase.local, purchase.currency)} <span className="muted">({formatUSD(purchase.usdCents)})</span>
-    </>
-  );
-}
-
-export function merchantName(purchase) {
-  return purchase.nameEn ? `${purchase.merchant} (${purchase.nameEn})` : purchase.merchant;
-}
-
-function receiptLines(card, receipt) {
-  const lines = [];
-  lines.push(
-    card.currency === "cash back"
-      ? `+${formatUSD(receipt.pointsValue)} cash back`
-      : `+${receipt.points.toLocaleString("en-US")} points (${formatUSD(receipt.pointsValue)})`
-  );
-  for (const c of receipt.credits) lines.push(`${c.label}: ${formatUSD(c.cents)} back`);
-  if (receipt.fxFee) lines.push(`Foreign transaction fee: −${formatUSD(receipt.fxFee)}`);
-  if (receipt.welcomePoints) lines.push(`Welcome bonus unlocked: +${formatUSD(receipt.welcomeValue)}!`);
-  return lines;
-}
-
-function HandCard({ card, ledger, month, config, number, selected, onSelect }) {
-  const progress = welcomeProgress(card, ledger, month);
-  const creditsLeft = (card.credits ?? [])
-    .map((credit, i) => ({ credit, left: ledger.credits[i] }))
-    .filter(({ left }) => left > 0);
-  return (
-    <li className={selected ? "selected" : undefined}>
-      <button type="button" aria-pressed={selected} onClick={onSelect}>
-        <kbd>{number}</kbd> {card.name}
-      </button>
-      {creditsLeft.length > 0 && (
-        <ul className="small credits">
-          {creditsLeft.map(({ credit, left }) => (
-            <li key={credit.label}>
-              {credit.label}
-              {left < credit.amount && `: ${formatUSD(left)} left`}
-            </li>
-          ))}
-        </ul>
-      )}
-      {progress && !progress.earned && !progress.missed && (
-        <p className="small">
-          Welcome bonus: {formatUSD(progress.spend)} of {formatUSD(progress.target)},{" "}
-          {progress.monthsLeft} {progress.monthsLeft === 1 ? "month" : "months"} left{" "}
-          <meter min="0" max={progress.target} value={progress.spend} />
-        </p>
-      )}
-      {progress?.earned && <p className="small">Welcome bonus earned.</p>}
-      <details>
-        <summary className="small">Terms</summary>
-        <CardTerms card={card} config={config} />
-      </details>
-    </li>
-  );
-}
+import PurchaseTicket from "../components/PurchaseTicket.jsx";
+import Terminal from "../components/Terminal.jsx";
+import { formatUSD } from "../game/money.js";
+import { cardValue } from "../game/rules.js";
+import "./Table.css";
 
 export default function Table({ state, dispatch, data }) {
   const { config } = data;
-  const { wallet, ledgers, deal, index, month, lastPayment } = state;
+  const { wallet, ledgers, deal, index, month, lastPayment, history } = state;
   const entry = state.itinerary[month];
   const purchase = deal?.purchases[index];
   const [selectedId, setSelectedId] = useState(null);
+  const [draggingId, setDraggingId] = useState(null);
+  const [justPaid, setJustPaid] = useState(false);
+  const byId = (id) => wallet.find((c) => c.id === id);
 
   // A fresh choice for every purchase.
   useEffect(() => setSelectedId(null), [purchase?.id]);
 
   function pay(cardId = selectedId) {
-    if (cardId && purchase) dispatch({ type: "PAY", cardId });
+    if (!cardId || !purchase) return;
+    setJustPaid(true);
+    dispatch({ type: "PAY", cardId });
   }
+
+  // Mouse: drag after moving a few pixels, so a plain click still picks.
+  // Touch: press and hold briefly, so the hand can still be swiped.
+  const sensors = useSensors(
+    useSensor(MouseSensor, { activationConstraint: { distance: 6 } }),
+    useSensor(TouchSensor, { activationConstraint: { delay: 160, tolerance: 8 } })
+  );
 
   useEffect(() => {
     function onKey(e) {
-      if (e.target.closest?.("input, select, textarea") || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.target.closest?.("input, select, textarea, summary") || e.metaKey || e.ctrlKey || e.altKey) return;
       const n = Number(e.key);
       if (n >= 1 && n <= wallet.length) {
         setSelectedId(wallet[n - 1].id);
@@ -108,82 +71,84 @@ export default function Table({ state, dispatch, data }) {
       }),
       { earned: 0, costs: 0, net: 0 }
     );
-  const lastCard = lastPayment && wallet.find((c) => c.id === lastPayment.cardId);
+
+  const announcements = {
+    onDragStart: ({ active }) => `Picked up ${byId(active.id).name}. Drop it on the terminal to pay.`,
+    onDragOver: ({ active, over }) =>
+      over ? `${byId(active.id).name} is over the terminal. Release to pay.` : `${byId(active.id).name} is off the terminal.`,
+    onDragEnd: ({ active, over }) =>
+      over ? `Paid with ${byId(active.id).name}.` : `${byId(active.id).name} put back in your hand.`,
+    onDragCancel: ({ active }) => `${byId(active.id).name} put back in your hand.`,
+  };
 
   return (
-    <main className="screen wide table">
-      <header className="table-head">
-        <Postcard entry={entry} rate={deal?.rate} ratesDate={deal?.ratesDate} ratesLive={deal?.ratesLive} source={deal?.source} compact />
-        <p className="muted">
-          Year so far: {formatUSD(totals.earned)} earned, {formatUSD(totals.costs)} in fees ·{" "}
-          <strong>net {formatUSD(totals.net)}</strong>
+    <DndContext
+      sensors={sensors}
+      accessibility={{ announcements }}
+      onDragStart={({ active }) => {
+        setDraggingId(active.id);
+        setSelectedId(active.id);
+      }}
+      onDragCancel={() => setDraggingId(null)}
+      onDragEnd={({ active, over }) => {
+        setDraggingId(null);
+        if (over?.id === "terminal") pay(active.id);
+      }}
+    >
+      <main className="screen wide counter">
+        <h1 className="visually-hidden" tabIndex={-1}>
+          {entry.city.name}, purchase {index + 1}
+        </h1>
+        <header className="counter-head">
+          <Postcard entry={entry} rate={deal?.rate} ratesDate={deal?.ratesDate} ratesLive={deal?.ratesLive} source={deal?.source} compact />
+          <dl className="ytd mono">
+            <div>
+              <dt>Earned</dt>
+              <dd>{formatUSD(totals.earned)}</dd>
+            </div>
+            <div>
+              <dt>Fees</dt>
+              <dd>−{formatUSD(totals.costs)}</dd>
+            </div>
+            <div className="ytd-net" data-sign={totals.net >= 0 ? "plus" : "minus"}>
+              <dt>Net so far</dt>
+              <dd>{formatUSD(totals.net)}</dd>
+            </div>
+          </dl>
+        </header>
+
+        <div className="counter-top">
+          <PurchaseTicket purchase={purchase} index={index} count={deal?.purchases.length ?? 6} config={config} />
+          <Terminal
+            purchase={purchase}
+            selectedCard={selectedId && byId(selectedId)}
+            onPay={() => pay()}
+            lastPayment={lastPayment}
+            lastCard={lastPayment && byId(lastPayment.cardId)}
+            monthPayments={history.filter((h) => h.purchase.month === month)}
+            wallet={wallet}
+            justPaid={justPaid}
+          />
+        </div>
+
+        <Hand wallet={wallet} ledgers={ledgers} month={month} config={config} selectedId={selectedId} onSelect={setSelectedId} />
+
+        <p className="counter-quit">
+          <button
+            type="button"
+            className="link small"
+            onClick={() => {
+              if (window.confirm("Quit this game? Your year so far will be lost.")) dispatch({ type: "QUIT" });
+            }}
+          >
+            Quit to title
+          </button>
         </p>
-      </header>
+      </main>
 
-      <section className="ticket" aria-live="polite">
-        {!purchase ? (
-          <p>Dealing this month's purchases…</p>
-        ) : (
-          <>
-            <p className="eyebrow">
-              Purchase {index + 1} of {deal.purchases.length} · {config.categories[purchase.category].label}
-            </p>
-            <h2>{merchantName(purchase)}</h2>
-            <p className="amount">
-              <PurchaseAmount purchase={purchase} />
-            </p>
-          </>
-        )}
-      </section>
-
-      <section className="terminal" aria-live="polite">
-        <button type="button" className="primary" disabled={!selectedId || !purchase} onClick={() => pay()}>
-          {selectedId ? `Pay with ${wallet.find((c) => c.id === selectedId).name}` : "Pick a card to pay"}
-        </button>
-        {lastPayment && (
-          <div className="readout">
-            <p className="small muted">
-              Last: {merchantName(lastPayment.purchase)}, {formatUSD(lastPayment.purchase.usdCents)} on {lastCard.name}
-            </p>
-            <ul>
-              {receiptLines(lastCard, lastPayment.receipt).map((line) => (
-                <li key={line}>{line}</li>
-              ))}
-            </ul>
-          </div>
-        )}
-      </section>
-
-      <section>
-        <h2 className="visually-hidden">Your hand</h2>
-        <ol className="hand">
-          {wallet.map((card, i) => (
-            <HandCard
-              key={card.id}
-              card={card}
-              ledger={ledgers[card.id]}
-              month={month}
-              config={config}
-              number={i + 1}
-              selected={selectedId === card.id}
-              onSelect={() => setSelectedId(card.id)}
-            />
-          ))}
-        </ol>
-        <p className="small muted">Keys: 1–{wallet.length} pick a card, Enter pays.</p>
-      </section>
-
-      <p>
-        <button
-          type="button"
-          className="link"
-          onClick={() => {
-            if (window.confirm("Quit this game? Your year so far will be lost.")) dispatch({ type: "QUIT" });
-          }}
-        >
-          Quit to title
-        </button>
-      </p>
-    </main>
+      <DragOverlay dropAnimation={null}>
+        {draggingId ? <CreditCard card={byId(draggingId)} className="cc-lifted" /> : null}
+      </DragOverlay>
+    </DndContext>
   );
 }

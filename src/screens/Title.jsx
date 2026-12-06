@@ -1,10 +1,13 @@
 import { useState } from "react";
 import { local } from "../api/storage.js";
+import CreditCard from "../components/CreditCard.jsx";
 import { randomSeed } from "../game/deal.js";
 import { PRESETS, totalFees } from "../game/draft.js";
 import { formatUSD } from "../game/money.js";
+import "./Title.css";
 
 const DEFAULT_HOME = "st-louis";
+const HERO_CARDS = ["pellham-tableside", "corvane-quarterly", "ashbury-meridian"];
 
 export default function Title({ dispatch, data, challengeSeed }) {
   const { cards, cities } = data;
@@ -20,6 +23,7 @@ export default function Title({ dispatch, data, challengeSeed }) {
       ? [{ id: "last", name: "Your last wallet", blurb: "The cards you picked last time.", cardIds: lastWallet }]
       : []),
   ];
+  const byId = (id) => cards.find((c) => c.id === id);
 
   const home = here ?? cities.find((c) => c.id === homeId);
   const game = () => ({
@@ -54,99 +58,120 @@ export default function Title({ dispatch, data, challengeSeed }) {
   }
 
   function startPreset(preset) {
-    const wallet = preset.cardIds.map((id) => cards.find((c) => c.id === id));
-    dispatch({ type: "START", wallet, cities, game: game() });
+    dispatch({ type: "START", wallet: preset.cardIds.map(byId), cities, game: game() });
   }
 
   return (
-    <main className="screen">
-      <p className="eyebrow">A credit card game</p>
-      <h1>Best Card Forward</h1>
-      <p className="lede">
-        Draft a wallet. Spend a year at real businesses in real cities. Find out whether your cards
-        earned their annual fees.
-      </p>
+    <main className="screen wide title-screen">
+      <header className="title-hero">
+        <div>
+          <p className="eyebrow">A credit card game</p>
+          <h1 tabIndex={-1}>Best Card Forward</h1>
+          <p className="lede">
+            Draft a wallet. Spend a year at real businesses in real cities. Find out whether your
+            cards earned their annual fees.
+          </p>
+          {challengeSeed && (
+            <p className="title-note paper">
+              Challenge year <strong className="mono">{challengeSeed}</strong>: everyone with this link is
+              dealt the same purchases.
+            </p>
+          )}
+          {best && (
+            <p className="muted small">
+              Your best year: <strong className="mono">{formatUSD(best.net)}</strong> net, {best.date}.
+            </p>
+          )}
+        </div>
+        <div className="title-fan">
+          {HERO_CARDS.map((id, i) => (
+            <CreditCard key={id} card={byId(id)} interactive style={{ "--i": i }} />
+          ))}
+        </div>
+      </header>
 
-      {challengeSeed && (
-        <p className="notice">
-          Challenge year <strong>{challengeSeed}</strong>: everyone with this link is dealt the same purchases.
-        </p>
-      )}
-      {best && (
-        <p className="muted">
-          Your best year so far: {formatUSD(best.net)} net ({best.date}).
-        </p>
-      )}
+      <div className="title-grid">
+        <section className="title-panel paper">
+          <h2>1. Where you live</h2>
+          {here ? (
+            <p>
+              Playing in your neighborhood <span className="mono small">({here.lat}, {here.lon})</span>.{" "}
+              <button type="button" className="link" onClick={() => setHere(null)}>
+                Pick a city instead
+              </button>
+            </p>
+          ) : (
+            <div className="title-home">
+              <label>
+                <span className="eyebrow">Home city</span>
+                <select value={homeId} onChange={(e) => setHomeId(e.target.value)}>
+                  {cities
+                    .filter((c) => c.currency === "USD")
+                    .map((c) => (
+                      <option key={c.id} value={c.id}>
+                        {c.name}
+                      </option>
+                    ))}
+                </select>
+              </label>
+              <span className="muted">or</span>
+              <button type="button" onClick={useMyLocation} disabled={locating === "asking"}>
+                {locating === "asking" ? "Finding you…" : "Use my location"}
+              </button>
+            </div>
+          )}
+          {locating === "failed" && (
+            <p className="small">Your location isn't available, so pick a home city from the list.</p>
+          )}
+          <p className="small soft">
+            Eight months at home, four trips abroad or across the country. Every purchase is at a real
+            place near the city center, from OpenStreetMap.
+          </p>
+        </section>
 
-      <section>
-        <h2>Where you live</h2>
-        {here ? (
+        <section className="title-panel paper">
+          <h2>2. Pick your cards</h2>
           <p>
-            Playing in your neighborhood ({here.lat}, {here.lon}).{" "}
-            <button type="button" className="link" onClick={() => setHere(null)}>
-              Pick a city instead
+            <button type="button" className="primary big" onClick={() => dispatch({ type: "SETUP", game: game() })}>
+              Draft a wallet
             </button>
           </p>
-        ) : (
-          <p>
-            <label>
-              Home city{" "}
-              <select value={homeId} onChange={(e) => setHomeId(e.target.value)}>
-                {cities
-                  .filter((c) => c.currency === "USD")
-                  .map((c) => (
-                    <option key={c.id} value={c.id}>
-                      {c.name}
-                    </option>
-                  ))}
-              </select>
-            </label>{" "}
-            or{" "}
-            <button type="button" onClick={useMyLocation} disabled={locating === "asking"}>
-              {locating === "asking" ? "Finding you…" : "Use my location"}
-            </button>
+          <p className="small soft">
+            Choose 3–5 of {cards.length} cards, with no more than $600 in annual fees between them.
           </p>
-        )}
-        {locating === "failed" && (
-          <p className="muted">Your location isn't available, so pick a home city from the list.</p>
-        )}
-        <p className="muted">
-          Eight months at home, four trips. Purchases come from real places near each city center,
-          via OpenStreetMap.
-        </p>
-      </section>
+        </section>
+      </div>
 
       <section>
-        <h2>Pick your cards</h2>
-        <p>
-          <button type="button" className="primary" onClick={() => dispatch({ type: "SETUP", game: game() })}>
-            Draft a wallet
-          </button>{" "}
-          <span className="muted">Choose 3–5 of {cards.length} cards with up to $600 in annual fees.</span>
-        </p>
-        <p>Or play a ready-made wallet:</p>
+        <h2>Or deal me a ready-made wallet</h2>
         <ul className="presets">
           {presets.map((preset) => {
-            const wallet = preset.cardIds.map((id) => cards.find((c) => c.id === id));
+            const wallet = preset.cardIds.map(byId);
             return (
               <li key={preset.id}>
-                <button type="button" onClick={() => startPreset(preset)}>
-                  {preset.name}
-                </button>{" "}
-                {preset.blurb}{" "}
-                <span className="muted">
-                  ({wallet.map((c) => c.name).join(", ")}; {formatUSD(totalFees(wallet))} in fees)
-                </span>
+                <button type="button" className="preset" onClick={() => startPreset(preset)}>
+                  <span className="preset-fan" aria-hidden="true">
+                    {wallet.map((card, i) => (
+                      <CreditCard key={card.id} card={card} style={{ "--i": i, "--n": wallet.length }} />
+                    ))}
+                  </span>
+                  <span className="preset-name">{preset.name}</span>
+                  <span className="preset-blurb">{preset.blurb}</span>
+                  <span className="preset-meta mono">
+                    {wallet.length} cards · {formatUSD(totalFees(wallet))} in fees
+                  </span>
+                  <span className="visually-hidden">: {wallet.map((c) => c.name).join(", ")}</span>
+                </button>
               </li>
             );
           })}
         </ul>
       </section>
 
-      <footer className="muted small">
-        Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.
-        Exchange rates: Frankfurter / ECB. City photos and text: Wikipedia. All cards and banks are
-        made up.
+      <footer className="title-footer small muted">
+        Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL).
+        Exchange rates: Frankfurter, from European Central Bank data. City photos and text: Wikipedia.
+        Every card and bank here is made up.
       </footer>
     </main>
   );

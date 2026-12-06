@@ -1,0 +1,180 @@
+.draft .soft {
+  color: var(--ink-soft);
+}
+
+/* The wallet: five slots that fill as you pick. Stays in view. */
+.wallet-bar {
+  position: sticky;
+  top: var(--space-2);
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-5);
+  padding: var(--space-3) var(--space-4);
+  margin-block: var(--space-5);
+}
+.wallet-slots {
+  list-style: none;
+  display: flex;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+}
+.wallet-slots li {
+  width: 4.6rem;
+  aspect-ratio: var(--card-ratio);
+}
+.slot-empty {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  border: 1.5px dashed var(--ink-faint);
+  border-radius: 4px;
+  color: var(--ink-faint);
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+}
+button.slot-card {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  background: none;
+  border-radius: 4px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wallet-slots .filled .cc {
+    animation: slot-in var(--dur) var(--ease-snap);
+  }
+}
+@keyframes slot-in {
+  from {
+    translate: 0 -0.6rem;
+    scale: 1.12;
+  }
+}
+
+.budget {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 12rem;
+  flex: 1;
+}
+.budget-label {
+  margin: 0;
+  font-size: var(--step--1);
+}
+.budget-meter {
+  width: 100%;
+  height: 0.7rem;
+  appearance: none;
+  border: 1.5px solid var(--ink);
+  border-radius: 2px;
+  background: var(--paper-shade);
+}
+.budget-meter::-webkit-meter-bar {
+  background: var(--paper-shade);
+  border: 0;
+  border-radius: 0;
+}
+.budget-meter::-webkit-meter-optimum-value,
+.budget-meter::-webkit-meter-suboptimum-value {
+  background: var(--ink);
+  transition: inline-size var(--dur) var(--ease-out);
+}
+.budget-meter::-webkit-meter-even-less-good-value {
+  background: var(--cancel);
+}
+.budget-meter::-moz-meter-bar {
+  background: var(--ink);
+}
+
+/* The deck */
+.deck {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: var(--space-6) var(--space-5);
+}
+.deck-item {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+}
+button.flip-target {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+button.flip-target:hover {
+  background: none;
+}
+.deck-item[data-picked] .flip-target .cc {
+  outline: 3px solid var(--ink);
+  outline-offset: 5px;
+  border-radius: 6px;
+}
+.deck-item[data-blocked] .flip-target {
+  opacity: 0.55;
+}
+.deck-text h2 {
+  margin: 0.15em 0 0.1em;
+  font-size: var(--step-1);
+}
+.deck-fee {
+  margin: 0;
+  font-size: var(--step--1);
+}
+.deck-blurb {
+  margin: var(--space-2) 0;
+  color: var(--on-counter-soft);
+}
+.deck details {
+  margin-bottom: var(--space-3);
+}
+.deck summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: var(--step--1);
+}
+.deck .terms {
+  padding: var(--space-2) var(--space-3);
+  margin-top: var(--space-2);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: var(--step--1);
+}
+.terms ul {
+  margin: 0.3rem 0;
+  padding-left: 1.1rem;
+}
+.terms li.sub {
+  list-style: none;
+  margin-left: 0.4rem;
+}
+.terms p {
+  margin: 0.3rem 0;
+}
+.terms .muted {
+  color: var(--ink-soft);
+}
+.deck-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+
+@media (width < 40rem) {
+  .wallet-slots li {
+    width: 3.4rem;
+  }
+}
