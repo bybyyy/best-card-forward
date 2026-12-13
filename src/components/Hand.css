@@ -36,7 +36,13 @@ button.hand-pick {
   -webkit-user-select: none;
   user-select: none;
   translate: 0 0;
-  transition: translate var(--dur) var(--ease-snap);
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="reduce"]) {
+    button.hand-pick {
+      transition: translate var(--dur) var(--ease-snap);
+    }
+  }
 }
 button.hand-pick:hover {
   background: none;
@@ -133,16 +139,18 @@ kbd {
   justify-self: start;
   margin: 0;
   padding: 0.1rem 0.45rem;
-  border: 2px solid var(--keep);
-  color: var(--keep);
+  border: 2px solid var(--keep-on-counter);
+  color: var(--keep-on-counter);
   font: 700 var(--step--2) var(--font-mono);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   rotate: -3deg;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .quest.earned {
-    animation: stamp 420ms var(--ease-snap);
+  :root:not([data-motion="reduce"]) {
+    .quest.earned {
+      animation: stamp 420ms var(--ease-snap);
+    }
   }
 }
 @keyframes stamp {
@@ -178,7 +186,9 @@ kbd {
   }
 }
 @media (width < 48rem) and (prefers-reduced-motion: no-preference) {
-  .hand {
-    scroll-behavior: smooth;
+  :root:not([data-motion="reduce"]) {
+    .hand {
+      scroll-behavior: smooth;
+    }
   }
 }

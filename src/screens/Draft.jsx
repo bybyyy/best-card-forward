@@ -47,8 +47,8 @@ export default function Draft({ state, dispatch, data }) {
       <p className="eyebrow">Step 2 of 2</p>
       <h1 tabIndex={-1}>Draft your wallet</h1>
       <p className="lede">
-        Pick {MIN_CARDS} to {MAX_CARDS} cards. Their annual fees together can't go over {formatUSD(FEE_BUDGET)}. Flip a
-        card to read its back.
+        Pick {MIN_CARDS} to {MAX_CARDS} cards. Their annual fees together can't go over {formatUSD(FEE_BUDGET)}. Click a
+        card (or focus it and press F) to flip it over.
       </p>
 
       <section className="wallet-bar paper" aria-label="Your wallet">
@@ -103,6 +103,13 @@ export default function Draft({ state, dispatch, data }) {
                 type="button"
                 className="flip-target"
                 onClick={() => toggleFlip(card.id)}
+                onKeyDown={(e) => {
+                  if (e.key.toLowerCase() === "f" && !e.metaKey && !e.ctrlKey && !e.altKey) {
+                    e.preventDefault();
+                    toggleFlip(card.id);
+                  }
+                }}
+                aria-keyshortcuts="F"
                 aria-label={`${isFlipped ? "Show the front of" : "Flip"} ${card.name}`}
               >
                 <CreditCard card={card} config={config} flipped={isFlipped} interactive />

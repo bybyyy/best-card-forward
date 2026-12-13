@@ -6,6 +6,8 @@ import { local } from "../api/storage.js";
 import { merchantName, PurchaseAmount } from "../components/purchaseText.jsx";
 import { buildStatement } from "../game/hindsight.js";
 import { formatUSD } from "../game/money.js";
+import { motionAllowed, useSettings } from "../settings.jsx";
+import { play } from "../sound.js";
 import "./Statement.css";
 
 function verdictText(verdict, card) {
@@ -33,6 +35,21 @@ export default function Statement({ state, dispatch }) {
   const { totals } = statement;
   const cardName = (id) => wallet.find((c) => c.id === id).name;
   const [shareNote, setShareNote] = useState(null);
+  const { sound } = useSettings();
+
+  // A thud for each stamp, when it lands (print step 55ms per line + 150ms).
+  useEffect(() => {
+    if (!motionAllowed()) {
+      play("stamp", { enabled: sound });
+      return;
+    }
+    document.querySelectorAll(".receipt .stamp").forEach((el) => {
+      const i = Number(el.style.getPropertyValue("--i")) || 0;
+      play("stamp", { enabled: sound, delay: (i * 55 + 150) / 1000 });
+    });
+    // play once when the statement prints
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
     const best = local.get("bcf:best");

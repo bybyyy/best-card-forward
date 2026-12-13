@@ -4,6 +4,7 @@
    rather than in tokens.css. */
 
 .cc {
+  display: block;
   --px: 0.5;
   --py: 0.3;
   --card-color: oklch(0.35 0.02 250);
@@ -24,6 +25,7 @@
 }
 
 .cc-inner {
+  display: block;
   position: absolute;
   inset: 0;
   transform-style: preserve-3d;
@@ -34,6 +36,7 @@
 }
 
 .cc-face {
+  display: block;
   position: absolute;
   inset: 0;
   overflow: hidden;
@@ -298,17 +301,21 @@
 
 /* ---- Motion ---- */
 @media (prefers-reduced-motion: no-preference) {
-  .cc-inner {
-    transition: rotate var(--dur-slow) var(--ease-out);
+  :root:not([data-motion="reduce"]) {
+    .cc-inner {
+      transition: rotate var(--dur-slow) var(--ease-out);
+    }
   }
 }
 /* Tilt toward the pointer, on devices that hover. */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .cc {
-    transition: transform var(--dur) var(--ease-out);
-  }
-  .cc[data-pointer] {
-    transform: perspective(900px) rotateX(calc((0.5 - var(--py)) * 12deg)) rotateY(calc((var(--px) - 0.5) * 16deg));
-    transition-duration: 60ms;
+  :root:not([data-motion="reduce"]) {
+    .cc {
+      transition: transform var(--dur) var(--ease-out);
+    }
+    .cc[data-pointer] {
+      transform: perspective(900px) rotateX(calc((0.5 - var(--py)) * 12deg)) rotateY(calc((var(--px) - 0.5) * 16deg));
+      transition-duration: 60ms;
+    }
   }
 }

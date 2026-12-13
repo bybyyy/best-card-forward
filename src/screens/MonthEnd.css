@@ -61,10 +61,12 @@
   color: var(--ink-soft);
 }
 @media (prefers-reduced-motion: no-preference) {
-  /* Hang for a beat, rip, and drop to the resting state. */
-  .torn-stub {
-    animation: tear 900ms var(--ease-out) backwards;
-    animation-delay: calc(400ms + var(--i) * 180ms);
+  :root:not([data-motion="reduce"]) {
+    /* Hang for a beat, rip, and drop to the resting state. */
+    .torn-stub {
+      animation: tear 900ms var(--ease-out) backwards;
+      animation-delay: calc(400ms + var(--i) * 180ms);
+    }
   }
 }
 @media (prefers-reduced-motion: reduce) {

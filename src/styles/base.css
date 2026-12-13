@@ -78,6 +78,10 @@ a {
 .muted {
   color: var(--on-counter-soft);
 }
+/* On paper (panels, tickets, receipts) soft text uses the paper's ink. */
+.paper .muted {
+  color: var(--ink-soft);
+}
 .small {
   font-size: var(--step--1);
 }
@@ -165,7 +169,7 @@ select {
 .screen {
   max-width: 46rem;
   margin-inline: auto;
-  padding: var(--space-6) var(--space-4) var(--space-7);
+  padding: var(--space-7) var(--space-4) var(--space-7);
 }
 .screen.wide {
   max-width: 76rem;

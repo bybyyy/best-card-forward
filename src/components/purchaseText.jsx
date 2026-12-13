@@ -1,8 +1,12 @@
 // How purchases and payments read, shared by the table, month end and statement.
 import { formatLocal, formatUSD } from "../game/money.js";
+import { useSettings } from "../settings.jsx";
 
+// Shown as the player chose in Settings: local and dollars, or just one.
 export function PurchaseAmount({ purchase }) {
-  if (purchase.currency === "USD") return formatUSD(purchase.usdCents);
+  const { currency } = useSettings();
+  if (purchase.currency === "USD" || currency === "usd") return formatUSD(purchase.usdCents);
+  if (currency === "local") return formatLocal(purchase.local, purchase.currency);
   return (
     <>
       {formatLocal(purchase.local, purchase.currency)} <span className="usd">({formatUSD(purchase.usdCents)})</span>

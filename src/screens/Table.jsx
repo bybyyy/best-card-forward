@@ -17,6 +17,8 @@ import PurchaseTicket from "../components/PurchaseTicket.jsx";
 import Terminal from "../components/Terminal.jsx";
 import { formatUSD } from "../game/money.js";
 import { cardValue } from "../game/rules.js";
+import { useSettings } from "../settings.jsx";
+import { play } from "../sound.js";
 import "./Table.css";
 
 export default function Table({ state, dispatch, data }) {
@@ -27,6 +29,7 @@ export default function Table({ state, dispatch, data }) {
   const [selectedId, setSelectedId] = useState(null);
   const [draggingId, setDraggingId] = useState(null);
   const [justPaid, setJustPaid] = useState(false);
+  const { sound } = useSettings();
   const byId = (id) => wallet.find((c) => c.id === id);
 
   // A fresh choice for every purchase.
@@ -35,6 +38,7 @@ export default function Table({ state, dispatch, data }) {
   function pay(cardId = selectedId) {
     if (!cardId || !purchase) return;
     setJustPaid(true);
+    play("approved", { enabled: sound });
     dispatch({ type: "PAY", cardId });
   }
 

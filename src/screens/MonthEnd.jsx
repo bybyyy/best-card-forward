@@ -5,6 +5,9 @@ import Postcard from "../components/Postcard.jsx";
 import { merchantName, PurchaseAmount } from "../components/purchaseText.jsx";
 import { formatUSD } from "../game/money.js";
 import { MONTHS } from "../game/rules.js";
+import { useEffect } from "react";
+import { motionAllowed, useSettings } from "../settings.jsx";
+import { play } from "../sound.js";
 import "./MonthEnd.css";
 
 export default function MonthEnd({ state, dispatch }) {
@@ -14,6 +17,17 @@ export default function MonthEnd({ state, dispatch }) {
   const wasted = expired.reduce((sum, e) => sum + e.cents, 0);
   const next = itinerary[month + 1];
   const last = month === MONTHS - 1;
+  const { sound } = useSettings();
+
+  // One rip per stub, in step with the tear animation (0.4s + 0.18s each).
+  useEffect(() => {
+    const moving = motionAllowed();
+    expired.forEach((_, i) => {
+      if (moving || i === 0) play("tear", { enabled: sound, delay: moving ? 0.48 + i * 0.18 : 0 });
+    });
+    // play once when the screen opens
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return (
     <main className="screen month-end">

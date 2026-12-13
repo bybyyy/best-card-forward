@@ -1,5 +1,7 @@
 // A credit card drawn entirely in CSS: finish, EMV chip, embossed number,
-// and a back with the card's key terms. It's decoration: the element that
+// and a back with the card's key terms. Built from <span>s (styled as
+// blocks) because it often sits inside a <button>, which only allows
+// phrasing content. It's decoration: the element that
 // holds it (a button in the hand, a list item in the draft) carries the
 // accessible name, so the card itself is hidden from assistive technology.
 import { useRef } from "react";
@@ -51,7 +53,7 @@ export default function CreditCard({ card, config, flipped = false, interactive 
   const credits = creditLines(card);
 
   return (
-    <div
+    <span
       ref={ref}
       className={`cc ${className}`}
       data-finish={card.finish}
@@ -61,8 +63,8 @@ export default function CreditCard({ card, config, flipped = false, interactive 
       onPointerLeave={onPointerLeave}
       aria-hidden="true"
     >
-      <div className="cc-inner">
-        <div className="cc-face cc-front">
+      <span className="cc-inner">
+        <span className="cc-face cc-front">
           <span className="cc-issuer">{brand}</span>
           <span className="cc-chip" />
           <span className="cc-wave" />
@@ -72,19 +74,19 @@ export default function CreditCard({ card, config, flipped = false, interactive 
             player one
           </span>
           <span className="cc-name">{product}</span>
-        </div>
-        <div className="cc-face cc-back">
+        </span>
+        <span className="cc-face cc-back">
           <span className="cc-stripe" />
-          <div className="cc-terms">
+          <span className="cc-terms">
             {back.map((line) => (
               <span key={line}>{line}</span>
             ))}
             {credits.length > 0 && <span>+ {credits.length === 1 ? credits[0] : `${credits.length} credits`}</span>}
             <span className="cc-fee">{feeLines(card)[0]}</span>
-          </div>
+          </span>
           <span className="cc-sign">{card.name}</span>
-        </div>
-      </div>
-    </div>
+        </span>
+      </span>
+    </span>
   );
 }

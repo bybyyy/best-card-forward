@@ -45,8 +45,10 @@ button.slot-card {
   border-radius: 4px;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .wallet-slots .filled .cc {
-    animation: slot-in var(--dur) var(--ease-snap);
+  :root:not([data-motion="reduce"]) {
+    .wallet-slots .filled .cc {
+      animation: slot-in var(--dur) var(--ease-snap);
+    }
   }
 }
 @keyframes slot-in {
@@ -165,6 +167,9 @@ button.flip-target:hover {
 }
 .terms .muted {
   color: var(--ink-soft);
+}
+.deck-actions .soft {
+  color: var(--on-counter-soft);
 }
 .deck-actions {
   display: flex;

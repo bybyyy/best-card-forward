@@ -2,6 +2,7 @@
 // Each card can be dragged onto the terminal, or tapped to pick it and then
 // paid with the Pay key. Under each card: its credit stubs and the welcome
 // bonus quest meter.
+import { useState } from "react";
 import { useDraggable } from "@dnd-kit/core";
 import { formatUSD } from "../game/money.js";
 import { welcomeProgress } from "../game/rules.js";
@@ -58,6 +59,7 @@ export function QuestMeter({ card, ledger, month }) {
 
 function HandCard({ card, ledger, month, config, number, count, selected, onSelect }) {
   const { attributes, listeners, setNodeRef, isDragging } = useDraggable({ id: card.id });
+  const [flipped, setFlipped] = useState(false);
   return (
     <li className="hand-card" style={{ "--i": number - 1, "--n": count }} data-selected={selected || undefined} data-dragging={isDragging || undefined}>
       <button
@@ -68,8 +70,15 @@ function HandCard({ card, ledger, month, config, number, count, selected, onSele
         aria-describedby={attributes["aria-describedby"]}
         onClick={onSelect}
         {...listeners}
+        onKeyDown={(e) => {
+          if (e.key.toLowerCase() === "f" && !e.metaKey && !e.ctrlKey && !e.altKey) {
+            e.preventDefault();
+            setFlipped((f) => !f);
+          }
+        }}
+        aria-keyshortcuts="F"
       >
-        <CreditCard card={card} config={config} interactive />
+        <CreditCard card={card} config={config} interactive flipped={flipped} />
         <span className="hand-name">
           <kbd>{number}</kbd> {card.name}
         </span>
@@ -99,7 +108,8 @@ export default function Hand({ wallet, ledgers, month, config, selectedId, onSel
         ))}
       </ol>
       <p className="hand-help small">
-        Drag a card onto the terminal, or tap one and press Pay. Keys: 1–{wallet.length} pick, Enter pays.
+        Drag a card onto the terminal, or tap one and press Pay. Keys: 1–{wallet.length} pick, Enter pays, F flips
+        the focused card.
       </p>
     </section>
   );

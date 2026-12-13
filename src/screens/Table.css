@@ -1,5 +1,5 @@
 .counter {
-  padding-top: var(--space-5);
+  padding-top: var(--space-6);
 }
 .counter-head {
   display: flex;
@@ -33,10 +33,10 @@
   font-size: var(--step-1);
 }
 .ytd-net[data-sign="minus"] dd {
-  color: var(--cancel);
+  color: var(--cancel-on-counter);
 }
 .ytd-net[data-sign="plus"] dd {
-  color: var(--keep);
+  color: var(--keep-on-counter);
 }
 
 /* Ticket on the left, terminal on the right. */

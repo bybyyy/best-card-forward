@@ -20,7 +20,7 @@
     0 18px 30px -16px var(--shadow);
   outline: 3px dashed transparent;
   outline-offset: 6px;
-  transition: outline-color var(--dur-fast), scale var(--dur) var(--ease-snap);
+  transition: outline-color var(--dur-fast);
   scale: 1;
 }
 /* A card is being dragged: invite the drop. Over it: light up. */
@@ -29,7 +29,16 @@
 }
 .terminal[data-over] {
   outline-color: var(--ink);
-  scale: 1.03;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="reduce"]) {
+    .terminal {
+      transition: outline-color var(--dur-fast), scale var(--dur) var(--ease-snap);
+    }
+    .terminal[data-over] {
+      scale: 1.03;
+    }
+  }
 }
 
 .terminal-screen {
@@ -93,14 +102,14 @@ button.pay-key {
   justify-content: space-between;
   align-items: center;
   gap: var(--space-2);
-  border-color: oklch(0.45 0.12 150);
-  background: oklch(0.55 0.13 150);
+  border-color: oklch(0.4 0.11 150);
+  background: oklch(0.5 0.12 150);
   color: oklch(0.98 0.01 150);
   box-shadow: 0 3px 0 oklch(0.38 0.1 150);
   text-align: left;
 }
 button.pay-key:hover:not(:disabled) {
-  background: oklch(0.6 0.13 150);
+  background: oklch(0.46 0.12 150);
 }
 button.pay-key:disabled {
   background: var(--terminal-key);
@@ -188,13 +197,15 @@ button.pay-key:disabled {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* One soft flash per payment (well under the three-per-second limit). */
-  .approved {
-    animation: approved 1.3s var(--ease-out);
-  }
-  .receipt-strip li:last-child,
-  .receipt-last {
-    animation: feed var(--dur) steps(4, end);
+  :root:not([data-motion="reduce"]) {
+    /* One soft flash per payment (well under the three-per-second limit). */
+    .approved {
+      animation: approved 1.3s var(--ease-out);
+    }
+    .receipt-strip li:last-child,
+    .receipt-last {
+      animation: feed var(--dur) steps(4, end);
+    }
   }
 }
 @media (prefers-reduced-motion: reduce) {

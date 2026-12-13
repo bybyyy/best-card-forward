@@ -105,12 +105,14 @@ button.preset {
   letter-spacing: 0.04em;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .preset-fan .cc {
-    transition: rotate var(--dur) var(--ease-snap), translate var(--dur) var(--ease-snap);
-  }
-  button.preset:hover .preset-fan .cc {
-    rotate: calc((var(--i) - (var(--n) - 1) / 2) * 11deg);
-    translate: 0 -4px;
+  :root:not([data-motion="reduce"]) {
+    .preset-fan .cc {
+      transition: rotate var(--dur) var(--ease-snap), translate var(--dur) var(--ease-snap);
+    }
+    button.preset:hover .preset-fan .cc {
+      rotate: calc((var(--i) - (var(--n) - 1) / 2) * 11deg);
+      translate: 0 -4px;
+    }
   }
 }
 

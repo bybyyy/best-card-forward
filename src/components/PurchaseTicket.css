@@ -71,8 +71,10 @@
 
 /* Each new purchase is dealt onto the counter. */
 @media (prefers-reduced-motion: no-preference) {
-  .ticket {
-    animation: deal var(--dur-slow) var(--ease-snap);
+  :root:not([data-motion="reduce"]) {
+    .ticket {
+      animation: deal var(--dur-slow) var(--ease-snap);
+    }
   }
 }
 @keyframes deal {

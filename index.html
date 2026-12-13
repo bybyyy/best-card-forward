@@ -3,9 +3,32 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Best Card Forward</title>
+    <meta name="color-scheme" content="light dark">
+    <script>
+      // Apply a theme picked in Settings before the first paint (no flash).
+      try {
+        var theme = localStorage.getItem("bcf:theme");
+        if (theme === "light" || theme === "dark") document.querySelector('meta[name="color-scheme"]').content = theme;
+      } catch (e) {}
+    </script>
+    <title>Best Card Forward: a credit card game</title>
     <meta name="description" content="A credit card game: draft a wallet, spend a year at real businesses in real cities, and find out whether your cards earned their annual fees.">
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#e7e1d4">
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#2b2722">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="canonical" href="https://bybyyy.github.io/best-card-forward/">
+
+    <!-- Link previews (Open Graph / Twitter). The image is made by `npm run og`. -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Best Card Forward">
+    <meta property="og:title" content="Best Card Forward: a credit card game">
+    <meta property="og:description" content="Draft a wallet. Spend a year at real businesses in real cities. Find out whether your cards earned their annual fees.">
+    <meta property="og:url" content="https://bybyyy.github.io/best-card-forward/">
+    <meta property="og:image" content="https://bybyyy.github.io/best-card-forward/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Best Card Forward: four credit cards fanned on a countertop">
+    <meta name="twitter:card" content="summary_large_image">
   </head>
   <body>
     <div id="root"></div>

@@ -4,22 +4,31 @@
    physical materials (metals, chip gold) are in CreditCard.css. */
 
 :root {
-  color-scheme: light;
+  /* Follows the system light/dark setting unless the player picks one in
+     Settings, which sets <meta name="color-scheme"> (see index.html). */
+  color-scheme: light dark;
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
 
-  /* Surfaces */
-  --counter: oklch(0.9 0.017 82);
-  --counter-deep: oklch(0.84 0.02 78);
-  --counter-speck: oklch(0.62 0.025 70 / 0.18);
-  --paper: oklch(0.985 0.005 95);
-  --paper-shade: oklch(0.94 0.009 88);
-  --paper-edge: oklch(0.86 0.012 85);
+  /* Surfaces. light-dark(day, night shift): at night the counter goes dark
+     but paper stays paper, so --ink on paper never changes. */
+  --counter: light-dark(oklch(0.9 0.017 82), oklch(0.25 0.012 70));
+  --counter-deep: light-dark(oklch(0.84 0.02 78), oklch(0.2 0.012 70));
+  --counter-speck: light-dark(oklch(0.62 0.025 70 / 0.18), oklch(0.6 0.02 70 / 0.1));
+  --paper: light-dark(oklch(0.985 0.005 95), oklch(0.93 0.008 90));
+  --paper-shade: light-dark(oklch(0.94 0.009 88), oklch(0.86 0.01 88));
+  --paper-edge: light-dark(oklch(0.86 0.012 85), oklch(0.7 0.012 85));
   --ink: oklch(0.23 0.012 60);
-  --ink-soft: oklch(0.46 0.015 65);
-  --ink-faint: oklch(0.62 0.014 70);
+  --ink-soft: oklch(0.44 0.015 65);
+  --ink-faint: oklch(0.6 0.014 70);
   --rule: oklch(0.8 0.016 76);
   /* Text set directly on the counter (paper surfaces use --ink) */
-  --on-counter: var(--ink);
-  --on-counter-soft: var(--ink-soft);
+  --on-counter: light-dark(oklch(0.23 0.012 60), oklch(0.93 0.01 85));
+  --on-counter-soft: light-dark(oklch(0.42 0.015 65), oklch(0.76 0.015 80));
 
   /* The payment terminal */
   --terminal-body: oklch(0.27 0.008 250);
@@ -33,8 +42,11 @@
   --keep: oklch(0.47 0.12 150);
   --downgrade: oklch(0.56 0.12 70);
   --cancel: oklch(0.5 0.18 28);
-  --focus: oklch(0.52 0.15 255);
-  --shadow: oklch(0.25 0.03 60 / 0.28);
+  /* The same signals set straight on the counter (brighter at night) */
+  --keep-on-counter: light-dark(oklch(0.47 0.12 150), oklch(0.78 0.14 150));
+  --cancel-on-counter: light-dark(oklch(0.5 0.18 28), oklch(0.75 0.14 28));
+  --focus: light-dark(oklch(0.5 0.15 255), oklch(0.75 0.13 255));
+  --shadow: light-dark(oklch(0.25 0.03 60 / 0.28), oklch(0.05 0.01 60 / 0.6));
 
   /* Type */
   --font-ui: "Instrument Sans Variable", "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -66,22 +78,4 @@
   /* Cards: ISO/IEC 7810 ID-1 proportions (85.60 x 53.98 mm) */
   --card-ratio: 85.6 / 53.98;
   --card-radius: 3.6%;
-}
-
-/* "Night shift": the counter after closing. Turned on with
-   <html data-theme="night"> (the settings drawer comes in week 4). */
-:root[data-theme="night"] {
-  color-scheme: dark;
-  --counter: oklch(0.24 0.012 70);
-  --counter-deep: oklch(0.2 0.012 70);
-  --counter-speck: oklch(0.6 0.02 70 / 0.1);
-  --paper: oklch(0.93 0.008 90);
-  --paper-shade: oklch(0.86 0.01 88);
-  --paper-edge: oklch(0.7 0.012 85);
-  --ink: oklch(0.2 0.012 60);
-  --ink-soft: oklch(0.42 0.015 65);
-  --rule: oklch(0.42 0.014 72);
-  --on-counter: oklch(0.92 0.01 85);
-  --on-counter-soft: oklch(0.74 0.015 80);
-  --shadow: oklch(0.05 0.01 60 / 0.55);
 }

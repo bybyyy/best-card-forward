@@ -1,0 +1,86 @@
+button.settings-open {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-4);
+  z-index: 3;
+  font-size: var(--step--1);
+  font-weight: 600;
+  color: var(--on-counter);
+}
+
+/* The drawer: a paper panel pinned to the right edge. */
+dialog.drawer {
+  width: min(24rem, 100vw);
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0 0 0 auto;
+  padding: 0;
+  border: 0;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: -18px 0 40px -20px var(--shadow);
+}
+dialog.drawer:modal {
+  overscroll-behavior: contain;
+}
+dialog.drawer::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: oklch(0.2 0.02 60 / 0.35);
+}
+.drawer-inner {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-5);
+}
+.drawer h1 {
+  margin: 0;
+  font-size: var(--step-3);
+}
+.drawer fieldset {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-3) 0 0;
+  border: 0;
+  border-top: 1.5px dashed var(--rule);
+}
+.drawer legend {
+  padding: 0;
+  margin-bottom: var(--space-2);
+  font: 600 var(--step--2) var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.choice {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  cursor: pointer;
+}
+.choice input {
+  accent-color: var(--ink);
+  translate: 0 0.1em;
+}
+.hint {
+  color: var(--ink-soft);
+  font-size: var(--step--1);
+}
+.drawer form {
+  margin-top: var(--space-2);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="reduce"]) {
+    dialog.drawer[open] {
+      animation: drawer-in var(--dur) var(--ease-out);
+    }
+  }
+}
+@keyframes drawer-in {
+  from {
+    translate: 100% 0;
+  }
+}

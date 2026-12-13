@@ -140,8 +140,10 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .postcard {
-    animation: postcard-in var(--dur-slow) var(--ease-snap);
+  :root:not([data-motion="reduce"]) {
+    .postcard {
+      animation: postcard-in var(--dur-slow) var(--ease-snap);
+    }
   }
 }
 @keyframes postcard-in {

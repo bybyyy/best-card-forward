@@ -10,6 +10,8 @@ import { session } from "./api/storage.js";
 import { getCitySummary } from "./api/wiki.js";
 import { parseSeed } from "./game/deal.js";
 import { gameReducer, initialState, SAVED_SCREENS } from "./state/gameReducer.js";
+import { motionAllowed } from "./settings.jsx";
+import SettingsDrawer from "./components/SettingsDrawer.jsx";
 import Title from "./screens/Title.jsx";
 import Draft from "./screens/Draft.jsx";
 import Table from "./screens/Table.jsx";
@@ -38,9 +40,11 @@ export default function App() {
     const changesScreen =
       ["SETUP", "START", "NEXT_MONTH", "QUIT"].includes(action.type) ||
       (action.type === "PAY" && s.deal && s.index === s.deal.purchases.length - 1);
-    const motionOk = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (changesScreen && motionOk && document.startViewTransition) {
-      document.startViewTransition(() => flushSync(() => rawDispatch(action)));
+    if (changesScreen && motionAllowed() && document.startViewTransition) {
+      const transition = document.startViewTransition(() => flushSync(() => rawDispatch(action)));
+      // A transition cut short by the next one rejects `ready`; the update
+      // itself still happens, so there's nothing to handle.
+      transition.ready.catch(() => {});
     } else {
       rawDispatch(action);
     }
@@ -129,16 +133,27 @@ export default function App() {
   }
 
   const props = { state, dispatch, data };
+  let screen;
   switch (state.screen) {
     case "draft":
-      return <Draft {...props} />;
+      screen = <Draft {...props} />;
+      break;
     case "table":
-      return <Table {...props} />;
+      screen = <Table {...props} />;
+      break;
     case "monthEnd":
-      return <MonthEnd {...props} />;
+      screen = <MonthEnd {...props} />;
+      break;
     case "statement":
-      return <Statement {...props} />;
+      screen = <Statement {...props} />;
+      break;
     default:
-      return <Title {...props} challengeSeed={challengeSeed} />;
+      screen = <Title {...props} challengeSeed={challengeSeed} />;
   }
+  return (
+    <>
+      <SettingsDrawer />
+      {screen}
+    </>
+  );
 }

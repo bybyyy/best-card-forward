@@ -168,13 +168,15 @@
 
 /* Printing: each line feeds out in turn; stamps land once their card is printed. */
 @media (prefers-reduced-motion: no-preference) {
-  .receipt [style*="--i"] {
-    animation: print 180ms steps(3, end) backwards;
-    animation-delay: calc(var(--i) * var(--print-step));
-  }
-  .receipt .stamp {
-    animation: stamp-land 380ms var(--ease-snap) backwards;
-    animation-delay: calc(var(--i) * var(--print-step) + 150ms);
+  :root:not([data-motion="reduce"]) {
+    .receipt [style*="--i"] {
+      animation: print 180ms steps(3, end) backwards;
+      animation-delay: calc(var(--i) * var(--print-step));
+    }
+    .receipt .stamp {
+      animation: stamp-land 380ms var(--ease-snap) backwards;
+      animation-delay: calc(var(--i) * var(--print-step) + 150ms);
+    }
   }
 }
 @keyframes print {
