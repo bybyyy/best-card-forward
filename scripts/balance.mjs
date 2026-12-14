@@ -11,7 +11,7 @@ import { dealMonth, makeRng, planYear } from "../src/game/deal.js";
 import { bestQuote, baselineCents, simulateYear, verdictFor } from "../src/game/hindsight.js";
 import { cardValue } from "../src/game/rules.js";
 
-const BUDGET = 60000; // $600 of annual fees
+import { FEE_BUDGET as BUDGET } from "../src/game/draft.js";
 const SIZES = [3, 4, 5];
 const RATES = { USD: 1, CAD: 1.37, MXN: 18, GBP: 0.78, EUR: 0.92, JPY: 150, KRW: 1380 };
 

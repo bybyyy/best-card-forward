@@ -52,9 +52,9 @@ export default function Statement({ state, dispatch }) {
   }, []);
 
   useEffect(() => {
-    const best = local.get("bcf:best");
+    const best = local.get("bcf:best:v2");
     if (!best || totals.net > best.net) {
-      local.set("bcf:best", { net: totals.net, seed, date: new Date().toISOString().slice(0, 10) });
+      local.set("bcf:best:v2", { net: totals.net, seed, date: new Date().toISOString().slice(0, 10) });
     }
     local.set("bcf:lastWallet", wallet.map((c) => c.id));
   }, [totals.net, seed, wallet]);

@@ -18,7 +18,7 @@ function CreditStubs({ card, ledger }) {
         <li key={credit.label} className="stub" data-used={left === 0 || undefined}>
           <span className="stub-amount mono">{formatUSD(left)}</span>
           <span className="stub-label">
-            {credit.label.replace(/^\$\d+ (monthly |quarterly |annual )?/, "").replace(/ credit$/, "")}
+            {credit.label.replace(/^\$[\d,]+ (monthly |quarterly |semiannual |annual )?/, "").replace(/ credit$/, "")}
             <span className="stub-period mono"> · {credit.period}</span>
           </span>
           {left === 0 && <span className="visually-hidden"> (used)</span>}

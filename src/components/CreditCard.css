@@ -260,6 +260,13 @@
   background-image: var(--grain),
     linear-gradient(135deg, oklch(0.27 0.003 250), oklch(0.17 0.003 250) 45%, oklch(0.33 0.004 250) 55%, oklch(0.15 0.003 250));
 }
+.cc[data-finish="metal-blue"] .cc-face {
+  --card-ink: oklch(0.9 0.02 250);
+  --emboss-light: oklch(1 0 0 / 0.2);
+  --emboss-dark: oklch(0 0 0 / 0.65);
+  background-image: var(--grain),
+    linear-gradient(135deg, oklch(0.36 0.08 260), oklch(0.24 0.07 262) 45%, oklch(0.42 0.08 258) 55%, oklch(0.2 0.06 262));
+}
 
 /* Holographic foil: a rainbow that turns as the light moves. */
 .cc[data-finish="foil-holo"] .cc-face {

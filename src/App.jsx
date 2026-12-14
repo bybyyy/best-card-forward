@@ -18,7 +18,7 @@ import Table from "./screens/Table.jsx";
 import MonthEnd from "./screens/MonthEnd.jsx";
 import Statement from "./screens/Statement.jsx";
 
-const SAVE_KEY = "bcf:game:v1";
+const SAVE_KEY = "bcf:game:v2"; // v2: the real-card deck
 const challengeSeed = parseSeed(new URLSearchParams(window.location.search).get("seed"));
 
 function restore() {

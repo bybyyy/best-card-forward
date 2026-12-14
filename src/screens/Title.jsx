@@ -7,7 +7,7 @@ import { formatUSD } from "../game/money.js";
 import "./Title.css";
 
 const DEFAULT_HOME = "st-louis";
-const HERO_CARDS = ["pellham-tableside", "corvane-quarterly", "ashbury-meridian"];
+const HERO_CARDS = ["amex-gold", "chase-freedom-flex", "chase-sapphire-reserve"];
 
 export default function Title({ dispatch, data, challengeSeed }) {
   const { cards, cities } = data;
@@ -15,7 +15,7 @@ export default function Title({ dispatch, data, challengeSeed }) {
   const [here, setHere] = useState(null); // the player's location as a "city"
   const [locating, setLocating] = useState("idle"); // idle | asking | failed
 
-  const best = local.get("bcf:best");
+  const best = local.get("bcf:best:v2");
   const lastWallet = (local.get("bcf:lastWallet") ?? []).filter((id) => cards.some((c) => c.id === id));
   const presets = [
     ...PRESETS,
@@ -137,7 +137,7 @@ export default function Title({ dispatch, data, challengeSeed }) {
             </button>
           </p>
           <p className="small soft">
-            Choose 3–5 of {cards.length} cards, with no more than $600 in annual fees between them.
+            Choose 3–5 of {cards.length} real US cards, with no more than $1,000 in annual fees between them.
           </p>
         </section>
       </div>
@@ -171,7 +171,8 @@ export default function Title({ dispatch, data, challengeSeed }) {
       <footer className="title-footer small muted">
         Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL).
         Exchange rates: Frankfurter, from European Central Bank data. City photos and text: Wikipedia.
-        Every card and bank here is made up.
+        Card names belong to their issuers; this game isn't affiliated with any of them. Terms as of December 16, 2026,
+        simplified. Not financial advice.
       </footer>
     </main>
   );

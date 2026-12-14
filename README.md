@@ -11,9 +11,9 @@ Final project for CSE 2004. The original proposal and the build plan are in [`do
 ## How to play
 
 1. **Pick where you live.** Choose a home city, or let the game use your location for a year in your own neighborhood.
-2. **Draft a wallet.** Choose 3–5 of 15 cards with no more than $600 in annual fees between them. Click a card to flip it and read the back. Or start with a ready-made wallet.
+2. **Draft a wallet.** Choose 3–5 of 15 real US cards (Chase, American Express, Capital One, Citi, Discover, Wells Fargo) with no more than $1,000 in annual fees between them. Click a card to flip it and read the back. Or start with a ready-made wallet.
 3. **Play twelve months.** Eight are at home and four are trips, at least one of them abroad. Each month deals six purchases at real places near the city center. Pay each one by dragging a card onto the terminal, by tapping a card and pressing **Pay**, or with keys **1–5** and **Enter** (**F** flips the focused card).
-4. **Watch the details.** Monthly credits expire if you don't use them. Welcome bonuses need a certain amount of spending in your first months. Paying abroad with the wrong card costs a 3% foreign fee.
+4. **Watch the details.** Monthly credits expire if you don't use them. Welcome bonuses need a certain amount of spending in your first months. Paying abroad with the wrong card costs a foreign transaction fee (3% on most cards that charge one).
 5. **Read your statement.** It shows what each card earned against what it cost, a **KEEP / DOWNGRADE / CANCEL** verdict for each card, and your five most expensive picks. **Share this year** sends a link that deals someone else the same purchases.
 
 The verdicts compare each card with a plain no-fee card that pays 1.5% on everything, and they leave the welcome bonus out. A welcome bonus pays only once, so it can't justify next year's fee.
@@ -84,4 +84,14 @@ All money is kept in whole US cents. The rules are checked against a worked exam
 - **Fonts:** [Instrument Sans](https://github.com/Instrument/instrument-sans) and [Martian Mono](https://github.com/evilmartians/mono), both under the SIL Open Font License, self-hosted through [Fontsource](https://fontsource.org/).
 - **Drag and drop:** [dnd kit](https://dndkit.com/) (MIT).
 
-Every card, bank, airline and hotel brand in the game is made up. Card numbers start with `00` so they can't be mistaken for real ones. Nothing here is financial advice.
+The cards are real US credit cards, with terms checked against the issuers' pages (and The Points Guy where an issuer page couldn't be read) on December 16, 2026. Card names and trademarks belong to their issuers; this project isn't affiliated with or endorsed by any of them, and the card art is drawn in CSS, not copied. Terms change often, so treat the numbers as a snapshot. Nothing here is financial advice.
+
+How the real terms are simplified:
+
+- **No travel portals.** Flights and hotels earn the rate for booking directly with the airline or hotel. Portal-only credits (like Venture X's $300) still count.
+- **Merchant credits by category.** A credit tied to a merchant is counted against the matching game category under a generic name: Uber or Lyft is a rideshare credit (transit), Resy and OpenTable are restaurant credits (dining), StubHub is an event ticket credit (entertainment), DoorDash non-restaurant orders are grocery delivery. Membership credits (CLEAR, Walmart+, Equinox, Uber One, Apple, Peloton) aren't counted.
+- **Welcome offers ÷5.** A game year deals about $7,000 of spending, so each real offer's spend requirement and bonus are divided by 5. The card back shows the real offer too.
+- **Point values** are fixed: Ultimate Rewards, Membership Rewards and Capital One miles 1.5¢, SkyMiles 1.2¢, Hilton points 0.5¢, everything else 1¢.
+- **Not modeled:** first-year annual fee waivers, Discover's Cashback Match, spend-unlocked perks (Delta's $200 flight credit, Hilton's free night), and "U.S. only" limits on bonus categories.
+
+Card numbers start with `00` so they can't be mistaken for real ones.

@@ -1,6 +1,6 @@
 // Plain-English descriptions of a card's terms, for the draft screen and
 // the card backs. Pure: takes the card and categories.json.
-import { formatUSD } from "./money.js";
+import { FX_FEE_RATE, formatUSD } from "./money.js";
 
 const QUARTER_NAMES = ["Jan–Mar", "Apr–Jun", "Jul–Sep", "Oct–Dec"];
 
@@ -39,7 +39,7 @@ export function earningLines(card, config) {
   if (card.rotating) {
     const r = card.rotating;
     const cap = r.capPerQuarter != null ? `, up to ${formatUSD(r.capPerQuarter)} a quarter` : "";
-    lines.push(`${rate(card, r.rate)} on a rotating pair${cap}:`);
+    lines.push(`${rate(card, r.rate)} on categories that rotate each quarter${cap}:`);
     r.quarters.forEach((cats, q) => lines.push(`  ${QUARTER_NAMES[q]}: ${listOf(config, cats)}`));
   }
   lines.push(`${rate(card, card.baseRate)} on everything${lines.length > 0 ? " else" : ""}`);
@@ -50,17 +50,30 @@ export function creditLines(card) {
   return (card.credits ?? []).map((c) => c.label);
 }
 
+function rewardText(card, points) {
+  const value = formatUSD(points * card.pointValue);
+  return card.currency === "cash back" ? value : `${points.toLocaleString("en-US")} ${card.currency} (${value})`;
+}
+
+// Welcome offers are the issuer's real ones scaled down to the game's
+// spending; `real` keeps the original for the card's terms.
 export function welcomeLine(card) {
   const w = card.welcome;
   if (!w) return null;
-  const value = formatUSD(w.points * card.pointValue);
-  const reward = card.currency === "cash back" ? value : `${w.points.toLocaleString("en-US")} points (${value})`;
-  return `Spend ${formatUSD(w.spend)} in your first ${w.months} months: ${reward}`;
+  return `Spend ${formatUSD(w.spend)} in your first ${w.months} months: ${rewardText(card, w.points)}`;
+}
+
+export function realWelcomeLine(card) {
+  const r = card.welcome?.real;
+  if (!r) return null;
+  return `Real offer: ${rewardText(card, r.points)} after ${formatUSD(r.spend)} in ${card.welcome.months} months`;
 }
 
 export function feeLines(card) {
   return [
     card.annualFee > 0 ? `${formatUSD(card.annualFee)} annual fee` : "No annual fee",
-    card.foreignFee ? "3% foreign transaction fee" : "No foreign transaction fee",
+    card.foreignFee
+      ? `${+((card.foreignFeeRate ?? FX_FEE_RATE) * 100).toFixed(1)}% foreign transaction fee`
+      : "No foreign transaction fee",
   ];
 }

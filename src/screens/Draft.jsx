@@ -16,7 +16,6 @@ const TYPE_LABELS = {
   "gas-transit": "Gas & transit",
   airline: "Airline",
   hotel: "Hotel",
-  store: "Store card",
   groceries: "Groceries",
   everyday: "Everyday",
 };
@@ -49,6 +48,11 @@ export default function Draft({ state, dispatch, data }) {
       <p className="lede">
         Pick {MIN_CARDS} to {MAX_CARDS} cards. Their annual fees together can't go over {formatUSD(FEE_BUDGET)}. Click a
         card (or focus it and press F) to flip it over.
+      </p>
+      <p className="small soft">
+        Real US cards, with terms as of December 16, 2026, simplified to fit the game: no travel portals, merchant
+        credits counted by category, welcome offers scaled down to the game's spending. Not affiliated with any issuer,
+        and not financial advice.
       </p>
 
       <section className="wallet-bar paper" aria-label="Your wallet">

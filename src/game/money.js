@@ -41,8 +41,8 @@ export function localToUsdCents(localAmount, rate) {
   return Math.round((localAmount / rate) * 100);
 }
 
-export function foreignFeeCents(usdCents) {
-  return Math.round(usdCents * FX_FEE_RATE);
+export function foreignFeeCents(usdCents, rate = FX_FEE_RATE) {
+  return Math.round(usdCents * (rate ?? FX_FEE_RATE));
 }
 
 const formatters = new Map();

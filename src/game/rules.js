@@ -10,10 +10,11 @@
 //   caps           { category: annual spend cap in cents for that bonus }
 //   rotating       optional { rate, capPerQuarter, quarters: [[cats] x4] }
 //   credits        [{ label, amount, period, category }]
-//                    period: "monthly" | "quarterly" | "annual"
+//                    period: "monthly" | "quarterly" | "semiannual" | "annual"
 //                    category: a category, a list of them, or omitted (= any)
 //   welcome        optional { spend (cents), months, points }
-//   foreignFee     true if the card charges the 3% foreign transaction fee
+//   foreignFee     true if the card charges a foreign transaction fee
+//   foreignFeeRate optional, the fee as a fraction (default 0.03)
 //
 // A purchase (from deal.js):
 //   { id, month (0-11), category, usdCents, currency, ... }
@@ -23,7 +24,7 @@
 import { foreignFeeCents } from "./money.js";
 
 export const MONTHS = 12;
-export const CREDIT_PERIODS = ["monthly", "quarterly", "annual"];
+export const CREDIT_PERIODS = ["monthly", "quarterly", "semiannual", "annual"];
 
 export function quarterOf(month) {
   return Math.floor(month / 3);
@@ -120,7 +121,7 @@ export function quote(card, ledger, purchase) {
   });
   const creditCents = credits.reduce((sum, c) => sum + c.cents, 0);
 
-  const fxFee = chargesForeignFee(card, purchase) ? foreignFeeCents(purchase.usdCents) : 0;
+  const fxFee = chargesForeignFee(card, purchase) ? foreignFeeCents(purchase.usdCents, card.foreignFeeRate) : 0;
 
   const w = card.welcome;
   const countsForWelcome = Boolean(w) && !ledger.welcomeEarned && purchase.month < w.months;
@@ -195,6 +196,7 @@ export function endMonth(card, ledger, month) {
   const ends = {
     monthly: true,
     quarterly: month % 3 === 2,
+    semiannual: month % 6 === 5,
     annual: month === MONTHS - 1,
   };
   const yearOver = month === MONTHS - 1;
@@ -270,6 +272,9 @@ export function validateCard(card, categories = null) {
   if (!isPositive(card?.pointValue)) bad("pointValue must be a positive number of cents");
   if (!(typeof card?.baseRate === "number" && card.baseRate >= 0)) bad("baseRate must be a number");
   if (typeof card?.foreignFee !== "boolean") bad("foreignFee must be true or false");
+  if (card?.foreignFeeRate != null && !(card.foreignFeeRate > 0 && card.foreignFeeRate < 0.1)) {
+    bad("foreignFeeRate must be a fraction like 0.027");
+  }
 
   for (const [cat, rate] of Object.entries(card?.multipliers ?? {})) {
     knownCategory(cat, "multipliers");

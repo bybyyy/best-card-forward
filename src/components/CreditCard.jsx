@@ -22,11 +22,11 @@ function expiry(id) {
 }
 
 // What's printed on the front: the brand top left (a co-brand card shows
-// the airline or shop, as real ones do) and the product name without it.
+// the airline or hotel, as real ones do) and the product name without it.
 export function cardFace(card) {
   const brand = card.issuer.includes(" for ") ? card.issuer.split(" for ")[1] : card.issuer;
-  const first = brand.split(" ")[0];
-  const product = card.name.startsWith(`${first} `) ? card.name.slice(first.length + 1) : card.name;
+  const prefix = [brand, brand === "American Express" ? "Amex" : null].find((p) => p && card.name.startsWith(`${p} `));
+  const product = prefix ? card.name.slice(prefix.length + 1) : card.name;
   return { brand, product };
 }
 

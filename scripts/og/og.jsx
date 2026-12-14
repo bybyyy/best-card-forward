@@ -8,7 +8,7 @@ import "../../src/styles/base.css";
 import CreditCard from "../../src/components/CreditCard.jsx";
 import cards from "../../public/data/cards.json";
 
-const SHOWN = ["northvale-encore", "pellham-tableside", "corvane-quarterly", "ashbury-meridian"];
+const SHOWN = ["capital-one-savor", "amex-gold", "chase-freedom-flex", "amex-platinum"];
 
 function Og() {
   return (

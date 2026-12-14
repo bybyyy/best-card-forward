@@ -158,3 +158,26 @@ test("validateCard accepts the fixtures and explains mistakes", () => {
 
   assert.ok(validateDeck([flat2, flat2]).some((e) => e.includes("duplicate")));
 });
+
+test("semiannual credits refill after June and December only", () => {
+  const card = {
+    ...flat2,
+    id: "half",
+    credits: [{ label: "$50 semiannual dining credit", amount: 5000, period: "semiannual", category: "dining" }],
+  };
+  let ledger = applyPurchase(card, createLedger(card), { ...p1, usdCents: 2000 }).ledger;
+  assert.equal(ledger.credits[0], 3000);
+  for (let m = 0; m < 5; m++) ledger = endMonth(card, ledger, m).ledger;
+  assert.equal(ledger.credits[0], 3000, "still the same half-year through May");
+  const june = endMonth(card, ledger, 5);
+  assert.deepEqual(june.expired.map((e) => e.cents), [3000]);
+  assert.equal(june.ledger.credits[0], 5000);
+  assert.equal(june.ledger.creditsWasted, 3000);
+});
+
+test("a card can set its own foreign fee rate", () => {
+  const card = { ...flat2, id: "fx27", foreignFeeRate: 0.027 };
+  assert.equal(quote(card, createLedger(card), p5).fxFee, 54); // 2.7% of $20
+  assert.deepEqual(validateCard(card), []);
+  assert.match(validateCard({ ...card, foreignFeeRate: 3 }).join(), /foreignFeeRate/);
+});

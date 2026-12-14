@@ -1,53 +1,57 @@
 [
   {
-    "id": "wexley-even-two",
+    "id": "citi-double-cash",
     "type": "flat",
-    "name": "Wexley Even Two",
-    "issuer": "Wexley National",
-    "finish": "plastic-matte",
+    "name": "Citi Double Cash",
+    "issuer": "Citi",
+    "finish": "plastic-gloss",
+    "color": "#1f5f6b",
     "annualFee": 0,
     "currency": "cash back",
     "pointValue": 1,
     "baseRate": 2,
     "multipliers": {},
     "credits": [],
+    "welcome": {
+      "spend": 30000,
+      "months": 6,
+      "points": 4000,
+      "real": {
+        "spend": 150000,
+        "points": 20000
+      }
+    },
     "foreignFee": true,
-    "blurb": "2% on everything. Never the best card for a purchase, rarely the worst.",
-    "color": "#1f5f6b"
+    "blurb": "2% on everything: 1% when you buy, 1% when you pay. The card the fancy ones have to beat."
   },
   {
-    "id": "tamarind-campus",
+    "id": "discover-it-student-chrome",
     "type": "student",
-    "name": "Tamarind Campus",
-    "issuer": "Tamarind Credit Union",
+    "name": "Discover it Student Chrome",
+    "issuer": "Discover",
     "finish": "plastic-gloss",
+    "color": "#a34c1f",
     "annualFee": 0,
     "currency": "cash back",
     "pointValue": 1,
     "baseRate": 1,
     "multipliers": {
       "dining": 2,
-      "groceries": 2
+      "gas": 2
     },
     "credits": [],
-    "welcome": {
-      "spend": 30000,
-      "months": 3,
-      "points": 5000
-    },
     "foreignFee": false,
-    "blurb": "A first card. Earns little, but charges nothing abroad.",
-    "color": "#a34c1f"
+    "blurb": "A first card: 2% at restaurants and gas stations and no fee abroad. Its first-year Cashback Match isn't counted here."
   },
   {
-    "id": "pellham-tableside",
+    "id": "amex-gold",
     "type": "dining",
-    "name": "Pellham Tableside",
-    "issuer": "Pellham Federal",
+    "name": "American Express Gold",
+    "issuer": "American Express",
     "finish": "metal-gold",
-    "annualFee": 25000,
-    "currency": "Pellham Points",
-    "pointValue": 1.25,
+    "annualFee": 32500,
+    "currency": "Membership Rewards points",
+    "pointValue": 1.5,
     "baseRate": 1,
     "multipliers": {
       "dining": 4,
@@ -55,7 +59,8 @@
       "flights": 3
     },
     "caps": {
-      "groceries": 150000
+      "dining": 5000000,
+      "groceries": 2500000
     },
     "credits": [
       {
@@ -65,102 +70,211 @@
         "category": "dining"
       },
       {
-        "label": "$10 monthly grocery credit",
+        "label": "$50 semiannual restaurant credit",
+        "amount": 5000,
+        "period": "semiannual",
+        "category": "dining"
+      },
+      {
+        "label": "$7 monthly coffee shop credit",
+        "amount": 700,
+        "period": "monthly",
+        "category": "dining"
+      },
+      {
+        "label": "$10 monthly rideshare credit",
         "amount": 1000,
         "period": "monthly",
-        "category": "groceries"
+        "category": "transit"
       }
     ],
     "welcome": {
-      "spend": 100000,
+      "spend": 160000,
       "months": 6,
-      "points": 12000
+      "points": 20000,
+      "real": {
+        "spend": 800000,
+        "points": 100000
+      }
     },
     "foreignFee": false,
-    "blurb": "For people who would eat out anyway. The monthly credit only counts if you use it."
+    "blurb": "4x at restaurants and supermarkets. Four small food and ride credits, each easy to forget."
   },
   {
-    "id": "northvale-encore",
+    "id": "capital-one-savor",
     "type": "dining",
-    "name": "Northvale Encore",
-    "issuer": "Northvale Bank",
+    "name": "Capital One Savor",
+    "issuer": "Capital One",
     "finish": "plastic-matte",
+    "color": "#7a2335",
     "annualFee": 0,
     "currency": "cash back",
     "pointValue": 1,
     "baseRate": 1,
     "multipliers": {
       "dining": 3,
-      "entertainment": 3,
-      "groceries": 3
+      "groceries": 3,
+      "entertainment": 3
     },
     "credits": [],
     "welcome": {
-      "spend": 50000,
+      "spend": 10000,
       "months": 3,
-      "points": 10000
+      "points": 4000,
+      "real": {
+        "spend": 50000,
+        "points": 20000
+      }
     },
     "foreignFee": false,
-    "blurb": "3% on dinner and a show, no fee. The quiet rival to the metal cards.",
-    "color": "#7a2335"
+    "blurb": "3% on dinner, groceries and a show, with no annual fee and no fee abroad."
   },
   {
-    "id": "ashbury-meridian",
+    "id": "amex-platinum",
     "type": "premium-travel",
-    "name": "Ashbury Meridian",
-    "issuer": "Ashbury Trust",
-    "finish": "metal-black",
-    "annualFee": 55000,
-    "currency": "Ashbury Points",
+    "name": "American Express Platinum",
+    "issuer": "American Express",
+    "finish": "metal-silver",
+    "annualFee": 89500,
+    "currency": "Membership Rewards points",
     "pointValue": 1.5,
     "baseRate": 1,
     "multipliers": {
-      "flights": 5,
-      "hotels": 3,
-      "dining": 3
+      "flights": 5
+    },
+    "caps": {
+      "flights": 50000000
     },
     "credits": [
       {
-        "label": "$200 annual airfare credit",
+        "label": "$300 semiannual hotel credit",
+        "amount": 30000,
+        "period": "semiannual",
+        "category": "hotels"
+      },
+      {
+        "label": "$200 annual airline credit",
         "amount": 20000,
         "period": "annual",
         "category": "flights"
       },
       {
-        "label": "$10 monthly dining credit",
-        "amount": 1000,
-        "period": "monthly",
+        "label": "$100 quarterly restaurant credit",
+        "amount": 10000,
+        "period": "quarterly",
         "category": "dining"
       },
       {
-        "label": "$50 quarterly entertainment credit",
-        "amount": 5000,
+        "label": "$75 quarterly clothing credit",
+        "amount": 7500,
         "period": "quarterly",
+        "category": "shopping"
+      },
+      {
+        "label": "$25 monthly entertainment credit",
+        "amount": 2500,
+        "period": "monthly",
         "category": "entertainment"
+      },
+      {
+        "label": "$15 monthly rideshare credit",
+        "amount": 1500,
+        "period": "monthly",
+        "category": "transit"
       }
     ],
     "welcome": {
-      "spend": 200000,
+      "spend": 240000,
       "months": 6,
-      "points": 12000
+      "points": 35000,
+      "real": {
+        "spend": 1200000,
+        "points": 175000
+      }
     },
     "foreignFee": false,
-    "blurb": "A $550 fee and a stack of credits. Use them all and it pays for itself. Forget them and it doesn't."
+    "blurb": "$895 a year against a stack of credits. They only pay you back if you'd spend there anyway. Membership credits (gyms, CLEAR, Walmart+) aren't counted."
   },
   {
-    "id": "pellham-compass",
+    "id": "chase-sapphire-reserve",
     "type": "premium-travel",
-    "name": "Pellham Compass",
-    "issuer": "Pellham Federal",
-    "finish": "metal-silver",
-    "annualFee": 39500,
-    "currency": "Pellham Points",
-    "pointValue": 1.1,
-    "baseRate": 2,
+    "name": "Chase Sapphire Reserve",
+    "issuer": "Chase",
+    "finish": "metal-blue",
+    "annualFee": 79500,
+    "currency": "Ultimate Rewards points",
+    "pointValue": 1.5,
+    "baseRate": 1,
     "multipliers": {
-      "hotels": 5,
-      "flights": 3
+      "flights": 4,
+      "hotels": 4,
+      "dining": 3
     },
+    "credits": [
+      {
+        "label": "$300 annual travel credit",
+        "amount": 30000,
+        "period": "annual",
+        "category": [
+          "flights",
+          "hotels",
+          "transit"
+        ]
+      },
+      {
+        "label": "$250 semiannual hotel credit",
+        "amount": 25000,
+        "period": "semiannual",
+        "category": "hotels"
+      },
+      {
+        "label": "$150 semiannual dining credit",
+        "amount": 15000,
+        "period": "semiannual",
+        "category": "dining"
+      },
+      {
+        "label": "$150 semiannual event ticket credit",
+        "amount": 15000,
+        "period": "semiannual",
+        "category": "entertainment"
+      },
+      {
+        "label": "$20 monthly grocery delivery credit",
+        "amount": 2000,
+        "period": "monthly",
+        "category": "groceries"
+      },
+      {
+        "label": "$10 monthly rideshare credit",
+        "amount": 1000,
+        "period": "monthly",
+        "category": "transit"
+      }
+    ],
+    "welcome": {
+      "spend": 120000,
+      "months": 3,
+      "points": 20000,
+      "real": {
+        "spend": 600000,
+        "points": 100000
+      }
+    },
+    "foreignFee": false,
+    "blurb": "4x on flights and hotels booked direct, 3x on dining, and six credits to chase. The $795 fee is the catch."
+  },
+  {
+    "id": "capital-one-venture-x",
+    "type": "premium-travel",
+    "name": "Capital One Venture X",
+    "issuer": "Capital One",
+    "finish": "metal-black",
+    "annualFee": 39500,
+    "currency": "Capital One miles",
+    "pointValue": 1.5,
+    "baseRate": 2,
+    "multipliers": {},
     "credits": [
       {
         "label": "$300 annual travel credit",
@@ -170,247 +284,301 @@
           "flights",
           "hotels"
         ]
+      },
+      {
+        "label": "$150 annual anniversary miles",
+        "amount": 15000,
+        "period": "annual"
       }
     ],
     "welcome": {
-      "spend": 150000,
-      "months": 6,
-      "points": 15000
+      "spend": 80000,
+      "months": 3,
+      "points": 15000,
+      "real": {
+        "spend": 400000,
+        "points": 75000
+      }
     },
     "foreignFee": false,
-    "blurb": "One big credit instead of many small ones, and 2x on everything else."
+    "blurb": "2x on everything, a $300 travel credit and 10,000 miles a year. Its 10x and 5x rates need Capital One Travel, so they aren't counted."
   },
   {
-    "id": "halvorsen-waypoint",
+    "id": "chase-sapphire-preferred",
     "type": "travel",
-    "name": "Halvorsen Waypoint",
-    "issuer": "Halvorsen Bank",
+    "name": "Chase Sapphire Preferred",
+    "issuer": "Chase",
     "finish": "plastic-gloss",
+    "color": "#1d3557",
     "annualFee": 9500,
-    "currency": "Waypoint Miles",
-    "pointValue": 1.25,
+    "currency": "Ultimate Rewards points",
+    "pointValue": 1.5,
     "baseRate": 1,
     "multipliers": {
-      "flights": 3,
-      "hotels": 3,
-      "transit": 2,
-      "dining": 2
+      "dining": 3,
+      "gas": 3,
+      "flights": 2,
+      "hotels": 2,
+      "transit": 2
     },
     "credits": [
       {
-        "label": "$50 annual hotel credit",
-        "amount": 5000,
+        "label": "$100 annual hotel credit",
+        "amount": 10000,
         "period": "annual",
         "category": "hotels"
+      },
+      {
+        "label": "$10 monthly grocery delivery credit",
+        "amount": 1000,
+        "period": "monthly",
+        "category": "groceries"
       }
     ],
     "welcome": {
       "spend": 100000,
       "months": 3,
-      "points": 12000
+      "points": 15000,
+      "real": {
+        "spend": 500000,
+        "points": 75000
+      }
     },
     "foreignFee": false,
-    "blurb": "A travel card for people who take a few trips a year, not a few a month.",
-    "color": "#1d3557"
+    "blurb": "The classic first travel card: 3x on dining and gas, 2x on travel, for $95."
   },
   {
-    "id": "halvorsen-passport",
+    "id": "capital-one-quicksilver",
     "type": "no-foreign-fee",
-    "name": "Halvorsen Passport",
-    "issuer": "Halvorsen Bank",
+    "name": "Capital One Quicksilver",
+    "issuer": "Capital One",
     "finish": "acrylic-clear",
+    "color": "#7fb2c4",
     "annualFee": 0,
     "currency": "cash back",
     "pointValue": 1,
     "baseRate": 1.5,
-    "multipliers": {
-      "transit": 3,
-      "hotels": 2
-    },
+    "multipliers": {},
     "credits": [],
+    "welcome": {
+      "spend": 10000,
+      "months": 3,
+      "points": 4000,
+      "real": {
+        "spend": 50000,
+        "points": 20000
+      }
+    },
     "foreignFee": false,
-    "blurb": "Ordinary at home. Abroad, the card that doesn't charge you 3% to pay.",
-    "color": "#7fb2c4"
+    "blurb": "1.5% on everything, at home or abroad. Boring on purpose."
   },
   {
-    "id": "corvane-quarterly",
+    "id": "chase-freedom-flex",
     "type": "rotating",
-    "name": "Corvane Quarterly 5",
-    "issuer": "Corvane Financial",
+    "name": "Chase Freedom Flex",
+    "issuer": "Chase",
     "finish": "foil-holo",
+    "color": "#2b2d42",
     "annualFee": 0,
     "currency": "cash back",
     "pointValue": 1,
     "baseRate": 1,
-    "multipliers": {},
+    "multipliers": {
+      "dining": 3,
+      "drugstore": 3
+    },
     "rotating": {
       "rate": 5,
-      "capPerQuarter": 50000,
+      "capPerQuarter": 150000,
       "quarters": [
         [
+          "dining"
+        ],
+        [
           "groceries",
-          "drugstore"
+          "shopping"
         ],
         [
           "gas",
-          "transit"
-        ],
-        [
-          "dining",
+          "transit",
           "entertainment"
         ],
         [
-          "shopping",
-          "electronics"
+          "groceries",
+          "dining"
         ]
       ]
     },
     "credits": [],
     "welcome": {
-      "spend": 50000,
+      "spend": 10000,
       "months": 3,
-      "points": 10000
+      "points": 4000,
+      "real": {
+        "spend": 50000,
+        "points": 20000
+      }
     },
-    "foreignFee": true,
-    "blurb": "5% on a different pair of categories every quarter, up to $500. Check the calendar.",
-    "color": "#2b2d42"
+    "foreignFee": false,
+    "blurb": "5% on categories that change every quarter (Chase's 2026 calendar), on up to $1,500 each. No foreign fee since September 2026."
   },
   {
-    "id": "larkspur-commuter",
+    "id": "wells-fargo-autograph",
     "type": "gas-transit",
-    "name": "Larkspur Commuter",
-    "issuer": "Larkspur Bank",
+    "name": "Wells Fargo Autograph",
+    "issuer": "Wells Fargo",
     "finish": "plastic-matte",
+    "color": "#3d4451",
     "annualFee": 0,
-    "currency": "cash back",
+    "currency": "Wells Fargo Rewards points",
     "pointValue": 1,
     "baseRate": 1,
     "multipliers": {
-      "gas": 4,
-      "transit": 4
-    },
-    "caps": {
-      "gas": 100000
+      "dining": 3,
+      "flights": 3,
+      "hotels": 3,
+      "gas": 3,
+      "transit": 3
     },
     "credits": [],
+    "welcome": {
+      "spend": 20000,
+      "months": 3,
+      "points": 4000,
+      "real": {
+        "spend": 100000,
+        "points": 20000
+      }
+    },
     "foreignFee": false,
-    "blurb": "4% at the pump and the turnstile. 1% everywhere else.",
-    "color": "#2f5d3a"
+    "blurb": "3x on restaurants, travel, gas and transit, for no annual fee."
   },
   {
-    "id": "aerolume-skyward",
+    "id": "delta-skymiles-gold",
     "type": "airline",
-    "name": "Aerolume Skyward",
-    "issuer": "Larkspur Bank for Aerolume Airlines",
+    "name": "Delta SkyMiles Gold",
+    "issuer": "American Express for Delta",
     "finish": "plastic-gloss",
-    "annualFee": 9900,
-    "currency": "Aerolume Miles",
-    "pointValue": 1.1,
+    "color": "#7d6414",
+    "annualFee": 15000,
+    "currency": "SkyMiles",
+    "pointValue": 1.2,
     "baseRate": 1,
     "multipliers": {
-      "flights": 3,
-      "dining": 2
+      "flights": 2,
+      "dining": 2,
+      "groceries": 2
     },
     "credits": [
       {
-        "label": "Free checked bags ($30 a quarter)",
-        "amount": 3000,
+        "label": "$45 quarterly checked bag credit",
+        "amount": 4500,
         "period": "quarterly",
         "category": "flights"
-      }
-    ],
-    "welcome": {
-      "spend": 100000,
-      "months": 3,
-      "points": 15000
-    },
-    "foreignFee": false,
-    "blurb": "Your bags fly free, but only if you fly.",
-    "color": "#2f6fa3"
-  },
-  {
-    "id": "stayloft-rewards",
-    "type": "hotel",
-    "name": "Stayloft Rewards",
-    "issuer": "Wexley National for Stayloft Hotels",
-    "finish": "metal-rose",
-    "annualFee": 12500,
-    "currency": "Stayloft Points",
-    "pointValue": 0.6,
-    "baseRate": 2,
-    "multipliers": {
-      "hotels": 5,
-      "dining": 3,
-      "groceries": 3
-    },
-    "credits": [
+      },
       {
-        "label": "Free night certificate (up to $100)",
+        "label": "$100 annual hotel credit",
         "amount": 10000,
         "period": "annual",
         "category": "hotels"
       }
     ],
     "welcome": {
-      "spend": 120000,
-      "months": 3,
-      "points": 30000
+      "spend": 40000,
+      "months": 6,
+      "points": 16000,
+      "real": {
+        "spend": 200000,
+        "points": 80000
+      }
     },
     "foreignFee": false,
-    "blurb": "Big point numbers, small point value. The free night is the real reason to carry it."
+    "blurb": "Free checked bags, but only if you fly. $0 the first year, then $150. Assumes your flights are on Delta."
   },
   {
-    "id": "hollis-rewards",
-    "type": "store",
-    "name": "Hollis Rewards Card",
-    "issuer": "Corvane Financial for Hollis",
+    "id": "hilton-honors-surpass",
+    "type": "hotel",
+    "name": "Hilton Honors Surpass",
+    "issuer": "American Express for Hilton",
     "finish": "plastic-gloss",
-    "annualFee": 0,
-    "currency": "cash back",
-    "pointValue": 1,
-    "baseRate": 1,
+    "color": "#2f5d3a",
+    "annualFee": 15000,
+    "currency": "Hilton Honors points",
+    "pointValue": 0.5,
+    "baseRate": 3,
     "multipliers": {
-      "shopping": 5
+      "hotels": 12,
+      "dining": 6,
+      "groceries": 6,
+      "gas": 6
     },
-    "credits": [],
-    "foreignFee": true,
-    "blurb": "5% when you shop. 1% when you do anything else.",
-    "color": "#a8261d"
+    "credits": [
+      {
+        "label": "$50 quarterly hotel credit",
+        "amount": 5000,
+        "period": "quarterly",
+        "category": "hotels"
+      }
+    ],
+    "welcome": {
+      "spend": 60000,
+      "months": 6,
+      "points": 26000,
+      "real": {
+        "spend": 300000,
+        "points": 130000
+      }
+    },
+    "foreignFee": false,
+    "blurb": "Huge point numbers, half-cent points: 12x at Hilton is really 6%. Assumes your hotels are Hiltons."
   },
   {
-    "id": "northvale-pantry",
+    "id": "amex-blue-cash-preferred",
     "type": "groceries",
-    "name": "Northvale Pantry",
-    "issuer": "Northvale Bank",
-    "finish": "plastic-matte",
-    "annualFee": 0,
+    "name": "Amex Blue Cash Preferred",
+    "issuer": "American Express",
+    "finish": "plastic-gloss",
+    "color": "#2f6fa3",
+    "annualFee": 9500,
     "currency": "cash back",
     "pointValue": 1,
     "baseRate": 1,
     "multipliers": {
-      "groceries": 4,
+      "groceries": 6,
       "gas": 3,
       "transit": 3
     },
     "caps": {
-      "groceries": 100000
+      "groceries": 600000
     },
-    "credits": [],
+    "credits": [
+      {
+        "label": "$10 monthly streaming credit",
+        "amount": 1000,
+        "period": "monthly",
+        "category": "entertainment"
+      }
+    ],
     "welcome": {
-      "spend": 50000,
-      "months": 3,
-      "points": 10000
+      "spend": 60000,
+      "months": 6,
+      "points": 6000,
+      "real": {
+        "spend": 300000,
+        "points": 30000
+      }
     },
     "foreignFee": true,
-    "blurb": "4% on groceries up to $1,000 a year, no fee. After the cap, it's a 1% card.",
-    "color": "#7d6414"
+    "foreignFeeRate": 0.027,
+    "blurb": "6% at supermarkets on the first $6,000 a year. $0 the first year, then $95."
   },
   {
-    "id": "pellham-ledger",
+    "id": "chase-freedom-unlimited",
     "type": "everyday",
-    "name": "Pellham Ledger",
-    "issuer": "Pellham Federal",
+    "name": "Chase Freedom Unlimited",
+    "issuer": "Chase",
     "finish": "plastic-matte",
+    "color": "#23395d",
     "annualFee": 0,
     "currency": "cash back",
     "pointValue": 1,
@@ -421,12 +589,15 @@
     },
     "credits": [],
     "welcome": {
-      "spend": 50000,
+      "spend": 10000,
       "months": 3,
-      "points": 10000
+      "points": 4000,
+      "real": {
+        "spend": 50000,
+        "points": 20000
+      }
     },
     "foreignFee": true,
-    "blurb": "1.5% on everything, 3% on dinner and prescriptions.",
-    "color": "#3d4451"
+    "blurb": "1.5% on everything, 3% on dinner and prescriptions."
   }
 ]
