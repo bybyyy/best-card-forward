@@ -127,20 +127,28 @@ export function categoryForTags(tags, config) {
   return null;
 }
 
+// The game shows every name in English (or at least in Latin letters):
+// a place's own name if it's written that way, else its English or
+// romanized name from OSM. A place with neither is skipped.
+export const ENGLISH_NAME_TAGS = ["name:en", "brand:en", "name:ja-Latn", "name:ja_rm", "name:ko-Latn", "name:ko_rm"];
+const LATIN_TEXT = /^[\p{Script=Latin}\p{N}\p{P}\p{S}\p{Zs}\p{M}]+$/u;
+
+export function englishName(tags) {
+  for (const key of ["name", ...ENGLISH_NAME_TAGS]) {
+    const value = tags?.[key]?.trim();
+    if (value && LATIN_TEXT.test(value)) return value;
+  }
+  return null;
+}
+
 // Turn one Overpass element into a merchant, or null if it's unusable.
-// `nameEn` is set when OSM has a different English name (e.g. in Tokyo).
 export function toMerchant(element, config) {
-  const name = element.tags?.name?.trim();
+  if (!element.tags?.name?.trim()) return null;
+  const name = englishName(element.tags);
   if (!name) return null;
   const match = categoryForTags(element.tags, config);
   if (!match) return null;
-  const nameEn = element.tags["name:en"]?.trim();
-  return {
-    id: `${element.type}/${element.id}`,
-    name,
-    ...(nameEn && nameEn !== name ? { nameEn } : {}),
-    ...match,
-  };
+  return { id: `${element.type}/${element.id}`, name, ...match };
 }
 
 // ---- Purchases ---------------------------------------------------------

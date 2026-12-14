@@ -35,17 +35,19 @@ test("slimElement keeps only the tags the game reads", () => {
   });
 });
 
-test("parseMerchants drops unnamed and duplicate places and keeps English names", () => {
+test("parseMerchants drops unnamed and duplicate places and shows names in English", () => {
   const elements = [
     { type: "node", id: 1, tags: { name: "Kaldi's", amenity: "cafe" } },
     { type: "node", id: 2, tags: { name: "kaldi's ", amenity: "cafe" } }, // same chain
     { type: "node", id: 3, tags: { amenity: "cafe" } }, // no name
     { type: "node", id: 4, tags: { name: "Bench", amenity: "bench" } }, // not a shop
     { type: "node", id: 5, tags: { name: "新宿駅", "name:en": "Shinjuku Station", railway: "station" } },
+    { type: "node", id: 6, tags: { name: "명동교자", "name:ko-Latn": "Myeongdong Kyoja", amenity: "restaurant" } },
+    { type: "node", id: 7, tags: { name: "やよい軒", amenity: "restaurant" } }, // no English name
+    { type: "node", id: 8, tags: { name: "Café de Flore", amenity: "cafe" } },
   ];
   const merchants = parseMerchants(elements, config);
-  assert.deepEqual(merchants.map((m) => m.name), ["Kaldi's", "新宿駅"]);
-  assert.equal(merchants[1].nameEn, "Shinjuku Station");
+  assert.deepEqual(merchants.map((m) => m.name), ["Kaldi's", "Shinjuku Station", "Myeongdong Kyoja", "Café de Flore"]);
   assert.equal(countByCategory(merchants, config).transit, 1);
 });
 

@@ -5,7 +5,7 @@
 // Map data © OpenStreetMap contributors, available under the ODbL.
 
 import { fetchJSON } from "./fetchJSON.js";
-import { toMerchant } from "../game/deal.js";
+import { ENGLISH_NAME_TAGS, toMerchant } from "../game/deal.js";
 
 export const OVERPASS_ENDPOINTS = [
   "https://overpass-api.de/api/interpreter",
@@ -54,7 +54,7 @@ export async function fetchElements(city, config, { timeoutMs = 8000, signal, he
 // Keep only what the game uses from an element: its id, name and the tag
 // that decides its category. This is what the snapshot files store.
 export function slimElement(element, config) {
-  const keys = new Set(["name", "name:en", ...config.osm.map((r) => r.key)]);
+  const keys = new Set(["name", ...ENGLISH_NAME_TAGS, ...config.osm.map((r) => r.key)]);
   const tags = Object.fromEntries(Object.entries(element.tags ?? {}).filter(([k]) => keys.has(k)));
   return { type: element.type, id: element.id, tags };
 }

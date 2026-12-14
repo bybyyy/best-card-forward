@@ -15,7 +15,7 @@ export function PurchaseAmount({ purchase }) {
 }
 
 export function merchantName(purchase) {
-  return purchase.nameEn ? `${purchase.merchant} (${purchase.nameEn})` : purchase.merchant;
+  return purchase.merchant;
 }
 
 // What the terminal prints for one payment.
