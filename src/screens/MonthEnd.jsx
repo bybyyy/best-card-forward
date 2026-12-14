@@ -7,7 +7,7 @@ import Postcard from "../components/Postcard.jsx";
 import { merchantName, PurchaseAmount } from "../components/purchaseText.jsx";
 import { monthMisses } from "../game/hindsight.js";
 import { formatUSD } from "../game/money.js";
-import { creditEnds, MONTHS } from "../game/rules.js";
+import { creditEnds } from "../game/rules.js";
 import { useEffect, useMemo } from "react";
 import { motionAllowed, useSettings } from "../settings.jsx";
 import { play } from "../sound.js";
@@ -36,7 +36,8 @@ export default function MonthEnd({ state, dispatch }) {
   const missFor = Object.fromEntries(misses.map((m) => [m.purchase.id, m]));
   const worst = misses[0];
   const next = itinerary[month + 1];
-  const last = month === MONTHS - 1;
+  const months = itinerary.length;
+  const last = month === months - 1;
   const { sound } = useSettings();
 
   // One rip per stub, in step with the tear animation (0.4s + 0.18s each).
@@ -51,9 +52,7 @@ export default function MonthEnd({ state, dispatch }) {
 
   return (
     <main className="screen month-end">
-      <p className="eyebrow">
-        Month {month + 1} of {MONTHS}
-      </p>
+      <p className="eyebrow">{months === 1 ? "Your month" : `Month ${month + 1} of ${months}`}</p>
       <h1 tabIndex={-1}>End of {MONTH_NAMES[month]}</h1>
 
       <section className="month-receipt paper mono" aria-label={`${MONTH_NAMES[month]} payments`}>

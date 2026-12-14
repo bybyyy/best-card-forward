@@ -11,7 +11,9 @@ export function dataUrl(path) {
 export async function loadGameData() {
   const [cards, cities, config, ratesFallback] = await Promise.all(
     ["cards.json", "cities.json", "categories.json", "rates-fallback.json"].map((file) =>
-      fetchJSON(dataUrl(file), { timeoutMs: 15000 })
+      // no-cache: check with the server each visit, so a new deploy's cards
+      // and categories show up instead of yesterday's copy from the cache.
+      fetchJSON(dataUrl(file), { timeoutMs: 15000, cache: "no-cache" })
     )
   );
   return { cards, cities, config, ratesFallback };

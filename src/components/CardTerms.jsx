@@ -1,4 +1,4 @@
-// A card's terms as text. Week 3 turns this into the back of the CSS card.
+// A card's full terms as text, shown in the terms pop-up (TermsDialog).
 import { creditLines, earningLines, feeLines, pointValueText, realWelcomeLine, welcomeLine } from "../game/describe.js";
 
 export default function CardTerms({ card, config }) {

@@ -94,6 +94,63 @@ button.slot-card {
 }
 
 /* The deck */
+/* Filter chips and the sort menu, set on the counter above the deck. */
+.deck-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-5);
+  margin: var(--space-5) 0 var(--space-5);
+}
+.kind-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  max-width: 48rem;
+}
+button.chip {
+  padding: 0.35em 0.75em;
+  border: 1.5px solid var(--on-counter-soft);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--on-counter);
+  box-shadow: none;
+  font-size: var(--step--1);
+  font-weight: 600;
+}
+button.chip:hover {
+  background: color-mix(in oklch, var(--counter) 85%, var(--on-counter));
+}
+button.chip[aria-pressed="true"] {
+  border-color: var(--primary-edge);
+  background: var(--primary);
+  color: var(--on-primary);
+}
+button.chip:active:not(:disabled) {
+  translate: 0 1px;
+  box-shadow: none;
+}
+.chip-count {
+  margin-left: 0.2em;
+  font: 500 var(--step--2) var(--font-mono);
+  opacity: 0.75;
+}
+.deck-sort {
+  display: flex;
+  align-items: end;
+  gap: var(--space-3);
+}
+.deck-sort label {
+  display: grid;
+  gap: var(--space-1);
+}
+.deck-count {
+  margin: 0 0 0.5em;
+  color: var(--on-counter-soft);
+  white-space: nowrap;
+}
+
 .deck {
   list-style: none;
   padding: 0;
@@ -107,7 +164,7 @@ button.slot-card {
   align-content: start;
   gap: var(--space-3);
 }
-button.flip-target {
+button.card-target {
   display: block;
   padding: 0;
   border: 0;
@@ -116,15 +173,24 @@ button.flip-target {
   border-radius: 8px;
   cursor: pointer;
 }
-button.flip-target:hover {
+button.card-target:hover {
   background: none;
 }
-.deck-item[data-picked] .flip-target .cc {
-  outline: 3px solid var(--ink);
+/* Focus on a deck card shows on the card, not as a blue box. */
+button.card-target:focus-visible {
+  outline: none;
+}
+.deck-item:not([data-picked]) button.card-target:focus-visible .cc {
+  outline: 2px dashed var(--on-counter-soft);
   outline-offset: 5px;
   border-radius: 6px;
 }
-.deck-item[data-blocked] .flip-target {
+.deck-item[data-picked] .card-target .cc {
+  outline: 3px solid var(--on-counter);
+  outline-offset: 5px;
+  border-radius: 6px;
+}
+.deck-item[data-blocked] .card-target {
   opacity: 0.55;
 }
 .deck-text h2 {
@@ -139,34 +205,12 @@ button.flip-target:hover {
   margin: var(--space-2) 0;
   color: var(--on-counter-soft);
 }
-.deck details {
+button.terms-open {
+  display: block;
   margin-bottom: var(--space-3);
-}
-.deck summary {
-  cursor: pointer;
+  font-size: var(--step--1);
   font-weight: 600;
-  font-size: var(--step--1);
-}
-.deck .terms {
-  padding: var(--space-2) var(--space-3);
-  margin-top: var(--space-2);
-  background: var(--paper);
-  color: var(--ink);
-  font-size: var(--step--1);
-}
-.terms ul {
-  margin: 0.3rem 0;
-  padding-left: 1.1rem;
-}
-.terms li.sub {
-  list-style: none;
-  margin-left: 0.4rem;
-}
-.terms p {
-  margin: 0.3rem 0;
-}
-.terms .muted {
-  color: var(--ink-soft);
+  color: var(--on-counter);
 }
 .deck-actions .soft {
   color: var(--on-counter-soft);

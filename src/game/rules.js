@@ -3,6 +3,7 @@
 //
 // A card (one entry of public/data/cards.json), money in USD cents:
 //   id, name, issuer, finish, blurb, currency      display only
+//   artColor       the main color of the card art (#rrggbb), for its back
 //   annualFee      cents, charged when the game starts
 //   pointValue     cents per point (cash back = 1)
 //   baseRate       points per dollar on anything without a bonus
@@ -280,6 +281,7 @@ export function validateCard(card, categories = null) {
   if (!isPositive(card?.pointValue)) bad("pointValue must be a positive number of cents");
   if (!(typeof card?.baseRate === "number" && card.baseRate >= 0)) bad("baseRate must be a number");
   if (typeof card?.foreignFee !== "boolean") bad("foreignFee must be true or false");
+  if (card?.artColor != null && !/^#[0-9a-f]{6}$/i.test(card.artColor)) bad("artColor must be a #rrggbb color");
   if (card?.foreignFeeRate != null && !(card.foreignFeeRate > 0 && card.foreignFeeRate < 0.1)) {
     bad("foreignFeeRate must be a fraction like 0.027");
   }

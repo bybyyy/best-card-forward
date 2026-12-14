@@ -11,6 +11,32 @@
   line-height: 0.92;
   letter-spacing: -0.02em;
 }
+/* Three short steps under the intro. */
+.how-it-works {
+  display: grid;
+  gap: var(--space-2);
+  max-width: 36rem;
+  margin: var(--space-4) 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+.how-it-works li {
+  display: grid;
+  grid-template-columns: 1.9rem 1fr;
+  align-items: baseline;
+  counter-increment: step;
+  color: var(--on-counter-soft);
+}
+.how-it-works li::before {
+  content: counter(step);
+  font: 700 var(--step--1) var(--font-mono);
+  color: var(--on-counter);
+}
+.how-it-works strong {
+  color: var(--on-counter);
+}
+
 .title-note {
   display: inline-block;
   padding: var(--space-2) var(--space-3);
@@ -55,6 +81,19 @@
   gap: var(--space-1);
 }
 .title-home .eyebrow {
+  color: var(--ink-soft);
+}
+/* Quick month or full year. */
+.title-length {
+  display: grid;
+  gap: var(--space-2);
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  border: 0;
+}
+.title-length legend {
+  margin-bottom: var(--space-2);
+  padding: 0;
   color: var(--ink-soft);
 }
 button.big {

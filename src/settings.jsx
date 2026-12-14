@@ -4,11 +4,20 @@
 // theme:    "system" | "light" | "dark"   (stored as bcf:theme for index.html)
 // motion:   "system" | "reduce"           (reduce sets <html data-motion="reduce">)
 // currency: "both" | "local" | "usd"      (how foreign prices are shown)
-// sound:    false by default
+// sound:    on by default
 import { createContext, useContext, useEffect, useState } from "react";
 import { local } from "./api/storage.js";
 
-const DEFAULTS = { motion: "system", currency: "both", sound: false };
+const DEFAULTS = { motion: "system", currency: "both", sound: true };
+// Settings saved before v2 stored sound: false without the player choosing
+// it (it was the old default), so that value is dropped once.
+const SETTINGS_VERSION = 2;
+
+function readSaved() {
+  const saved = local.get("bcf:settings") ?? {};
+  if (saved.v !== SETTINGS_VERSION) delete saved.sound;
+  return saved;
+}
 const SettingsContext = createContext({ ...DEFAULTS, theme: "system", update: () => {} });
 
 function readTheme() {
@@ -32,12 +41,12 @@ function applyTheme(theme) {
 }
 
 export function SettingsProvider({ children }) {
-  const [settings, setSettings] = useState(() => ({ ...DEFAULTS, ...(local.get("bcf:settings") ?? {}), theme: readTheme() }));
+  const [settings, setSettings] = useState(() => ({ ...DEFAULTS, ...readSaved(), theme: readTheme() }));
 
   useEffect(() => {
     const { theme, ...rest } = settings;
     applyTheme(theme);
-    local.set("bcf:settings", rest);
+    local.set("bcf:settings", { ...rest, v: SETTINGS_VERSION });
     if (settings.motion === "reduce") document.documentElement.dataset.motion = "reduce";
     else delete document.documentElement.dataset.motion;
   }, [settings]);

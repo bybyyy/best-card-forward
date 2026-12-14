@@ -4,8 +4,9 @@
 // bonus quest meter.
 import { useState } from "react";
 import { useDraggable } from "@dnd-kit/core";
+import { purchaseRate } from "../game/describe.js";
 import { formatUSD } from "../game/money.js";
-import { welcomeProgress } from "../game/rules.js";
+import { quote, welcomeProgress } from "../game/rules.js";
 import CreditCard from "./CreditCard.jsx";
 import "./Hand.css";
 
@@ -18,7 +19,7 @@ function CreditStubs({ card, ledger }) {
         <li key={credit.label} className="stub" data-used={left === 0 || undefined}>
           <span className="stub-amount mono">{formatUSD(left)}</span>
           <span className="stub-label">
-            {credit.label.replace(/^\$[\d,]+ (monthly |quarterly |semiannual |annual )?/, "").replace(/ credit$/, "")}
+            {credit.label.replace(/^\$[\d,.]+ (monthly |quarterly |semiannual |annual )?/, "").replace(/ credit$/, "")}
             <span className="stub-period mono"> · {credit.period}</span>
           </span>
           {left === 0 && <span className="visually-hidden"> (used)</span>}
@@ -57,7 +58,26 @@ export function QuestMeter({ card, ledger, month }) {
   );
 }
 
-function HandCard({ card, ledger, month, config, number, count, selected, onSelect }) {
+// What this card earns on the purchase at the register: "3x on dining ·
+// 4.5% back", so the multiplier and what it's worth are both in view.
+function RateLine({ card, ledger, purchase, config }) {
+  if (!purchase) return null;
+  const r = purchaseRate(card, quote(card, ledger, purchase), purchase, config);
+  return (
+    <span className="hand-rate">
+      <span className="hand-rate-main">{r.rate}</span>
+      {r.back && <span className="hand-rate-back mono"> = {r.back}</span>}
+      {r.extras.map((x) => (
+        <span key={x} className="hand-rate-extra">
+          {" "}
+          · {x}
+        </span>
+      ))}
+    </span>
+  );
+}
+
+function HandCard({ card, ledger, month, config, purchase, number, count, selected, onSelect }) {
   const { attributes, listeners, setNodeRef, isDragging } = useDraggable({ id: card.id });
   const [flipped, setFlipped] = useState(false);
   return (
@@ -66,6 +86,7 @@ function HandCard({ card, ledger, month, config, number, count, selected, onSele
         ref={setNodeRef}
         type="button"
         className="hand-pick"
+        data-card-id={card.id}
         aria-pressed={selected}
         aria-describedby={attributes["aria-describedby"]}
         onClick={onSelect}
@@ -82,6 +103,16 @@ function HandCard({ card, ledger, month, config, number, count, selected, onSele
         <span className="hand-name">
           <kbd>{number}</kbd> {card.name}
         </span>
+        <RateLine card={card} ledger={ledger} purchase={purchase} config={config} />
+      </button>
+      <button
+        type="button"
+        className="link hand-flip"
+        aria-pressed={flipped}
+        aria-label={`${flipped ? "Show the front of" : "Flip"} ${card.name}`}
+        onClick={() => setFlipped((f) => !f)}
+      >
+        {flipped ? "Flip back" : "Flip for rates"}
       </button>
       <CreditStubs card={card} ledger={ledger} />
       <QuestMeter card={card} ledger={ledger} month={month} />
@@ -89,7 +120,7 @@ function HandCard({ card, ledger, month, config, number, count, selected, onSele
   );
 }
 
-export default function Hand({ wallet, ledgers, month, config, selectedId, onSelect }) {
+export default function Hand({ wallet, ledgers, month, config, purchase, selectedId, onSelect }) {
   return (
     <section className="hand-area" aria-label="Your hand">
       <ol className="hand">
@@ -100,6 +131,7 @@ export default function Hand({ wallet, ledgers, month, config, selectedId, onSel
             ledger={ledgers[card.id]}
             month={month}
             config={config}
+            purchase={purchase}
             number={i + 1}
             count={wallet.length}
             selected={selectedId === card.id}
@@ -108,8 +140,12 @@ export default function Hand({ wallet, ledgers, month, config, selectedId, onSel
         ))}
       </ol>
       <p className="hand-help small">
-        Drag a card onto the terminal, or tap one and press Pay. Keys: 1–{wallet.length} pick, Enter pays, F flips
-        the focused card.
+        <strong>Reading the rates:</strong> 3x means 3 points for every dollar. A point is worth a different amount
+        on each card, so compare the <strong>% back</strong>: that's what the purchase actually returns.
+      </p>
+      <p className="hand-help small">
+        Drag a card onto the terminal, or tap one and press Pay; click anywhere else to put it back. Keys:
+        1–{wallet.length} pick, Enter pays, Esc puts it back, F flips the focused card.
       </p>
     </section>
   );

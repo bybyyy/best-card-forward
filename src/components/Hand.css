@@ -58,8 +58,19 @@ button.hand-pick:active:not(:disabled) {
 .hand-card[data-selected] button.hand-pick {
   translate: 0 -1.1rem;
 }
+/* Keyboard focus shows on the card itself, in the counter's own ink, not
+   as the browser's blue box around the whole button. The picked card's
+   solid outline (below) takes over once it's selected. */
+button.hand-pick:focus-visible {
+  outline: none;
+}
+.hand-card:not([data-selected]) > button.hand-pick:focus-visible .cc {
+  outline: 2px dashed var(--on-counter-soft);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
 .hand-card[data-selected] .cc {
-  outline: 3px solid var(--ink);
+  outline: 3px solid var(--on-counter);
   outline-offset: 4px;
   border-radius: 6px;
 }
@@ -70,6 +81,33 @@ button.hand-pick:active:not(:disabled) {
 .hand-name {
   font-size: var(--step--1);
   font-weight: 650;
+}
+/* Flip the card to its back: its rates and fee at a glance. */
+button.hand-flip {
+  justify-self: start;
+  font-size: var(--step--2);
+  font-weight: 600;
+  color: var(--on-counter-soft);
+}
+
+/* The card's rate on the purchase at the register. */
+.hand-rate {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: var(--step--1);
+  line-height: 1.35;
+  color: var(--on-counter-soft);
+}
+.hand-rate-main {
+  font-weight: 650;
+  color: var(--on-counter);
+}
+.hand-rate-back {
+  color: var(--keep-on-counter);
+  font-weight: 600;
+}
+.hand-rate-extra {
+  color: var(--on-counter-soft);
 }
 kbd {
   display: inline-grid;
@@ -165,7 +203,7 @@ kbd {
 }
 
 .hand-help {
-  margin-top: var(--space-4);
+  margin-top: var(--space-3);
   color: var(--on-counter-soft);
   text-align: center;
 }

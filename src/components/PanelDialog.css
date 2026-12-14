@@ -1,0 +1,53 @@
+/* Pop-ups (card terms, quitting): a panel that follows the theme (light by
+   day, dark at night), centered over a dimmed counter. */
+dialog.panel-dialog {
+  width: min(32rem, 100vw - 2rem);
+  max-height: min(40rem, 100dvh - 2rem);
+  padding: 0;
+  border: 1px solid var(--panel-rule);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--on-counter);
+  box-shadow: 0 24px 60px -24px var(--shadow);
+}
+dialog.panel-dialog:modal {
+  overscroll-behavior: contain;
+}
+dialog.panel-dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: oklch(0.15 0.02 60 / 0.5);
+}
+.panel-dialog-inner {
+  padding: var(--space-5);
+}
+.panel-dialog .eyebrow {
+  margin: 0;
+  color: var(--on-counter-soft);
+}
+.panel-dialog h1 {
+  margin: 0.15em 0 0.1em;
+  font-size: var(--step-2);
+  line-height: 1.1;
+}
+.panel-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="reduce"]) {
+    dialog.panel-dialog[open] {
+      animation: panel-in 180ms var(--ease-out);
+    }
+  }
+}
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    translate: 0 0.75rem;
+  }
+}

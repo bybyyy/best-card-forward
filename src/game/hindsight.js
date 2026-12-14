@@ -18,10 +18,11 @@ export function bestQuote(quotes) {
 
 // Play `purchases` (sorted by month) through the rules, letting
 // `choose(purchase, quotes, index)` pick a card id for each one. Months are
-// closed out as they pass, so credits expire exactly as they do in play.
+// closed out as they pass, so credits expire exactly as they do in play;
+// `months` is how many the game has (12, or 1 for the quick game).
 // Returns the final ledgers and, for every purchase, what each card would
 // have done at that moment.
-export function simulateYear(cards, purchases, choose) {
+export function simulateYear(cards, purchases, choose, months = MONTHS) {
   const byId = Object.fromEntries(cards.map((c) => [c.id, c]));
   let ledgers = Object.fromEntries(cards.map((c) => [c.id, createLedger(c)]));
   const steps = [];
@@ -47,7 +48,7 @@ export function simulateYear(cards, purchases, choose) {
     ledgers = { ...ledgers, [cardId]: ledger };
     steps.push({ purchase, cardId, quotes });
   });
-  closeMonthsBefore(MONTHS);
+  closeMonthsBefore(months);
 
   return { ledgers, steps };
 }
@@ -94,9 +95,9 @@ export function verdictFor(value, baseline) {
 }
 
 // history: [{ purchase, cardId }] in the order they were paid.
-export function buildStatement(cards, history, { missCount = 5 } = {}) {
+export function buildStatement(cards, history, { missCount = 5, months = MONTHS } = {}) {
   const purchases = history.map((h) => h.purchase);
-  const { ledgers, steps } = simulateYear(cards, purchases, (_, __, i) => history[i].cardId);
+  const { ledgers, steps } = simulateYear(cards, purchases, (_, __, i) => history[i].cardId, months);
 
   const perCard = cards.map((card) => {
     const ledger = ledgers[card.id];

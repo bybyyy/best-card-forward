@@ -5,6 +5,7 @@
     "name": "Citi Double Cash",
     "issuer": "Citi",
     "finish": "plastic-gloss",
+    "artColor": "#154d41",
     "color": "#1f5f6b",
     "annualFee": 0,
     "currency": "cash back",
@@ -26,10 +27,11 @@
   },
   {
     "id": "discover-it-student-chrome",
-    "type": "student",
+    "type": "everyday",
     "name": "Discover it Student Chrome",
     "issuer": "Discover",
     "finish": "plastic-gloss",
+    "artColor": "#bab7c8",
     "color": "#a34c1f",
     "annualFee": 0,
     "currency": "cash back",
@@ -49,6 +51,7 @@
     "name": "American Express Gold",
     "issuer": "American Express",
     "finish": "metal-gold",
+    "artColor": "#c6b46d",
     "annualFee": 32500,
     "currency": "Membership Rewards points",
     "pointValue": 1.5,
@@ -106,6 +109,7 @@
     "name": "Capital One Savor",
     "issuer": "Capital One",
     "finish": "plastic-matte",
+    "artColor": "#a54b33",
     "color": "#7a2335",
     "annualFee": 0,
     "currency": "cash back",
@@ -135,6 +139,7 @@
     "name": "American Express Platinum",
     "issuer": "American Express",
     "finish": "metal-silver",
+    "artColor": "#c6c8c9",
     "annualFee": 89500,
     "currency": "Membership Rewards points",
     "pointValue": 1.5,
@@ -201,6 +206,7 @@
     "name": "Chase Sapphire Reserve",
     "issuer": "Chase",
     "finish": "metal-blue",
+    "artColor": "#16161e",
     "annualFee": 79500,
     "currency": "Ultimate Rewards points",
     "pointValue": 1.5,
@@ -270,6 +276,7 @@
     "name": "Capital One Venture X",
     "issuer": "Capital One",
     "finish": "metal-black",
+    "artColor": "#092b46",
     "annualFee": 39500,
     "currency": "Capital One miles",
     "pointValue": 1.5,
@@ -304,11 +311,63 @@
     "blurb": "2x on everything, a $300 travel credit and 10,000 miles a year. Its 10x and 5x rates need Capital One Travel, so they aren't counted."
   },
   {
+    "id": "citi-strata-elite",
+    "type": "premium-travel",
+    "name": "Citi Strata Elite",
+    "issuer": "Citi",
+    "finish": "metal-black",
+    "artColor": "#171818",
+    "annualFee": 59500,
+    "currency": "ThankYou points",
+    "pointValue": 1.5,
+    "baseRate": 1.5,
+    "multipliers": {
+      "dining": 3
+    },
+    "credits": [
+      {
+        "label": "$300 annual hotel credit",
+        "amount": 30000,
+        "period": "annual",
+        "category": "hotels"
+      },
+      {
+        "label": "$200 annual splurge credit",
+        "amount": 20000,
+        "period": "annual",
+        "category": [
+          "flights",
+          "electronics",
+          "entertainment",
+          "shopping"
+        ]
+      },
+      {
+        "label": "$100 semiannual chauffeur credit",
+        "amount": 10000,
+        "period": "semiannual",
+        "category": "transit"
+      }
+    ],
+    "welcome": {
+      "spend": 120000,
+      "months": 3,
+      "points": 15000,
+      "real": {
+        "spend": 600000,
+        "points": 75000
+      }
+    },
+    "foreignFee": false,
+    "blurb": "1.5x on everything and 3x at restaurants, with hotel, splurge and chauffeur credits. Its 6x Citi Nights and 12x Citi Travel rates aren't counted."
+  },
+  {
     "id": "chase-sapphire-preferred",
     "type": "travel",
     "name": "Chase Sapphire Preferred",
     "issuer": "Chase",
     "finish": "plastic-gloss",
+    "artColor": "#111a38",
     "color": "#1d3557",
     "annualFee": 9500,
     "currency": "Ultimate Rewards points",
@@ -348,11 +407,51 @@
     "blurb": "The classic first travel card: 3x on dining and gas, 2x on travel, for $95."
   },
   {
+    "id": "citi-strata-premier",
+    "type": "travel",
+    "name": "Citi Strata Premier",
+    "issuer": "Citi",
+    "finish": "plastic-gloss",
+    "artColor": "#65656a",
+    "color": "#22304a",
+    "annualFee": 9500,
+    "currency": "ThankYou points",
+    "pointValue": 1.5,
+    "baseRate": 1,
+    "multipliers": {
+      "dining": 3,
+      "groceries": 3,
+      "gas": 3,
+      "flights": 3,
+      "hotels": 3
+    },
+    "credits": [
+      {
+        "label": "$100 annual hotel credit",
+        "amount": 10000,
+        "period": "annual",
+        "category": "hotels"
+      }
+    ],
+    "welcome": {
+      "spend": 80000,
+      "months": 3,
+      "points": 12000,
+      "real": {
+        "spend": 400000,
+        "points": 60000
+      }
+    },
+    "foreignFee": false,
+    "blurb": "3x on restaurants, supermarkets, gas, flights and hotels for $95. The widest 3x list in the deck."
+  },
+  {
     "id": "capital-one-quicksilver",
-    "type": "no-foreign-fee",
+    "type": "flat",
     "name": "Capital One Quicksilver",
     "issuer": "Capital One",
     "finish": "acrylic-clear",
+    "artColor": "#6a7885",
     "color": "#7fb2c4",
     "annualFee": 0,
     "currency": "cash back",
@@ -374,10 +473,11 @@
   },
   {
     "id": "chase-freedom-flex",
-    "type": "rotating",
+    "type": "everyday",
     "name": "Chase Freedom Flex",
     "issuer": "Chase",
     "finish": "foil-holo",
+    "artColor": "#144c85",
     "color": "#2b2d42",
     "annualFee": 0,
     "currency": "cash back",
@@ -424,10 +524,11 @@
   },
   {
     "id": "wells-fargo-autograph",
-    "type": "gas-transit",
+    "type": "everyday",
     "name": "Wells Fargo Autograph",
     "issuer": "Wells Fargo",
     "finish": "plastic-matte",
+    "artColor": "#562262",
     "color": "#3d4451",
     "annualFee": 0,
     "currency": "Wells Fargo Rewards points",
@@ -455,10 +556,11 @@
   },
   {
     "id": "delta-skymiles-gold",
-    "type": "airline",
+    "type": "cobrand",
     "name": "Delta SkyMiles Gold",
     "issuer": "American Express for Delta",
     "finish": "plastic-gloss",
+    "artColor": "#b79c63",
     "color": "#7d6414",
     "annualFee": 15000,
     "currency": "SkyMiles",
@@ -497,10 +599,11 @@
   },
   {
     "id": "hilton-honors-surpass",
-    "type": "hotel",
+    "type": "cobrand",
     "name": "Hilton Honors Surpass",
     "issuer": "American Express for Hilton",
     "finish": "plastic-gloss",
+    "artColor": "#22436b",
     "color": "#2f5d3a",
     "annualFee": 15000,
     "currency": "Hilton Honors points",
@@ -534,10 +637,11 @@
   },
   {
     "id": "amex-blue-cash-preferred",
-    "type": "groceries",
+    "type": "everyday",
     "name": "Amex Blue Cash Preferred",
     "issuer": "American Express",
     "finish": "plastic-gloss",
+    "artColor": "#19233a",
     "color": "#2f6fa3",
     "annualFee": 9500,
     "currency": "cash back",
@@ -574,10 +678,11 @@
   },
   {
     "id": "chase-freedom-unlimited",
-    "type": "everyday",
+    "type": "flat",
     "name": "Chase Freedom Unlimited",
     "issuer": "Chase",
     "finish": "plastic-matte",
+    "artColor": "#151835",
     "color": "#23395d",
     "annualFee": 0,
     "currency": "cash back",

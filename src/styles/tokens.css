@@ -15,17 +15,29 @@
   }
 
   /* Surfaces. light-dark(day, night shift): at night the counter goes dark
-     but paper stays paper, so --ink on paper never changes. */
+     and paper dims to a warm gray, like a receipt under low light, so it
+     doesn't glare against the counter. Ink on paper stays dark; the softer
+     inks and signal colors darken a little at night to keep their contrast. */
   --counter: light-dark(oklch(0.9 0.017 82), oklch(0.25 0.012 70));
   --counter-deep: light-dark(oklch(0.84 0.02 78), oklch(0.2 0.012 70));
   --counter-speck: light-dark(oklch(0.62 0.025 70 / 0.18), oklch(0.6 0.02 70 / 0.1));
-  --paper: light-dark(oklch(0.985 0.005 95), oklch(0.93 0.008 90));
-  --paper-shade: light-dark(oklch(0.94 0.009 88), oklch(0.86 0.01 88));
-  --paper-edge: light-dark(oklch(0.86 0.012 85), oklch(0.7 0.012 85));
+  --paper: light-dark(oklch(0.985 0.005 95), oklch(0.8 0.018 82));
+  --paper-shade: light-dark(oklch(0.94 0.009 88), oklch(0.74 0.018 80));
+  --paper-edge: light-dark(oklch(0.86 0.012 85), oklch(0.58 0.015 80));
   --ink: oklch(0.23 0.012 60);
-  --ink-soft: oklch(0.44 0.015 65);
-  --ink-faint: oklch(0.6 0.014 70);
-  --rule: oklch(0.8 0.016 76);
+  --ink-soft: light-dark(oklch(0.44 0.015 65), oklch(0.35 0.015 65));
+  --ink-faint: light-dark(oklch(0.6 0.014 70), oklch(0.48 0.014 70));
+  --rule: light-dark(oklch(0.8 0.016 76), oklch(0.62 0.016 76));
+  /* A raised panel (the terms pop-up) that follows the theme, unlike paper:
+     light by day, dark at night. Text on it uses the --on-counter colors. */
+  --panel: light-dark(oklch(0.985 0.005 95), oklch(0.3 0.012 70));
+  --panel-rule: light-dark(oklch(0.86 0.012 85), oklch(0.42 0.012 70));
+  /* The main button: an inked key by day; at night a brass key, so it
+     doesn't sink into the dark counter. */
+  --primary: light-dark(oklch(0.23 0.012 60), oklch(0.82 0.11 82));
+  --primary-hover: light-dark(oklch(0.31 0.012 60), oklch(0.87 0.1 84));
+  --primary-edge: light-dark(oklch(0.11 0.012 60), oklch(0.6 0.1 75));
+  --on-primary: light-dark(oklch(0.985 0.005 95), oklch(0.23 0.012 60));
   /* Text set directly on the counter (paper surfaces use --ink) */
   --on-counter: light-dark(oklch(0.23 0.012 60), oklch(0.93 0.01 85));
   --on-counter-soft: light-dark(oklch(0.42 0.015 65), oklch(0.76 0.015 80));
@@ -39,9 +51,9 @@
   --screen-glow: oklch(0.9 0.11 128);
 
   /* Stamps and signals */
-  --keep: oklch(0.47 0.12 150);
-  --downgrade: oklch(0.56 0.12 70);
-  --cancel: oklch(0.5 0.18 28);
+  --keep: light-dark(oklch(0.47 0.12 150), oklch(0.4 0.11 150));
+  --downgrade: light-dark(oklch(0.56 0.12 70), oklch(0.45 0.11 65));
+  --cancel: light-dark(oklch(0.5 0.18 28), oklch(0.41 0.16 28));
   /* The same signals set straight on the counter (brighter at night) */
   --keep-on-counter: light-dark(oklch(0.47 0.12 150), oklch(0.78 0.14 150));
   --cancel-on-counter: light-dark(oklch(0.5 0.18 28), oklch(0.75 0.14 28));

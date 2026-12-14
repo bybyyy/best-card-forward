@@ -37,8 +37,9 @@
   "_osmNotes": "Rules are checked in order; the first match wins. weight (default 1) makes a kind of place come up more often when a purchase picks a merchant: a weekly shop happens at the supermarket even if corner stores outnumber it.",
 
   "mixes": {
-    "home": { "groceries": 6, "dining": 5, "gas": 3, "drugstore": 1.5, "shopping": 1.5, "entertainment": 1, "electronics": 0.5, "transit": 0.5 },
-    "trip": { "dining": 6, "transit": 3, "entertainment": 2.5, "shopping": 1.5, "groceries": 1, "drugstore": 0.5, "gas": 0.5 }
+    "home": { "groceries": 5, "dining": 5, "gas": 3, "transit": 2.5, "shopping": 2, "entertainment": 2, "drugstore": 1.5, "electronics": 0.7 },
+    "trip": { "dining": 6, "transit": 4, "entertainment": 3, "shopping": 2, "groceries": 1.2, "drugstore": 0.6, "gas": 0.6 },
+    "quick": { "groceries": 5, "dining": 5, "gas": 3, "transit": 2.5, "shopping": 2, "entertainment": 2, "drugstore": 1.5, "electronics": 0.7, "hotels": 0.6 }
   },
 
   "fallbackNames": {

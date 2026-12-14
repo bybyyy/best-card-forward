@@ -1,6 +1,6 @@
 // Little synthesized sounds with the Web Audio API: no audio files.
-// Off by default; the AudioContext is only created after the player turns
-// sound on, which is itself a click (browsers require a user gesture).
+// On by default. The AudioContext is created on the first sound, which
+// follows a click or key press (browsers require a user gesture).
 
 let ctx = null;
 

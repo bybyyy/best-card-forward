@@ -35,6 +35,18 @@ export default function Table({ state, dispatch, data }) {
   // A fresh choice for every purchase.
   useEffect(() => setSelectedId(null), [purchase?.id]);
 
+  // A click anywhere but the hand, the terminal (its Pay key needs the
+  // choice) or a pop-up puts the picked card back.
+  useEffect(() => {
+    if (!selectedId) return;
+    function onPointerDown(e) {
+      if (e.target.closest?.(".hand-card, .terminal-area, dialog, .top-bar")) return;
+      setSelectedId(null);
+    }
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => document.removeEventListener("pointerdown", onPointerDown);
+  }, [selectedId]);
+
   function pay(cardId = selectedId) {
     if (!cardId || !purchase) return;
     setJustPaid(true);
@@ -56,9 +68,20 @@ export default function Table({ state, dispatch, data }) {
       if (n >= 1 && n <= wallet.length) {
         setSelectedId(wallet[n - 1].id);
         e.preventDefault();
-      } else if (e.key === "Enter" && selectedId && e.target.tagName !== "BUTTON") {
-        pay();
-        e.preventDefault();
+      } else if (e.key === "Escape" && selectedId) {
+        setSelectedId(null); // Esc puts the picked card back too
+      } else if (e.key === "Enter") {
+        // Enter on a card in the hand (focused by clicking or tabbing to it)
+        // pays with that card; on other buttons it does what they do.
+        const handCard = e.target.closest?.("[data-card-id]")?.dataset.cardId;
+        if (handCard) {
+          setSelectedId(handCard);
+          pay(handCard);
+          e.preventDefault(); // instead of the button's own click
+        } else if (selectedId && e.target.tagName !== "BUTTON") {
+          pay();
+          e.preventDefault();
+        }
       }
     }
     window.addEventListener("keydown", onKey);
@@ -125,7 +148,7 @@ export default function Table({ state, dispatch, data }) {
             receipt never pushes the cards off screen. */}
         <div className="counter-top">
           <PurchaseTicket purchase={purchase} index={index} count={deal?.purchases.length ?? 6} config={config} />
-          <Hand wallet={wallet} ledgers={ledgers} month={month} config={config} selectedId={selectedId} onSelect={setSelectedId} />
+          <Hand wallet={wallet} ledgers={ledgers} month={month} config={config} purchase={purchase} selectedId={selectedId} onSelect={setSelectedId} />
           <Terminal
             purchase={purchase}
             selectedCard={selectedId && byId(selectedId)}
@@ -137,18 +160,6 @@ export default function Table({ state, dispatch, data }) {
             justPaid={justPaid}
           />
         </div>
-
-        <p className="counter-quit">
-          <button
-            type="button"
-            className="link small"
-            onClick={() => {
-              if (window.confirm("Quit this game? Your year so far will be lost.")) dispatch({ type: "QUIT" });
-            }}
-          >
-            Quit to title
-          </button>
-        </p>
       </main>
 
       <DragOverlay dropAnimation={null}>

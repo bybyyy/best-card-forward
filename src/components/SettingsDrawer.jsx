@@ -35,7 +35,13 @@ export default function SettingsDrawer() {
 
   return (
     <>
-      <button type="button" className="settings-open link" onClick={() => ref.current.showModal()}>
+      <button type="button" className="tool" onClick={() => ref.current.showModal()}>
+        <svg className="tool-icon" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M2 4h7M13 4h1M2 12h1M7 12h7M2 8h3M9 8h5" />
+          <circle cx="11" cy="4" r="1.6" />
+          <circle cx="5" cy="12" r="1.6" />
+          <circle cx="7" cy="8" r="1.6" />
+        </svg>
         Settings
       </button>
       <dialog ref={ref} className="drawer" aria-labelledby="settings-title" closedby="any">
@@ -90,7 +96,7 @@ export default function SettingsDrawer() {
                 }}
               />
               <span>
-                Terminal beeps, tearing paper, stamps <span className="hint">(off by default)</span>
+                Terminal beeps, tearing paper, stamps <span className="hint">(on by default)</span>
               </span>
             </label>
           </fieldset>

@@ -11,6 +11,7 @@ import { getCitySummary } from "./api/wiki.js";
 import { parseSeed } from "./game/deal.js";
 import { gameReducer, initialState, SAVED_SCREENS } from "./state/gameReducer.js";
 import { motionAllowed } from "./settings.jsx";
+import QuitButton from "./components/QuitButton.jsx";
 import SettingsDrawer from "./components/SettingsDrawer.jsx";
 import Title from "./screens/Title.jsx";
 import Draft from "./screens/Draft.jsx";
@@ -19,7 +20,10 @@ import MonthEnd from "./screens/MonthEnd.jsx";
 import Statement from "./screens/Statement.jsx";
 
 const SAVE_KEY = "bcf:game:v2"; // v2: the real-card deck
-const challengeSeed = parseSeed(new URLSearchParams(window.location.search).get("seed"));
+const params = new URLSearchParams(window.location.search);
+const challengeSeed = parseSeed(params.get("seed"));
+// A shared link says how long its game is; without one it's the quick game.
+const challengeLength = challengeSeed ? (params.get("len") === "year" ? "year" : "month") : null;
 
 function restore() {
   const saved = session.get(SAVE_KEY);
@@ -148,11 +152,16 @@ export default function App() {
       screen = <Statement {...props} />;
       break;
     default:
-      screen = <Title {...props} challengeSeed={challengeSeed} />;
+      screen = <Title {...props} challengeSeed={challengeSeed} challengeLength={challengeLength} />;
   }
+  // Tools in the top right: Quit while a game is under way, and Settings.
+  const inGame = state.screen === "table" || state.screen === "monthEnd";
   return (
     <>
-      <SettingsDrawer />
+      <div className="top-bar">
+        {inGame && <QuitButton onQuit={() => dispatch({ type: "QUIT" })} />}
+        <SettingsDrawer />
+      </div>
       {screen}
     </>
   );

@@ -213,12 +213,24 @@ function shopPurchase(rng, { month, city, category, merchants, config, rate }) {
   };
 }
 
+// How much a category's weight drops each time it's dealt in a month, so a
+// month spreads across more kinds of spending instead of repeating one.
+export const REPEAT_DAMPING = 0.35;
+
+// This month's mix: the role's mix with each weight nudged up or down
+// (0.6x to 1.4x), so no two months lean the same way.
+function monthMix(rng, mix) {
+  return Object.fromEntries(Object.entries(mix).map(([category, w]) => [category, w * rng.between(0.6, 1.4)]));
+}
+
 // Deal one month's purchases.
-//   seed, month, role ("home" | "trip"), city, home: as from planYear
+//   seed, month, role ("home" | "trip" | "quick"), city, home: as from planYear
+//   destination: for "quick", the city the month's flight goes to
 //   merchants: that city's merchant list
 //   rate: local currency per 1 USD (1 for USD cities)
-// A trip month opens with the flight, then the hotel stay.
-export function dealMonth({ seed, month, role, city, home, merchants, config, rate = 1, count = 6 }) {
+// A trip month opens with the flight, then the hotel stay. A quick month
+// opens with a flight to `destination`.
+export function dealMonth({ seed, month, role, city, home, destination, merchants, config, rate = 1, count = 6 }) {
   const rng = streamFor(seed, `month-${month}`);
   const ctx = { month, city, merchants, config, rate };
   const purchases = [];
@@ -226,9 +238,13 @@ export function dealMonth({ seed, month, role, city, home, merchants, config, ra
   if (role === "trip") {
     purchases.push(flightPurchase(rng, { month, home, city, config }));
     purchases.push(shopPurchase(rng, { ...ctx, category: "hotels" }));
+  } else if (role === "quick" && destination) {
+    purchases.push(flightPurchase(rng, { month, home, city: destination, config }));
   }
+  const mix = monthMix(rng, config.mixes[role]);
   while (purchases.length < count) {
-    const category = rng.weighted(config.mixes[role]);
+    const category = rng.weighted(mix);
+    mix[category] *= REPEAT_DAMPING;
     purchases.push(shopPurchase(rng, { ...ctx, category }));
   }
 

@@ -125,12 +125,26 @@ button:active:not(:disabled) {
   box-shadow: 0 1px 0 var(--ink);
 }
 button.primary {
-  background: var(--ink);
-  color: var(--paper);
-  box-shadow: 0 3px 0 oklch(from var(--ink) calc(l - 0.12) c h);
+  border-color: var(--primary-edge);
+  background: var(--primary);
+  color: var(--on-primary);
+  box-shadow: 0 3px 0 var(--primary-edge);
 }
 button.primary:hover {
-  background: oklch(from var(--ink) calc(l + 0.08) c h);
+  background: var(--primary-hover);
+}
+button.primary:active:not(:disabled) {
+  box-shadow: 0 1px 0 var(--primary-edge);
+}
+/* A choice that throws something away (quitting a game). */
+button.danger {
+  border-color: var(--cancel-on-counter);
+  background: var(--cancel-on-counter);
+  color: light-dark(oklch(0.985 0.005 95), oklch(0.2 0.012 60));
+  box-shadow: 0 3px 0 light-dark(oklch(0.36 0.14 28), oklch(0.55 0.13 28));
+}
+button.danger:hover {
+  background: light-dark(oklch(0.56 0.18 28), oklch(0.8 0.12 28));
 }
 button:disabled {
   cursor: not-allowed;
@@ -149,6 +163,45 @@ button.link {
 }
 button.link:active {
   translate: none;
+}
+
+/* Quit and Settings: small keys at the top right, set on the counter
+   rather than on paper, so they follow the theme. */
+.top-bar {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-4);
+  z-index: 3;
+  display: flex;
+  gap: var(--space-2);
+}
+button.tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  padding: 0.4em 0.75em;
+  border: 1.5px solid var(--on-counter-soft);
+  background: color-mix(in oklch, var(--counter) 92%, var(--on-counter));
+  color: var(--on-counter);
+  box-shadow: 0 2px 0 var(--on-counter-soft);
+  font: 600 var(--step--2) var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+button.tool:hover {
+  background: color-mix(in oklch, var(--counter) 82%, var(--on-counter));
+}
+button.tool:active:not(:disabled) {
+  box-shadow: 0 0 0 var(--on-counter-soft);
+}
+.tool-icon {
+  width: 1.15em;
+  height: 1.15em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 :focus-visible {

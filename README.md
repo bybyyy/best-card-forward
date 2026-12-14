@@ -2,7 +2,7 @@
 
 **Play it:** https://bybyyy.github.io/best-card-forward/
 
-A credit card game. Draft a wallet, spend a year at real businesses in real cities, and find out whether your cards earned their annual fees.
+A credit card game for finding the cards that suit the way you spend. Draft a wallet of real cards, pay for real purchases at real businesses, and find out which cards earned their annual fees.
 
 Card comparison sites give you a table. The real skills are knowing which card to pull out at the register, and knowing at the end of the year whether a card paid for itself given how you actually spent. This game makes you do both.
 
@@ -10,11 +10,13 @@ Final project for CSE 2004. The original proposal and the build plan are in [`do
 
 ## How to play
 
-1. **Pick where you live.** Choose a home city, or let the game use your location for a year in your own neighborhood.
-2. **Draft a wallet.** Choose 3–5 of 15 real US cards (Chase, American Express, Capital One, Citi, Discover, Wells Fargo) with no more than $1,000 in annual fees between them. Click a card to flip it and read the back. Or start with a ready-made wallet.
-3. **Play twelve months.** Eight are at home and four are trips, at least one of them abroad. Each month deals six purchases at real places near the city center. Pay each one by dragging a card onto the terminal, by tapping a card and pressing **Pay**, or with keys **1–5** and **Enter** (**F** flips the focused card).
+1. **Pick where you live and how long to play.** Choose a home city, or let the game use your location for purchases in your own neighborhood. Then pick a game:
+   - **Quick: one month** (the default). Twelve purchases at home, opening with a flight to another US city. A month can't carry a whole year's fee, so each card's fee and credits count as one month's share of its year (the annual fee ÷ 12), and welcome bonuses are left out.
+   - **A full year.** Twelve months, eight at home and four trips, at least one of them abroad, with six purchases a month, welcome bonuses and credits that run all year.
+2. **Draft a wallet.** Choose 3–5 of 17 real US cards (Chase, American Express, Capital One, Citi, Discover, Wells Fargo) with no more than $1,000 in annual fees between them. Click a card to flip it and see its main rates and fee; **All terms** opens its full terms. Or start with a ready-made wallet.
+3. **Pay for each purchase.** Purchases are at real places near the city center. Under each card in your hand, the game shows its rate on the purchase in front of you and what that rate is worth: "3x on dining = 4.5% back" means 3 points a dollar, at 1.5¢ a point. Pay each one by dragging a card onto the terminal, by tapping a card and pressing **Pay**, or with keys **1–5** and **Enter**. **Flip for rates** (or **F**) turns a card over to show its main rates and fee.
 4. **Watch the details.** Monthly credits expire if you don't use them. Welcome bonuses need a certain amount of spending in your first months. Paying abroad with the wrong card costs a foreign transaction fee (3% on most cards that charge one).
-5. **Read your statement.** It shows what each card earned against what it cost, a **KEEP / DOWNGRADE / CANCEL** verdict for each card, and your five most expensive picks. **Share this year** sends a link that deals someone else the same purchases.
+5. **Read your statement.** It shows what each card earned against what it cost, a **KEEP / DOWNGRADE / CANCEL** verdict for each card, and your five most expensive picks. **Share this month** (or **year**) sends a link that deals someone else the same purchases.
 
 The verdicts compare each card with a plain no-fee card that pays 1.5% on everything, and they leave the welcome bonus out. A welcome bonus pays only once, so it can't justify next year's fee.
 
@@ -35,7 +37,7 @@ The next month's city is fetched while you play the current one, so you rarely w
 
 ## Settings
 
-Under **Settings** (top right): theme (match the system, day, or night shift), motion (match the system or reduce), how prices abroad are shown (local and dollars, local only, dollars only), and sound (off by default). Every animation respects the system's reduced-motion setting as well as this one.
+Under **Settings** (top right, next to **Quit** during a game): theme (match the system, day, or night shift), motion (match the system or reduce), how prices abroad are shown (local and dollars, local only, dollars only), and sound (on by default). Every animation respects the system's reduced-motion setting as well as this one.
 
 ## Running it locally
 
@@ -59,7 +61,7 @@ Every push to `main` builds the site and publishes it to GitHub Pages (`.github/
 
 ## How it's built
 
-React and Vite, with hand-written CSS and no UI framework. Every card finish (brushed metal, holographic foil, plastic, clear acrylic), the chip and the embossed numbers are pure CSS. Drag and drop uses [`@dnd-kit/core`](https://dndkit.com/), and screen changes use the View Transitions API where the browser has it.
+React and Vite, with hand-written CSS and no UI framework. Each card's front is the issuer's own card art (`public/cards/`); the back, with the card's terms, is drawn in CSS. If an image can't load, the front falls back to a CSS card with a brushed-metal, foil or plastic finish, a chip and an embossed number. Drag and drop uses [`@dnd-kit/core`](https://dndkit.com/), and screen changes use the View Transitions API where the browser has it.
 
 ```
 src/
@@ -69,6 +71,7 @@ src/
   screens/     Title, Draft, Table (the counter), MonthEnd, Statement
   components/  CreditCard, Terminal, Hand, PurchaseTicket, Postcard, SettingsDrawer
   styles/      design tokens and global styles
+public/cards/  issuer card art, one WebP per card id
 public/data/   cards, cities, categories, fallback rates and merchants
 scripts/       card checker, balance simulation, Overpass snapshot, preview image
 tests/         node:test suites, including a hand-checked ten-purchase year
@@ -82,16 +85,17 @@ All money is kept in whole US cents. The rules are checked against a worked exam
 - **Exchange rates** from [Frankfurter](https://frankfurter.dev/), which publishes the European Central Bank's reference rates.
 - **City photos and introductions** from [Wikipedia](https://en.wikipedia.org/), under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Each postcard links to its article.
 - **Fonts:** [Instrument Sans](https://github.com/Instrument/instrument-sans) and [Martian Mono](https://github.com/evilmartians/mono), both under the SIL Open Font License, self-hosted through [Fontsource](https://fontsource.org/).
+- **Card art:** the official card images from each issuer's website (American Express, Capital One, Chase, Citi, Discover, Wells Fargo), cropped and converted to WebP. The artwork is the issuers' trademarked property, used here for a non-commercial class project.
 - **Drag and drop:** [dnd kit](https://dndkit.com/) (MIT).
 
-The cards are real US credit cards, with terms checked against the issuers' pages (and The Points Guy where an issuer page couldn't be read) on December 16, 2026. Card names and trademarks belong to their issuers; this project isn't affiliated with or endorsed by any of them, and the card art is drawn in CSS, not copied. Terms change often, so treat the numbers as a snapshot. Nothing here is financial advice.
+The cards are real US credit cards, with terms checked against the issuers' pages (and The Points Guy where an issuer page couldn't be read) on December 16, 2026. Card names and trademarks belong to their issuers; this project isn't affiliated with or endorsed by any of them. Terms change often, so treat the numbers as a snapshot. Nothing here is financial advice.
 
 How the real terms are simplified:
 
-- **No travel portals.** Flights and hotels earn the rate for booking directly with the airline or hotel. Portal-only credits (like Venture X's $300) still count.
-- **Merchant credits by category.** A credit tied to a merchant is counted against the matching game category under a generic name: Uber or Lyft is a rideshare credit (transit), Resy and OpenTable are restaurant credits (dining), StubHub is an event ticket credit (entertainment), DoorDash non-restaurant orders are grocery delivery. Membership credits (CLEAR, Walmart+, Equinox, Uber One, Apple, Peloton) aren't counted.
+- **No travel portals.** Flights and hotels earn the rate for booking directly with the airline or hotel. Portal-only credits (like Venture X's $300 or the Strata cards' hotel credits) still count, without the Strata Premier's $500 minimum stay.
+- **Merchant credits by category.** A credit tied to a merchant is counted against the matching game category under a generic name: Uber or Lyft is a rideshare credit (transit), Resy and OpenTable are restaurant credits (dining), StubHub is an event ticket credit (entertainment), DoorDash non-restaurant orders are grocery delivery, Blacklane is a chauffeur credit (transit), and Strata Elite's splurge credit (American Airlines, Best Buy, Live Nation, 1stDibs) covers flights, electronics, entertainment and shopping, without its two-brand limit. Membership credits (CLEAR, Walmart+, Equinox, Uber One, Apple, Peloton) aren't counted.
 - **Welcome offers ÷5.** A game year deals about $7,000 of spending, so each real offer's spend requirement and bonus are divided by 5. The card back shows the real offer too.
-- **Point values** are fixed: Ultimate Rewards, Membership Rewards and Capital One miles 1.5¢, SkyMiles 1.2¢, Hilton points 0.5¢, everything else 1¢.
-- **Not modeled:** first-year annual fee waivers, Discover's Cashback Match, spend-unlocked perks (Delta's $200 flight credit, Hilton's free night), and "U.S. only" limits on bonus categories.
+- **Point values** are fixed: Ultimate Rewards, Membership Rewards, Capital One miles and the Strata cards' ThankYou points 1.5¢, SkyMiles 1.2¢, Hilton points 0.5¢, everything else 1¢.
+- **Not modeled:** first-year annual fee waivers, Discover's Cashback Match, spend-unlocked perks (Delta's $200 flight credit, Hilton's free night), Strata Elite's 6x Citi Nights rate (the game has no time of day) and lounge passes, and "U.S. only" limits on bonus categories.
 
-Card numbers start with `00` so they can't be mistaken for real ones.
+The CSS fallback card prints a number starting with `00` so it can't be mistaken for a real one.

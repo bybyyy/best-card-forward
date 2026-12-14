@@ -68,6 +68,24 @@
   mix-blend-mode: soft-light;
 }
 
+/* ---- Card art ----
+   The issuer's own image fills the front. The face's paint is turned off
+   so nothing shows around the image's rounded corners; the moving light
+   (::after) still plays over it. */
+.cc-front[data-art] {
+  background: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.cc-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  -webkit-user-drag: none;
+}
+
 /* ---- Front layout ---- */
 .cc-front > span {
   position: absolute;
@@ -163,43 +181,32 @@
 /* ---- Back ---- */
 .cc-stripe {
   position: absolute;
-  top: 9%;
+  top: 7%;
   left: 0;
   right: 0;
-  height: 18%;
+  height: 13%;
   background: linear-gradient(oklch(0.16 0 0), oklch(0.24 0 0));
 }
+/* The back's summary: big enough to read on a card in the hand. */
 .cc-terms {
   position: absolute;
-  top: 33%;
-  left: 7%;
-  right: 7%;
+  top: 27%;
+  left: 6%;
+  right: 6%;
   display: grid;
-  gap: 0.8cqw;
+  gap: 1cqw;
   font-family: var(--font-mono);
-  font-size: 3.3cqw;
-  font-stretch: 85%;
-  line-height: 1.2;
+  font-size: 6.8cqw;
+  font-weight: 600;
+  font-stretch: 80%;
+  line-height: 1.1;
 }
 .cc-terms span {
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+  text-wrap: balance;
 }
 .cc-fee {
-  margin-top: 0.8cqw;
-  font-weight: 700;
-}
-.cc-sign {
-  position: absolute;
-  right: 7%;
-  bottom: 6%;
-  padding: 0.6cqw 2cqw;
-  background: repeating-linear-gradient(-45deg, oklch(0.97 0.01 90), oklch(0.97 0.01 90) 1cqw, oklch(0.9 0.02 90) 1cqw 2cqw);
-  color: oklch(0.3 0.02 250);
-  font-family: var(--font-ui);
-  font-style: italic;
-  font-size: 3.4cqw;
+  margin-top: 0.6cqw;
+  font-weight: 800;
 }
 
 /* ---- Finishes ---- */
@@ -304,6 +311,17 @@
     0 10px 22px -14px var(--shadow);
   -webkit-backdrop-filter: blur(3px) saturate(1.2);
   backdrop-filter: blur(3px) saturate(1.2);
+}
+
+/* With the issuer's art on the front, the back is the art's main color
+   (artColor in cards.json, text picked to read on it) instead of the CSS
+   finish, so a card turns over to the same color it shows. */
+.cc[data-art-color] .cc-back {
+  --card-ink: var(--art-ink);
+  background-color: var(--art-color);
+  background-image: linear-gradient(160deg, oklch(1 0 0 / 0.14), transparent 45%, oklch(0 0 0 / 0.2));
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 
 /* ---- Motion ---- */

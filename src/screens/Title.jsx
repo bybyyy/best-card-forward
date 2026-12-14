@@ -9,13 +9,14 @@ import "./Title.css";
 const DEFAULT_HOME = "st-louis";
 const HERO_CARDS = ["amex-gold", "chase-freedom-flex", "chase-sapphire-reserve"];
 
-export default function Title({ dispatch, data, challengeSeed }) {
+export default function Title({ dispatch, data, challengeSeed, challengeLength }) {
   const { cards, cities } = data;
   const [homeId, setHomeId] = useState(DEFAULT_HOME);
+  const [length, setLength] = useState(challengeLength ?? "month"); // "month" (quick) | "year"
   const [here, setHere] = useState(null); // the player's location as a "city"
   const [locating, setLocating] = useState("idle"); // idle | asking | failed
 
-  const best = local.get("bcf:best:v2");
+  const best = local.get(length === "year" ? "bcf:best:v2" : "bcf:best:month");
   const lastWallet = (local.get("bcf:lastWallet") ?? []).filter((id) => cards.some((c) => c.id === id));
   const presets = [
     ...PRESETS,
@@ -30,6 +31,7 @@ export default function Title({ dispatch, data, challengeSeed }) {
     seed: challengeSeed ?? randomSeed(),
     home,
     mode: here ? "neighborhood" : "standard",
+    length,
     snapshotOnly: Boolean(challengeSeed),
   });
 
@@ -68,18 +70,37 @@ export default function Title({ dispatch, data, challengeSeed }) {
           <p className="eyebrow">A credit card game</p>
           <h1 tabIndex={-1}>Best Card Forward</h1>
           <p className="lede">
-            Draft a wallet. Spend a year at real businesses in real cities. Find out whether your
-            cards earned their annual fees.
+            A game for finding the credit cards that suit the way you spend. Pick a wallet of real cards,
+            pay for real purchases at real places, and see which cards actually pay you back.
           </p>
+          <ol className="how-it-works">
+            <li>
+              <span>
+                <strong>Pick 3–5 cards</strong>: ones you carry, or ones you're thinking about.
+              </span>
+            </li>
+            <li>
+              <span>
+                <strong>Pay for each purchase</strong> with the card you think earns the most on it.
+              </span>
+            </li>
+            <li>
+              <span>
+                <strong>Read your statement</strong>: what each card earned against its fee, and whether to keep
+                it.
+              </span>
+            </li>
+          </ol>
           {challengeSeed && (
             <p className="title-note paper">
-              Challenge year <strong className="mono">{challengeSeed}</strong>: everyone with this link is
-              dealt the same purchases.
+              Challenge <strong className="mono">{challengeSeed}</strong>: everyone with this link is dealt the
+              same purchases.
             </p>
           )}
           {best && (
             <p className="muted small">
-              Your best year: <strong className="mono">{formatUSD(best.net)}</strong> net, {best.date}.
+              Your best {length === "year" ? "year" : "month"}: <strong className="mono">{formatUSD(best.net)}</strong>{" "}
+              net, {best.date}.
             </p>
           )}
         </div>
@@ -92,7 +113,7 @@ export default function Title({ dispatch, data, challengeSeed }) {
 
       <div className="title-grid">
         <section className="title-panel paper">
-          <h2>1. Where you live</h2>
+          <h2>1. Where and how long</h2>
           {here ? (
             <p>
               Playing in your neighborhood <span className="mono small">({here.lat}, {here.lon})</span>.{" "}
@@ -123,9 +144,26 @@ export default function Title({ dispatch, data, challengeSeed }) {
           {locating === "failed" && (
             <p className="small">Your location isn't available, so pick a home city from the list.</p>
           )}
+          <fieldset className="title-length">
+            <legend className="eyebrow">How long</legend>
+            <label className="choice">
+              <input type="radio" name="length" value="month" checked={length === "month"} onChange={() => setLength("month")} />
+              <span>
+                <strong>Quick: one month</strong> <span className="soft">· 12 purchases, about 5 minutes</span>
+              </span>
+            </label>
+            <label className="choice">
+              <input type="radio" name="length" value="year" checked={length === "year"} onChange={() => setLength("year")} />
+              <span>
+                <strong>A full year</strong> <span className="soft">· 72 purchases, with four trips</span>
+              </span>
+            </label>
+          </fieldset>
           <p className="small soft">
-            Eight months at home, four trips abroad or across the country. Every purchase is at a real
-            place near the city center, from OpenStreetMap.
+            {length === "year"
+              ? "Eight months at home, four trips abroad or across the country, with welcome bonuses and credits that run all year."
+              : "A month at home with one flight. Each card's fee and credits count as one month's share of its year."}{" "}
+            Every purchase is at a real place near the city center, from OpenStreetMap.
           </p>
         </section>
 

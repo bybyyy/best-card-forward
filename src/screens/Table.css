@@ -70,10 +70,6 @@
   cursor: grabbing;
 }
 
-.counter-quit {
-  margin-top: var(--space-6);
-  text-align: center;
-}
 
 @media (width < 48rem) {
   .counter-top {

@@ -46,7 +46,7 @@ export default function Postcard({ entry, rate, ratesDate, ratesLive, source, co
         </span>
         <div>
           <p className="eyebrow pc-eyebrow">
-            {MONTH_NAMES[month]} · {role === "home" ? "home" : "trip"}
+            {MONTH_NAMES[month]} · {role === "trip" ? "trip" : "home"}
           </p>
           <p className="pc-tag-city">{where}</p>
           {rateText && <p className="pc-rate mono">{rateText}</p>}
@@ -76,7 +76,7 @@ export default function Postcard({ entry, rate, ratesDate, ratesLive, source, co
           {MONTH_NAMES[month].slice(0, 3)}
         </span>
         <p className="eyebrow pc-eyebrow">
-          {MONTH_NAMES[month]} · {role === "home" ? "home" : "trip"}
+          {MONTH_NAMES[month]} · {role === "trip" ? "trip" : "home"}
         </p>
         <h3 className="pc-city">{where}</h3>
         {summary?.extract && <p className="pc-text">{firstSentences(summary.extract)}</p>}
