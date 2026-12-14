@@ -28,6 +28,25 @@
 .month-receipt .card {
   color: var(--ink-soft);
 }
+/* A purchase where another card would have done better. */
+.month-receipt .better {
+  display: block;
+  color: var(--cancel);
+}
+
+/* What this month's picks cost, between the receipt and the credits. */
+.misses {
+  margin-top: var(--space-5);
+}
+.misses h2 {
+  color: var(--cancel-on-counter);
+}
+.no-misses {
+  font-weight: 600;
+}
+.misses + .used {
+  margin-top: var(--space-5);
+}
 
 /* Used credits: the same coupon stubs, redeemed and lying flat. */
 .used-stubs {

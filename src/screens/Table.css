@@ -77,7 +77,7 @@
 
 @media (width < 48rem) {
   .counter-top {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "ticket" "terminal" "hand";
     grid-template-rows: auto;
   }

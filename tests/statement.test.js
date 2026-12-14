@@ -5,7 +5,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { applyPurchase, createLedger } from "../src/game/rules.js";
-import { buildStatement, verdictFor, baselineCents } from "../src/game/hindsight.js";
+import { buildStatement, monthMisses, verdictFor, baselineCents } from "../src/game/hindsight.js";
 import { cardValue } from "../src/game/rules.js";
 import { history, wallet } from "./fixtures.js";
 
@@ -89,4 +89,18 @@ test("purchases out of month order are rejected", () => {
     () => buildStatement(wallet, [{ ...b, purchase: { ...b.purchase, month: 5 } }, a]),
     /out of month order/
   );
+});
+
+test("month misses match the statement's misses, month by month", () => {
+  const all = buildStatement(wallet, history, { missCount: Infinity }).worstMisses;
+  for (let month = 0; month < 12; month++) {
+    const paidSoFar = history.filter((h) => h.purchase.month <= month);
+    const { misses } = monthMisses(wallet, paidSoFar, month);
+    assert.deepEqual(
+      misses.map((m) => [m.purchase.id, m.bestId, m.lost]),
+      all.filter((m) => m.purchase.month === month).map((m) => [m.purchase.id, m.bestId, m.lost])
+    );
+  }
+  // April (month 3): only p7, where Diner's $10 credit was worth $10 more.
+  assert.deepEqual(monthMisses(wallet, history.slice(0, 8), 3).missed, 1000);
 });

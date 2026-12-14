@@ -192,19 +192,27 @@ export function applyPurchase(card, ledger, purchase) {
 // Close out `month` (0-11) for one card: credits whose period ends now
 // expire (anything left is wasted) and refill for the next period.
 // `expired` lists the credits that tear off, for the month-end animation.
+// Does a credit with this period run out at the end of `month` (0-11)?
+export function creditEnds(period, month) {
+  switch (period) {
+    case "monthly":
+      return true;
+    case "quarterly":
+      return month % 3 === 2;
+    case "semiannual":
+      return month % 6 === 5;
+    default:
+      return month === MONTHS - 1;
+  }
+}
+
 export function endMonth(card, ledger, month) {
-  const ends = {
-    monthly: true,
-    quarterly: month % 3 === 2,
-    semiannual: month % 6 === 5,
-    annual: month === MONTHS - 1,
-  };
   const yearOver = month === MONTHS - 1;
   const credits = [...ledger.credits];
   const expired = [];
 
   (card.credits ?? []).forEach((credit, index) => {
-    if (!ends[credit.period]) return;
+    if (!creditEnds(credit.period, month)) return;
     if (credits[index] > 0) {
       expired.push({ index, label: credit.label, cents: credits[index] });
     }

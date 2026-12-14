@@ -71,6 +71,16 @@ export function findMisses(steps) {
     .sort((a, b) => b.lost - a.lost);
 }
 
+// The misses in one month, for the month-end recap. Everything paid so far
+// is replayed, so each miss is judged exactly as the statement will judge it.
+export function monthMisses(cards, history, month) {
+  const purchases = history.map((h) => h.purchase);
+  const { steps } = simulateYear(cards, purchases, (_, __, i) => history[i].cardId);
+  const misses = findMisses(steps.filter((s) => s.purchase.month === month));
+  const missed = Math.round(misses.reduce((total, m) => total + m.lost, 0));
+  return { missed, misses };
+}
+
 // Should you keep this card for next year? The welcome bonus is left out:
 // it only pays once, so it can't justify next year's fee.
 // KEEP:      the card beat a plain 1.5% card on its own purchases, fee included.
