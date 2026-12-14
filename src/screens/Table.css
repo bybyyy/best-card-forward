@@ -39,13 +39,27 @@
   color: var(--keep-on-counter);
 }
 
-/* Ticket on the left, terminal on the right. */
+/* Ticket with the hand under it on the left; the terminal and its
+   receipt take the right column, however long the receipt gets. */
 .counter-top {
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(16rem, 1fr);
+  grid-template-columns: minmax(0, 1.6fr) minmax(16rem, 1fr);
+  grid-template-areas:
+    "ticket terminal"
+    "hand terminal";
+  grid-template-rows: auto 1fr;
   align-items: start;
   gap: var(--space-4) var(--space-6);
   margin-top: var(--space-4);
+}
+.counter-top > .ticket {
+  grid-area: ticket;
+}
+.counter-top > .hand-area {
+  grid-area: hand;
+}
+.counter-top > .terminal-area {
+  grid-area: terminal;
 }
 
 /* The card that follows the pointer while dragging. */
@@ -64,6 +78,8 @@
 @media (width < 48rem) {
   .counter-top {
     grid-template-columns: 1fr;
+    grid-template-areas: "ticket" "terminal" "hand";
+    grid-template-rows: auto;
   }
   .ytd {
     gap: var(--space-3);

@@ -1,5 +1,6 @@
-// Between months: the month's receipt, credits that went unused tearing
-// off and falling away, and a postcard from where you're going next.
+// Between months: the month's receipt, the credits you used, credits that
+// went unused tearing off and falling away, and a postcard from where
+// you're going next.
 import { MONTH_NAMES } from "../components/Postcard.jsx";
 import Postcard from "../components/Postcard.jsx";
 import { merchantName, PurchaseAmount } from "../components/purchaseText.jsx";
@@ -15,6 +16,16 @@ export default function MonthEnd({ state, dispatch }) {
   const cardName = (id) => wallet.find((c) => c.id === id).name;
   const thisMonth = history.filter((h) => h.purchase.month === month);
   const wasted = expired.reduce((sum, e) => sum + e.cents, 0);
+  // Credits used this month, one line per card and credit.
+  const used = [];
+  for (const { cardId, credits = [] } of thisMonth) {
+    for (const c of credits) {
+      const line = used.find((u) => u.cardId === cardId && u.index === c.index);
+      if (line) line.cents += c.cents;
+      else used.push({ cardId, index: c.index, label: c.label, cents: c.cents });
+    }
+  }
+  const usedTotal = used.reduce((sum, u) => sum + u.cents, 0);
   const next = itinerary[month + 1];
   const last = month === MONTHS - 1;
   const { sound } = useSettings();
@@ -52,7 +63,28 @@ export default function MonthEnd({ state, dispatch }) {
         </table>
       </section>
 
-      <section className="expired" aria-label="Credits">
+      <section className="used" aria-label="Credits used">
+        {used.length === 0 ? (
+          <p className="none-used">No credits used this month.</p>
+        ) : (
+          <>
+            <h2>{formatUSD(usedTotal)} in credits used</h2>
+            <ul className="used-stubs">
+              {used.map((u) => (
+                <li key={`${u.cardId}-${u.index}`} className="used-stub">
+                  <span className="mono used-amount">{formatUSD(u.cents)}</span>
+                  <span>
+                    {u.label}
+                    <span className="torn-card"> · {cardName(u.cardId)}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+      </section>
+
+      <section className="expired" aria-label="Credits not used">
         {expired.length === 0 ? (
           <p className="all-used">Every credit that ran out this month got used.</p>
         ) : (

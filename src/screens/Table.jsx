@@ -121,8 +121,11 @@ export default function Table({ state, dispatch, data }) {
           </dl>
         </header>
 
+        {/* Ticket and hand on the left, terminal on the right, so a long
+            receipt never pushes the cards off screen. */}
         <div className="counter-top">
           <PurchaseTicket purchase={purchase} index={index} count={deal?.purchases.length ?? 6} config={config} />
+          <Hand wallet={wallet} ledgers={ledgers} month={month} config={config} selectedId={selectedId} onSelect={setSelectedId} />
           <Terminal
             purchase={purchase}
             selectedCard={selectedId && byId(selectedId)}
@@ -134,8 +137,6 @@ export default function Table({ state, dispatch, data }) {
             justPaid={justPaid}
           />
         </div>
-
-        <Hand wallet={wallet} ledgers={ledgers} month={month} config={config} selectedId={selectedId} onSelect={setSelectedId} />
 
         <p className="counter-quit">
           <button

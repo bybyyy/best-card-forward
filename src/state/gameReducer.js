@@ -81,7 +81,8 @@ export function gameReducer(state, action) {
 
       const { ledger, receipt } = applyPurchase(card, state.ledgers[card.id], purchase);
       let ledgers = { ...state.ledgers, [card.id]: ledger };
-      const history = [...state.history, { purchase, cardId: card.id }];
+      const credits = receipt.credits.map(({ index, label, cents }) => ({ index, label, cents }));
+      const history = [...state.history, { purchase, cardId: card.id, credits }];
       const index = state.index + 1;
       const lastPayment = { purchase, cardId: card.id, receipt };
 

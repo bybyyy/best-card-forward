@@ -13,13 +13,17 @@
   align-items: start;
 }
 
-/* Fanned like a hand of cards: tilted out from the middle, lower at the ends. */
+/* Fanned like a hand of cards: tilted out from the middle, lower at the
+   ends. Only the card tilts; its stubs hang straight below, so a card with
+   many credits doesn't swing out of the hand. */
 .hand-card {
   --offset: calc(var(--i) - (var(--n) - 1) / 2);
   display: grid;
   gap: var(--space-2);
-  rotate: calc(var(--offset) * 2.5deg);
   translate: 0 calc(var(--offset) * var(--offset) * 0.35rem);
+}
+.hand-card > button.hand-pick {
+  rotate: calc(var(--offset) * 2.5deg);
   transform-origin: 50% 120%;
 }
 button.hand-pick {
@@ -181,8 +185,10 @@ kbd {
   .hand-card {
     flex: 0 0 min(70vw, 15rem);
     scroll-snap-align: start;
-    rotate: 0deg;
     translate: 0 0;
+  }
+  .hand-card > button.hand-pick {
+    rotate: 0deg;
   }
 }
 @media (width < 48rem) and (prefers-reduced-motion: no-preference) {
