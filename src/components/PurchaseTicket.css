@@ -22,6 +22,9 @@
   color: var(--ink-soft);
 }
 .ticket-cat {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
   margin-left: auto;
   padding: 0.15em 0.5em;
   border: 1.5px solid currentColor;

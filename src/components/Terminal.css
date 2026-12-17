@@ -162,6 +162,9 @@ button.pay-key:disabled {
   white-space: nowrap;
   text-overflow: ellipsis;
 }
+.r-icon {
+  margin-right: 0.4em;
+}
 .r-card {
   grid-column: 1 / -1;
   color: var(--ink-soft);

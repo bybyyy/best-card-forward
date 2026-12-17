@@ -11,8 +11,8 @@ import { dealMonth, makeRng, planYear } from "../src/game/deal.js";
 import { bestQuote, baselineCents, simulateYear, verdictFor } from "../src/game/hindsight.js";
 import { cardValue } from "../src/game/rules.js";
 
-import { FEE_BUDGET as BUDGET } from "../src/game/draft.js";
-const SIZES = [3, 4, 5];
+import { FEE_BUDGET as BUDGET, MAX_CARDS, MIN_CARDS } from "../src/game/draft.js";
+const SIZES = Array.from({ length: MAX_CARDS - MIN_CARDS + 1 }, (_, i) => MIN_CARDS + i);
 const RATES = { USD: 1, CAD: 1.37, MXN: 18, GBP: 0.78, EUR: 0.92, JPY: 150, KRW: 1380 };
 
 const [walletCount = 1500, seedCount = 30] = process.argv.slice(2).map(Number);
@@ -41,7 +41,7 @@ const years = Array.from({ length: seedCount }, (_, i) => {
   });
 });
 
-// Random legal wallets (3-5 cards, fees within budget), no duplicates.
+// Random legal wallets (2-5 cards, fees within budget), no duplicates.
 const rng = makeRng(2004);
 const wallets = new Map();
 for (let tries = 0; wallets.size < walletCount && tries < walletCount * 50; tries++) {

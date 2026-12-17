@@ -4,6 +4,7 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { useDroppable } from "@dnd-kit/core";
 import { formatUSD } from "../game/money.js";
+import CategoryIcon from "./CategoryIcon.jsx";
 import { receiptLines } from "./purchaseText.jsx";
 import "./Terminal.css";
 
@@ -104,7 +105,10 @@ export default function Terminal({ purchase, selectedCard, onPay, lastPayment, l
             {earlier > 0 && <li className="r-earlier">· · · {earlier} earlier · · ·</li>}
             {shown.map(({ purchase: p, cardId }) => (
               <li key={p.id}>
-                <span className="r-merchant">{p.merchant}</span>
+                <span className="r-merchant">
+                  <CategoryIcon category={p.category} className="r-icon" />
+                  {p.merchant}
+                </span>
                 <span className="r-amount">{formatUSD(p.usdCents)}</span>
                 <span className="r-card">{cardName(cardId)}</span>
               </li>

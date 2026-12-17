@@ -181,3 +181,15 @@ test("a card can set its own foreign fee rate", () => {
   assert.deepEqual(validateCard(card), []);
   assert.match(validateCard({ ...card, foreignFeeRate: 3 }).join(), /foreignFeeRate/);
 });
+
+test("every ready-made wallet uses real cards and fits the fee budget", async () => {
+  const { PRESETS, FEE_BUDGET, MIN_CARDS, MAX_CARDS, totalFees } = await import("../src/game/draft.js");
+  const { readFileSync } = await import("node:fs");
+  const deck = JSON.parse(readFileSync(new URL("../public/data/cards.json", import.meta.url)));
+  for (const preset of PRESETS) {
+    const cards = preset.cardIds.map((id) => deck.find((c) => c.id === id));
+    assert.ok(cards.every(Boolean), `${preset.id} names a card that isn't in the deck`);
+    assert.ok(cards.length >= MIN_CARDS && cards.length <= MAX_CARDS, `${preset.id} has ${cards.length} cards`);
+    assert.ok(totalFees(cards) <= FEE_BUDGET, `${preset.id} is over the fee budget`);
+  }
+});

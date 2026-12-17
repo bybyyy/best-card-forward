@@ -2,7 +2,7 @@ import { useState } from "react";
 import { local } from "../api/storage.js";
 import CreditCard from "../components/CreditCard.jsx";
 import { randomSeed } from "../game/deal.js";
-import { PRESETS, totalFees } from "../game/draft.js";
+import { MAX_CARDS, MIN_CARDS, PRESETS, totalFees } from "../game/draft.js";
 import { formatUSD } from "../game/money.js";
 import "./Title.css";
 
@@ -76,7 +76,7 @@ export default function Title({ dispatch, data, challengeSeed, challengeLength }
           <ol className="how-it-works">
             <li>
               <span>
-                <strong>Pick 3–5 cards</strong>: ones you carry, or ones you're thinking about.
+                <strong>Pick {MIN_CARDS}–{MAX_CARDS} cards</strong>: ones you carry, or ones you're thinking about.
               </span>
             </li>
             <li>
@@ -175,7 +175,7 @@ export default function Title({ dispatch, data, challengeSeed, challengeLength }
             </button>
           </p>
           <p className="small soft">
-            Choose 3–5 of {cards.length} real US cards, with no more than $1,000 in annual fees between them.
+            Choose {MIN_CARDS}–{MAX_CARDS} of {cards.length} real US cards, with no more than $1,000 in annual fees between them.
           </p>
         </section>
       </div>

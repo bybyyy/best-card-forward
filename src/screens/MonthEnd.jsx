@@ -3,6 +3,7 @@
 // unused tearing off and falling away, and a postcard from where you're
 // going next.
 import { MONTH_NAMES } from "../components/Postcard.jsx";
+import CategoryIcon from "../components/CategoryIcon.jsx";
 import Postcard from "../components/Postcard.jsx";
 import { merchantName, PurchaseAmount } from "../components/purchaseText.jsx";
 import { monthMisses } from "../game/hindsight.js";
@@ -62,7 +63,10 @@ export default function MonthEnd({ state, dispatch }) {
               const miss = missFor[purchase.id];
               return (
                 <tr key={purchase.id} className={miss ? "missed" : undefined}>
-                  <th scope="row">{merchantName(purchase)}</th>
+                  <th scope="row">
+                    <CategoryIcon category={purchase.category} className="r-icon" />
+                    {merchantName(purchase)}
+                  </th>
                   <td className="amt">
                     <PurchaseAmount purchase={purchase} />
                   </td>
