@@ -123,6 +123,13 @@ function HandCard({ card, ledger, month, config, purchase, number, count, select
 export default function Hand({ wallet, ledgers, month, config, purchase, selectedId, onSelect }) {
   return (
     <section className="hand-area" aria-label="Your hand">
+      {purchase && (
+        <p className="hand-ask">
+          {selectedId
+            ? `Paying with ${wallet.find((c) => c.id === selectedId)?.name}? Press Pay, or Enter.`
+            : "Which card are you paying with?"}
+        </p>
+      )}
       <ol className="hand">
         {wallet.map((card, i) => (
           <HandCard

@@ -9,6 +9,7 @@ import {
   planYear,
   toMerchant,
 } from "../src/game/deal.js";
+import { storyLines, storyText } from "../src/game/stories.js";
 import { formatLocal, formatUSD, roundLocal } from "../src/game/money.js";
 
 const readJSON = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url)));
@@ -134,7 +135,34 @@ test("OpenStreetMap tags map to categories", () => {
   assert.equal(categoryForTags({ amenity: "bench" }, config), null);
   assert.deepEqual(
     toMerchant({ type: "node", id: 1, tags: { name: "Kaldi's", amenity: "cafe" } }, config),
-    { id: "node/1", name: "Kaldi's", category: "dining", usd: [4, 14] }
+    { id: "node/1", name: "Kaldi's", category: "dining", kind: "cafe", usd: [4, 14] }
   );
   assert.equal(toMerchant({ type: "node", id: 2, tags: { amenity: "cafe" } }, config), null);
+});
+
+test("every purchase gets a story that fits its place, with no repeats in a month", () => {
+  const merchants = [
+    { name: "Kaldi's", category: "dining", kind: "cafe", usd: [4, 14] },
+    { name: "Schnucks", category: "groceries", kind: "supermarket", usd: [60, 220] },
+  ];
+  const deal = dealMonth({
+    seed: "story", month: 3, role: "quick", city: home, home, destination: city("chicago"),
+    merchants, config, count: 12,
+  });
+  for (const p of deal) assert.ok(p.story, `${p.id} ${p.category} has no story`);
+  assert.equal(deal[0].category, "flights");
+  assert.match(storyText(deal[0]), /Chicago/);
+  for (const p of deal.filter((p) => p.merchant === "Kaldi's")) {
+    assert.ok(storyLines("cafe").includes(p.story), "a cafe gets a cafe line");
+  }
+  // Same kind of place twice in a month: two different lines.
+  const byKey = {};
+  for (const p of deal) (byKey[p.kind ?? p.category] ??= []).push(p.story);
+  for (const [key, stories] of Object.entries(byKey)) {
+    const distinct = new Set(stories).size;
+    assert.ok(distinct === stories.length || stories.length > storyLines(key).length, `${key} repeats a line`);
+  }
+  // Stories come from their own stream: the purchases themselves don't change.
+  const strip = (d) => d.map(({ story, ...p }) => p);
+  assert.deepEqual(strip(deal), strip(dealMonth({ seed: "story", month: 3, role: "quick", city: home, home, destination: city("chicago"), merchants, config, count: 12 })));
 });

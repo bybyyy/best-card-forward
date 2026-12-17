@@ -7,6 +7,7 @@
 
 import { dollarsToCents, localToUsdCents, roundLocal } from "./money.js";
 import { MONTHS } from "./rules.js";
+import { storyKey, storyLines } from "./stories.js";
 
 // ---- Seeds and random numbers ------------------------------------------
 
@@ -116,12 +117,12 @@ export function planYear(seed, home, cities, tripCount = 4) {
 // ---- Merchants ---------------------------------------------------------
 
 // Map an OpenStreetMap element's tags to a game category, using the
-// ordered `osm` rules in categories.json. Returns { category, usd, weight? }
-// or null.
+// ordered `osm` rules in categories.json. Returns { category, kind, usd,
+// weight? } or null; kind is the tag's value ("cafe"), for the purchase's story.
 export function categoryForTags(tags, config) {
   for (const rule of config.osm) {
     if (tags?.[rule.key] === rule.value) {
-      return { category: rule.category, usd: rule.usd, ...(rule.weight ? { weight: rule.weight } : {}) };
+      return { category: rule.category, kind: rule.value, usd: rule.usd, ...(rule.weight ? { weight: rule.weight } : {}) };
     }
   }
   return null;
@@ -172,6 +173,7 @@ function flightPurchase(rng, { month, home, city, config }) {
     month,
     cityId: city.id,
     merchant: `Flight to ${city.name}`,
+    destination: city.name,
     category: "flights",
     currency: "USD",
     local: usd,
@@ -206,6 +208,7 @@ function shopPurchase(rng, { month, city, category, merchants, config, rate }) {
     month,
     cityId: city.id,
     merchant: name,
+    ...(merchant?.kind ? { kind: merchant.kind } : {}),
     category,
     currency,
     local,
@@ -248,5 +251,21 @@ export function dealMonth({ seed, month, role, city, home, destination, merchant
     purchases.push(shopPurchase(rng, { ...ctx, category }));
   }
 
-  return purchases.map((p, i) => ({ id: `m${month + 1}-${i + 1}`, ...p }));
+  // A story for each purchase, from its own random stream so it never
+  // changes what's dealt. Each list is shuffled once a month and dealt in
+  // order, so no line repeats within the month.
+  const storyRng = streamFor(seed, `stories-${month}`);
+  const decks = {};
+  const next = {};
+  return purchases.map((p, i) => {
+    const key = storyKey(p, role);
+    const lines = key ? storyLines(key) : [];
+    let story;
+    if (lines.length > 0) {
+      decks[key] ??= storyRng.shuffle(lines);
+      next[key] = (next[key] ?? 0) + 1;
+      story = decks[key][(next[key] - 1) % lines.length];
+    }
+    return { id: `m${month + 1}-${i + 1}`, ...p, ...(story ? { story } : {}) };
+  });
 }

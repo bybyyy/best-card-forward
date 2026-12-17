@@ -1,5 +1,6 @@
 // The order slip for the purchase being paid: perforated paper, dealt onto
 // the counter one at a time.
+import { storyText } from "../game/stories.js";
 import { merchantName, PurchaseAmount } from "./purchaseText.jsx";
 import "./PurchaseTicket.css";
 
@@ -26,6 +27,7 @@ export default function PurchaseTicket({ purchase, index, count, config }) {
         <p className="ticket-cat mono">{config.categories[purchase.category].label}</p>
       </div>
       <h2 className="ticket-merchant">{merchantName(purchase)}</h2>
+      {purchase.story && <p className="ticket-story">{storyText(purchase)}</p>}
       <p className="ticket-amount mono">
         <PurchaseAmount purchase={purchase} />
       </p>
