@@ -1,14 +1,15 @@
-// Player settings: theme, motion, currency display and sound.
+// Player settings: theme, motion, currency display, sound and expert mode.
 // Saved in localStorage; the game works the same if storage is blocked.
 //
 // theme:    "system" | "light" | "dark"   (stored as bcf:theme for index.html)
 // motion:   "system" | "reduce"           (reduce sets <html data-motion="reduce">)
 // currency: "both" | "local" | "usd"      (how foreign prices are shown)
 // sound:    on by default
+// expert:   off by default; hides the "% back" under each card in the hand
 import { createContext, useContext, useEffect, useState } from "react";
 import { local } from "./api/storage.js";
 
-const DEFAULTS = { motion: "system", currency: "both", sound: true };
+const DEFAULTS = { motion: "system", currency: "both", sound: true, expert: false };
 // Settings saved before v2 stored sound: false without the player choosing
 // it (it was the old default), so that value is dropped once.
 const SETTINGS_VERSION = 2;

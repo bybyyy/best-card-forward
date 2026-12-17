@@ -85,6 +85,16 @@ export default function SettingsDrawer() {
           </fieldset>
 
           <fieldset>
+            <legend>Hints</legend>
+            <label className="choice">
+              <input type="checkbox" checked={settings.expert} onChange={(e) => update({ expert: e.target.checked })} />
+              <span>
+                Expert mode <span className="hint">(hide the % back under each card: work out what a point is worth yourself)</span>
+              </span>
+            </label>
+          </fieldset>
+
+          <fieldset>
             <legend>Sound</legend>
             <label className="choice">
               <input

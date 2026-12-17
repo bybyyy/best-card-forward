@@ -7,6 +7,7 @@ import { useDraggable } from "@dnd-kit/core";
 import { purchaseRate } from "../game/describe.js";
 import { formatUSD } from "../game/money.js";
 import { quote, welcomeProgress } from "../game/rules.js";
+import { useSettings } from "../settings.jsx";
 import CreditCard from "./CreditCard.jsx";
 import "./Hand.css";
 
@@ -60,13 +61,14 @@ export function QuestMeter({ card, ledger, month }) {
 
 // What this card earns on the purchase at the register: "3x on dining ·
 // 4.5% back", so the multiplier and what it's worth are both in view.
-function RateLine({ card, ledger, purchase, config }) {
+// Expert mode leaves the % back off: the player works out what a point is worth.
+function RateLine({ card, ledger, purchase, config, expert }) {
   if (!purchase) return null;
   const r = purchaseRate(card, quote(card, ledger, purchase), purchase, config);
   return (
     <span className="hand-rate">
       <span className="hand-rate-main">{r.rate}</span>
-      {r.back && <span className="hand-rate-back mono"> = {r.back}</span>}
+      {r.back && !expert && <span className="hand-rate-back mono"> = {r.back}</span>}
       {r.extras.map((x) => (
         <span key={x} className="hand-rate-extra">
           {" "}
@@ -77,7 +79,7 @@ function RateLine({ card, ledger, purchase, config }) {
   );
 }
 
-function HandCard({ card, ledger, month, config, purchase, number, count, selected, onSelect }) {
+function HandCard({ card, ledger, month, config, purchase, number, count, selected, onSelect, expert }) {
   const { attributes, listeners, setNodeRef, isDragging } = useDraggable({ id: card.id });
   const [flipped, setFlipped] = useState(false);
   return (
@@ -103,7 +105,7 @@ function HandCard({ card, ledger, month, config, purchase, number, count, select
         <span className="hand-name">
           <kbd>{number}</kbd> {card.name}
         </span>
-        <RateLine card={card} ledger={ledger} purchase={purchase} config={config} />
+        <RateLine card={card} ledger={ledger} purchase={purchase} config={config} expert={expert} />
       </button>
       <button
         type="button"
@@ -121,6 +123,7 @@ function HandCard({ card, ledger, month, config, purchase, number, count, select
 }
 
 export default function Hand({ wallet, ledgers, month, config, purchase, selectedId, onSelect }) {
+  const { expert } = useSettings();
   return (
     <section className="hand-area" aria-label="Your hand">
       {purchase && (
@@ -143,13 +146,21 @@ export default function Hand({ wallet, ledgers, month, config, purchase, selecte
             count={wallet.length}
             selected={selectedId === card.id}
             onSelect={() => onSelect(card.id)}
+            expert={expert}
           />
         ))}
       </ol>
-      <p className="hand-help small">
-        <strong>Reading the rates:</strong> 3x means 3 points for every dollar. A point is worth a different amount
-        on each card, so compare the <strong>% back</strong>: that's what the purchase actually returns.
-      </p>
+      {expert ? (
+        <p className="hand-help small">
+          <strong>Expert mode:</strong> the % back is hidden. 3x means 3 points for every dollar, and a point is
+          worth a different amount on each card, so work out what each one really returns. (Turn it off in Settings.)
+        </p>
+      ) : (
+        <p className="hand-help small">
+          <strong>Reading the rates:</strong> 3x means 3 points for every dollar. A point is worth a different amount
+          on each card, so compare the <strong>% back</strong>: that's what the purchase actually returns.
+        </p>
+      )}
       <p className="hand-help small">
         Drag a card onto the terminal, or tap one and press Pay; click anywhere else to put it back. Keys:
         1–{wallet.length} pick, Enter pays, Esc puts it back, F flips the focused card.
