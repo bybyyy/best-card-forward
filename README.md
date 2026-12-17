@@ -6,8 +6,6 @@ A credit card game for finding the cards that suit the way you spend. Draft a wa
 
 Card comparison sites give you a table. The real skills are knowing which card to pull out at the register, and knowing at the end of the year whether a card paid for itself given how you actually spent. This game makes you do both.
 
-The original proposal and the build plan are in [`docs/`](docs/).
-
 ## How to play
 
 1. **Pick where you live and how long to play.** Choose a home city, or let the game use your location for purchases in your own neighborhood. Then pick a game:

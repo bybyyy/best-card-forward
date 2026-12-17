@@ -3,3 +3,5 @@ dist/
 .DS_Store
 .claude/settings.local.json
 *.log
+docs/PLAN.md
+docs/PROPOSAL.md

@@ -7,7 +7,7 @@ const root = new URL("../public/data/", import.meta.url);
 const cardsFile = new URL("cards.json", root);
 
 if (!existsSync(cardsFile)) {
-  console.log("No public/data/cards.json yet. See docs/PLAN.md §4 for the format.");
+  console.log("No public/data/cards.json yet.");
   process.exit(1);
 }
 
