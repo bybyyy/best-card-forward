@@ -66,9 +66,14 @@ export function findMisses(steps) {
         chosenId: cardId,
         bestId: best.cardId,
         lost: best.value - chosen.value, // cents, may be fractional
+        // The same gap before points are rounded to whole points. Two cards
+        // paying the same % back can round a fraction of a cent apart (1x at
+        // 1.5¢ vs 1.5x at 1¢ on $86.75: 87 points = 130.5¢ vs 130 points =
+        // 130¢); that's rounding, not a worse pick.
+        exactLost: best.exactValue - chosen.exactValue,
       };
     })
-    .filter((m) => m.lost >= 0.5)
+    .filter((m) => m.lost >= 0.5 && m.exactLost >= 0.5)
     .sort((a, b) => b.lost - a.lost);
 }
 
@@ -87,7 +92,10 @@ export function monthMisses(cards, history, month) {
 // KEEP:      the card beat a plain 1.5% card on its own purchases, fee included.
 // DOWNGRADE: it only beat the 1.5% card before its fee.
 // CANCEL:    it lost even before the fee.
-export function verdictFor(value, baseline) {
+// A card that was never used has nothing to weigh: with a fee it's a CANCEL,
+// and without one it costs nothing to keep in the drawer.
+export function verdictFor(value, baseline, { used = true } = {}) {
+  if (!used) return value.annualFee > 0 ? "CANCEL" : "KEEP";
   const ongoing = value.gross - value.welcome;
   if (ongoing - value.annualFee >= baseline) return "KEEP";
   if (value.annualFee > 0 && ongoing >= baseline) return "DOWNGRADE";
@@ -99,16 +107,26 @@ export function buildStatement(cards, history, { missCount = 5, months = MONTHS 
   const purchases = history.map((h) => h.purchase);
   const { ledgers, steps } = simulateYear(cards, purchases, (_, __, i) => history[i].cardId, months);
 
+  const misses = findMisses(steps);
   const perCard = cards.map((card) => {
     const ledger = ledgers[card.id];
     const value = cardValue(card, ledger);
     const baseline = baselineCents(ledger.spend);
-    return { card, ledger, value, baseline, verdict: verdictFor(value, baseline) };
+    const used = ledger.purchaseCount > 0;
+    return {
+      card,
+      ledger,
+      value,
+      baseline,
+      used,
+      // Purchases where this card was the best one in the wallet and wasn't used.
+      missedOn: misses.filter((m) => m.bestId === card.id).length,
+      verdict: verdictFor(value, baseline, { used }),
+    };
   });
 
   const sum = (key) => perCard.reduce((total, c) => total + c.value[key], 0);
   const spend = purchases.reduce((total, p) => total + p.usdCents, 0);
-  const misses = findMisses(steps);
   const missedTotal = Math.round(misses.reduce((total, m) => total + m.lost, 0));
   const net = sum("net");
 

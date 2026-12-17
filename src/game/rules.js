@@ -106,9 +106,8 @@ function chargesForeignFee(card, purchase) {
 // because it comes from the whole run of spending, not this one purchase.
 export function quote(card, ledger, purchase) {
   const segments = earnSegments(card, ledger, purchase);
-  const points = Math.round(
-    segments.reduce((sum, s) => sum + s.cents * s.rate, 0) / 100
-  );
+  const exactPoints = segments.reduce((sum, s) => sum + s.cents * s.rate, 0) / 100;
+  const points = Math.round(exactPoints);
   const pointValue = card.pointValue ?? 1;
 
   let uncovered = purchase.usdCents;
@@ -142,6 +141,9 @@ export function quote(card, ledger, purchase) {
     welcomePoints,
     welcomeValue: welcomePoints * pointValue,
     value: pointsValue + creditCents - fxFee,
+    // `value` before points are rounded to whole points; hindsight uses it
+    // to tell a worse pick from a rounding difference.
+    exactValue: exactPoints * pointValue + creditCents - fxFee,
   };
 }
 

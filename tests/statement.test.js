@@ -7,7 +7,7 @@ import assert from "node:assert/strict";
 import { applyPurchase, createLedger } from "../src/game/rules.js";
 import { buildStatement, monthMisses, verdictFor, baselineCents } from "../src/game/hindsight.js";
 import { cardValue } from "../src/game/rules.js";
-import { history, wallet } from "./fixtures.js";
+import { flat2, history, purchases, rotator, wallet } from "./fixtures.js";
 
 const statement = buildStatement(wallet, history);
 const byId = Object.fromEntries(statement.cards.map((c) => [c.card.id, c]));
@@ -103,4 +103,62 @@ test("month misses match the statement's misses, month by month", () => {
   }
   // April (month 3): only p7, where Diner's $10 credit was worth $10 more.
   assert.deepEqual(monthMisses(wallet, history.slice(0, 8), 3).missed, 1000);
+});
+
+test("unused cards: CANCEL with a fee, KEEP (leave it in the drawer) without", () => {
+  const feeCard = {
+    id: "unusedFee", name: "Unused Fee", annualFee: 9500, pointValue: 1, baseRate: 1,
+    multipliers: {}, credits: [], foreignFee: false,
+  };
+  const noFeeCard = {
+    id: "unusedFree", name: "Unused Free", annualFee: 0, pointValue: 1, baseRate: 1,
+    multipliers: {}, credits: [], foreignFee: false,
+  };
+  // Only Flat 2% is ever used, and it's the best card every time.
+  const onlyFlat = purchases.map((purchase) => ({ purchase, cardId: "flat2" }));
+  const result = buildStatement([flat2, feeCard, noFeeCard], onlyFlat);
+  const cards = Object.fromEntries(result.cards.map((c) => [c.card.id, c]));
+
+  // $0 spent against a $0 baseline used to read as "beat the 1.5% card":
+  // DOWNGRADE for the fee card, KEEP for the free one.
+  assert.equal(cards.unusedFee.used, false);
+  assert.equal(cards.unusedFee.verdict, "CANCEL");
+  assert.equal(cards.unusedFree.used, false);
+  assert.equal(cards.unusedFree.verdict, "KEEP");
+  assert.equal(cards.unusedFree.missedOn, 0);
+  assert.equal(cards.flat2.used, true);
+});
+
+test("an unused card that would have done better counts its misses", () => {
+  // Pay everything with Flat 2%, and Rotator's 5% quarters go to waste.
+  const onlyFlat = purchases.map((purchase) => ({ purchase, cardId: "flat2" }));
+  const result = buildStatement([flat2, rotator], onlyFlat, { missCount: Infinity });
+  const rot = result.cards.find((c) => c.card.id === "rotator");
+  assert.equal(rot.used, false);
+  assert.equal(rot.verdict, "KEEP");
+  assert.equal(rot.missedOn, result.worstMisses.filter((m) => m.bestId === "rotator").length);
+  assert.ok(rot.missedOn > 0);
+});
+
+test("a rounding difference between two equal rates isn't a miss", () => {
+  // 1x at 1.5¢ and 1.5x at 1¢ are both 1.5% back. On $86.75 the first
+  // rounds to 87 points = 130.5¢, the second to 130 points = 130¢.
+  const sapphire = {
+    id: "sapphire", name: "Points 1.5¢", annualFee: 0, pointValue: 1.5, baseRate: 1,
+    multipliers: {}, credits: [], foreignFee: false,
+  };
+  const unlimited = {
+    id: "unlimited", name: "Flat 1.5%", annualFee: 0, pointValue: 1, baseRate: 1.5,
+    multipliers: {}, credits: [], foreignFee: false,
+  };
+  const purchase = { id: "r1", month: 0, category: "shopping", usdCents: 8675, currency: "USD" };
+  const result = buildStatement([sapphire, unlimited], [{ purchase, cardId: "unlimited" }], { months: 1 });
+  assert.deepEqual(result.worstMisses, []);
+  assert.equal(result.hindsight.missed, 0);
+
+  // A real gap of a cent still counts: 2% vs 1.5% on $2 is 4¢ vs 3¢.
+  const flat = { ...unlimited, id: "flat", baseRate: 2 };
+  const small = { id: "r2", month: 0, category: "shopping", usdCents: 200, currency: "USD" };
+  const missed = buildStatement([unlimited, flat], [{ purchase: small, cardId: "unlimited" }], { months: 1 });
+  assert.deepEqual(missed.worstMisses.map((m) => [m.bestId, m.lost]), [["flat", 1]]);
 });

@@ -23,7 +23,7 @@ The original proposal and the build plan are in [`docs/`](docs/).
 5. **Close out each month.** The month-end receipt marks every purchase where another card in your wallet would have done better, totals what the month's picks left on the table, and names the biggest miss. Credits you used, and the ones that expired unused, are listed below it.
 6. **Read your statement.** It shows what each card earned against what it cost, a **KEEP / DOWNGRADE / CANCEL** verdict for each card, and your five most expensive picks. From there: **Play again, same wallet** (new purchases), **Same month, different wallet** (same purchases, to try other cards), **Share this month** (a link that deals someone else the same purchases; "year" in a full-year game) or **Back to home**.
 
-The verdicts compare each card with a plain no-fee card that pays 1.5% on everything, and they leave the welcome bonus out. A welcome bonus pays only once, so it can't justify next year's fee. In the quick game, fees and credits are a month's share, so the verdict says whether a card is on pace to pay for itself.
+The verdicts compare each card with a plain no-fee card that pays 1.5% on everything, and they leave the welcome bonus out. A welcome bonus pays only once, so it can't justify next year's fee. A card you never used gets CANCEL if it has a fee; a no-fee card you never used stays in the drawer (KEEP). In the quick game, fees and credits are a month's share, so the verdict says whether a card is on pace to pay for itself.
 
 **Quit** (top right, during a game) asks before throwing a game away.
 

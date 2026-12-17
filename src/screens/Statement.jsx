@@ -11,7 +11,15 @@ import { motionAllowed, useSettings } from "../settings.jsx";
 import { play } from "../sound.js";
 import "./Statement.css";
 
-function verdictText(verdict, card) {
+function verdictText({ verdict, card, used, missedOn, span }) {
+  if (!used) {
+    if (card.annualFee > 0) return "You never used it, so its fee bought nothing.";
+    if (missedOn > 0) {
+      const times = missedOn === 1 ? "one purchase" : `${missedOn} purchases`;
+      return `No fee, so leave it in the drawer, but it would have done better on ${times}.`;
+    }
+    return `Nothing came up for it this ${span}, and it has no fee: leave it in the drawer.`;
+  }
   if (verdict === "KEEP") {
     return card.annualFee > 0 ? "Worth its fee." : "Beat a plain 1.5% card on what you put on it.";
   }
@@ -103,7 +111,7 @@ export default function Statement({ state, dispatch, data }) {
           </p>
         </header>
 
-        {statement.cards.map(({ card, ledger, value, baseline, verdict }) => (
+        {statement.cards.map(({ card, ledger, value, baseline, verdict, used, missedOn }) => (
           <section key={card.id} className="r-card">
             <details open>
               <summary style={{ "--i": n++ }}>
@@ -125,7 +133,7 @@ export default function Statement({ state, dispatch, data }) {
               <Line i={n++} label="A 1.5% card would give" value={formatUSD(baseline)} className="dim" />
             </details>
             <div className="r-verdict">
-              <p className="r-why">{verdictText(verdict, card)}</p>
+              <p className="r-why">{verdictText({ verdict, card, used, missedOn, span })}</p>
               <p className="stamp" data-verdict={verdict} style={{ "--i": n++ }}>
                 {verdict}
               </p>

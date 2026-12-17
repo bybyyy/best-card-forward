@@ -63,8 +63,9 @@ for (const [key, wallet] of wallets) {
   for (const purchases of years) {
     const { ledgers } = simulateYear(wallet, purchases, (_, quotes) => bestQuote(quotes).cardId);
     for (const card of wallet) {
-      const value = cardValue(card, ledgers[card.id]);
-      const verdict = verdictFor(value, baselineCents(ledgers[card.id].spend));
+      const ledger = ledgers[card.id];
+      const value = cardValue(card, ledger);
+      const verdict = verdictFor(value, baselineCents(ledger.spend), { used: ledger.purchaseCount > 0 });
       const s = perCard[card.id];
       s.held += 1;
       s.net += value.net;
